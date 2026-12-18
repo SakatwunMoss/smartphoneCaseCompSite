@@ -297,7 +297,7 @@
     ]
   },
   {
-    "row_id": "p2-t40-r0",
+    "row_id": "p2-x42-y40-r0",
     "page": 2,
     "series": "ラムダッシュ 5枚刃",
     "devices": [
@@ -344,11 +344,11 @@
       552.7826666666666,
       786.70615
     ],
-    "image_rel": "row-images/p2-t40-r0.png",
+    "image_rel": "row-images/p2-x42-y40-r0.png",
     "notes": []
   },
   {
-    "row_id": "p2-t40-r1",
+    "row_id": "p2-x42-y40-r1",
     "page": 2,
     "series": "",
     "devices": [
@@ -388,11 +388,11 @@
       552.7826666666666,
       786.70615
     ],
-    "image_rel": "row-images/p2-t40-r1.png",
+    "image_rel": "row-images/p2-x42-y40-r1.png",
     "notes": []
   },
   {
-    "row_id": "p2-t40-r2",
+    "row_id": "p2-x42-y40-r2",
     "page": 2,
     "series": "",
     "devices": [
@@ -450,11 +450,11 @@
       552.7826666666666,
       786.70615
     ],
-    "image_rel": "row-images/p2-t40-r2.png",
+    "image_rel": "row-images/p2-x42-y40-r2.png",
     "notes": []
   },
   {
-    "row_id": "p2-t40-r3",
+    "row_id": "p2-x42-y40-r3",
     "page": 2,
     "series": "ラムダッシュ 4枚刃",
     "devices": [
@@ -476,11 +476,11 @@
       552.7826666666666,
       786.70615
     ],
-    "image_rel": "row-images/p2-t40-r3.png",
+    "image_rel": "row-images/p2-x42-y40-r3.png",
     "notes": []
   },
   {
-    "row_id": "p2-t40-r4",
+    "row_id": "p2-x42-y40-r4",
     "page": 2,
     "series": "",
     "devices": [
@@ -505,11 +505,11 @@
       552.7826666666666,
       786.70615
     ],
-    "image_rel": "row-images/p2-t40-r4.png",
+    "image_rel": "row-images/p2-x42-y40-r4.png",
     "notes": []
   },
   {
-    "row_id": "p2-t40-r5",
+    "row_id": "p2-x42-y40-r5",
     "page": 2,
     "series": "",
     "devices": [
@@ -536,11 +536,11 @@
       552.7826666666666,
       786.70615
     ],
-    "image_rel": "row-images/p2-t40-r5.png",
+    "image_rel": "row-images/p2-x42-y40-r5.png",
     "notes": []
   },
   {
-    "row_id": "p2-t40-r6",
+    "row_id": "p2-x42-y40-r6",
     "page": 2,
     "series": "",
     "devices": [
@@ -561,11 +561,11 @@
       552.7826666666666,
       786.70615
     ],
-    "image_rel": "row-images/p2-t40-r6.png",
+    "image_rel": "row-images/p2-x42-y40-r6.png",
     "notes": []
   },
   {
-    "row_id": "p2-t40-r7",
+    "row_id": "p2-x42-y40-r7",
     "page": 2,
     "series": "ラムダッシュパームインLITEラムダッシュ 3枚刃",
     "devices": [
@@ -591,11 +591,11 @@
       552.7826666666666,
       786.70615
     ],
-    "image_rel": "row-images/p2-t40-r7.png",
+    "image_rel": "row-images/p2-x42-y40-r7.png",
     "notes": []
   },
   {
-    "row_id": "p2-t40-r8",
+    "row_id": "p2-x42-y40-r8",
     "page": 2,
     "series": "ラムダッシュ 3枚刃",
     "devices": [
@@ -632,11 +632,11 @@
       552.7826666666666,
       786.70615
     ],
-    "image_rel": "row-images/p2-t40-r8.png",
+    "image_rel": "row-images/p2-x42-y40-r8.png",
     "notes": []
   },
   {
-    "row_id": "p2-t40-r9",
+    "row_id": "p2-x42-y40-r9",
     "page": 2,
     "series": "",
     "devices": [
@@ -695,11 +695,11 @@
       552.7826666666666,
       786.70615
     ],
-    "image_rel": "row-images/p2-t40-r9.png",
+    "image_rel": "row-images/p2-x42-y40-r9.png",
     "notes": []
   },
   {
-    "row_id": "p2-t40-r0",
+    "row_id": "p2-x637-y40-r0",
     "page": 2,
     "series": "ラムダッシュ 3枚刃",
     "devices": [
@@ -756,11 +756,11 @@
       1148.060125,
       143.43679999999998
     ],
-    "image_rel": "row-images/p2-t40-r0.png",
+    "image_rel": "row-images/p2-x637-y40-r0.png",
     "notes": []
   },
   {
-    "row_id": "p2-t174-r0",
+    "row_id": "p2-x637-y174-r0",
     "page": 2,
     "series": "メンズシェーバー 3枚刃",
     "devices": [
@@ -802,11 +802,11 @@
       1148.060125,
       495.07788
     ],
-    "image_rel": "row-images/p2-t174-r0.png",
+    "image_rel": "row-images/p2-x637-y174-r0.png",
     "notes": []
   },
   {
-    "row_id": "p2-t174-r1",
+    "row_id": "p2-x637-y174-r1",
     "page": 2,
     "series": "",
     "devices": [
@@ -830,11 +830,11 @@
       1148.060125,
       495.07788
     ],
-    "image_rel": "row-images/p2-t174-r1.png",
+    "image_rel": "row-images/p2-x637-y174-r1.png",
     "notes": []
   },
   {
-    "row_id": "p2-t174-r2",
+    "row_id": "p2-x637-y174-r2",
     "page": 2,
     "series": "メンズシェーバー 2枚刃",
     "devices": [
@@ -854,11 +854,11 @@
       1148.060125,
       495.07788
     ],
-    "image_rel": "row-images/p2-t174-r2.png",
+    "image_rel": "row-images/p2-x637-y174-r2.png",
     "notes": []
   },
   {
-    "row_id": "p2-t174-r3",
+    "row_id": "p2-x637-y174-r3",
     "page": 2,
     "series": "",
     "devices": [
@@ -878,11 +878,11 @@
       1148.060125,
       495.07788
     ],
-    "image_rel": "row-images/p2-t174-r3.png",
+    "image_rel": "row-images/p2-x637-y174-r3.png",
     "notes": []
   },
   {
-    "row_id": "p2-t174-r4",
+    "row_id": "p2-x637-y174-r4",
     "page": 2,
     "series": "メンズシェーバー 1枚刃",
     "devices": [
@@ -904,11 +904,11 @@
       1148.060125,
       495.07788
     ],
-    "image_rel": "row-images/p2-t174-r4.png",
+    "image_rel": "row-images/p2-x637-y174-r4.png",
     "notes": []
   },
   {
-    "row_id": "p2-t174-r5",
+    "row_id": "p2-x637-y174-r5",
     "page": 2,
     "series": "ラムダッシュ 3枚刃",
     "devices": [
@@ -930,11 +930,11 @@
       1148.060125,
       495.07788
     ],
-    "image_rel": "row-images/p2-t174-r5.png",
+    "image_rel": "row-images/p2-x637-y174-r5.png",
     "notes": []
   },
   {
-    "row_id": "p2-t526-r0",
+    "row_id": "p2-x637-y526-r0",
     "page": 2,
     "series": "ラムダッシュ 4枚刃",
     "devices": [
@@ -958,11 +958,11 @@
       1148.060125,
       786.70615
     ],
-    "image_rel": "row-images/p2-t526-r0.png",
+    "image_rel": "row-images/p2-x637-y526-r0.png",
     "notes": []
   },
   {
-    "row_id": "p2-t526-r1",
+    "row_id": "p2-x637-y526-r1",
     "page": 2,
     "series": "",
     "devices": [
@@ -984,11 +984,11 @@
       1148.060125,
       786.70615
     ],
-    "image_rel": "row-images/p2-t526-r1.png",
+    "image_rel": "row-images/p2-x637-y526-r1.png",
     "notes": []
   },
   {
-    "row_id": "p2-t526-r2",
+    "row_id": "p2-x637-y526-r2",
     "page": 2,
     "series": "ラムダッシュ 3枚刃",
     "devices": [
@@ -1018,11 +1018,11 @@
       1148.060125,
       786.70615
     ],
-    "image_rel": "row-images/p2-t526-r2.png",
+    "image_rel": "row-images/p2-x637-y526-r2.png",
     "notes": []
   },
   {
-    "row_id": "p2-t526-r3",
+    "row_id": "p2-x637-y526-r3",
     "page": 2,
     "series": "",
     "devices": [
@@ -1051,11 +1051,11 @@
       1148.060125,
       786.70615
     ],
-    "image_rel": "row-images/p2-t526-r3.png",
+    "image_rel": "row-images/p2-x637-y526-r3.png",
     "notes": []
   },
   {
-    "row_id": "p2-t526-r4",
+    "row_id": "p2-x637-y526-r4",
     "page": 2,
     "series": "",
     "devices": [
@@ -1086,11 +1086,11 @@
       1148.060125,
       786.70615
     ],
-    "image_rel": "row-images/p2-t526-r4.png",
+    "image_rel": "row-images/p2-x637-y526-r4.png",
     "notes": []
   },
   {
-    "row_id": "p3-t40-r0",
+    "row_id": "p3-x42-y40-r0",
     "page": 3,
     "series": "ラムダッシュ 3枚刃",
     "devices": [
@@ -1116,11 +1116,11 @@
       552.7805,
       239.39487999999997
     ],
-    "image_rel": "row-images/p3-t40-r0.png",
+    "image_rel": "row-images/p3-x42-y40-r0.png",
     "notes": []
   },
   {
-    "row_id": "p3-t40-r1",
+    "row_id": "p3-x42-y40-r1",
     "page": 3,
     "series": "リニアスムーサー3Dリニアスムーサー",
     "devices": [
@@ -1139,11 +1139,11 @@
       552.7805,
       239.39487999999997
     ],
-    "image_rel": "row-images/p3-t40-r1.png",
+    "image_rel": "row-images/p3-x42-y40-r1.png",
     "notes": []
   },
   {
-    "row_id": "p3-t40-r2",
+    "row_id": "p3-x42-y40-r2",
     "page": 3,
     "series": "",
     "devices": [
@@ -1174,11 +1174,11 @@
       552.7805,
       239.39487999999997
     ],
-    "image_rel": "row-images/p3-t40-r2.png",
+    "image_rel": "row-images/p3-x42-y40-r2.png",
     "notes": []
   },
   {
-    "row_id": "p3-t40-r0",
+    "row_id": "p3-x637-y40-r0",
     "page": 3,
     "series": "ツインエクストラベル",
     "devices": [
@@ -1198,11 +1198,11 @@
       1148.0580714285716,
       127.99697999999997
     ],
-    "image_rel": "row-images/p3-t40-r0.png",
+    "image_rel": "row-images/p3-x637-y40-r0.png",
     "notes": []
   },
   {
-    "row_id": "p3-t136-r0",
+    "row_id": "p3-x637-y136-r0",
     "page": 3,
     "series": "ツインエクスツイントラベルツインダム",
     "devices": [
@@ -1232,11 +1232,11 @@
       1148.0580714285716,
       221.85942999999997
     ],
-    "image_rel": "row-images/p3-t136-r0.png",
+    "image_rel": "row-images/p3-x637-y136-r0.png",
     "notes": []
   },
   {
-    "row_id": "p3-t231-r0",
+    "row_id": "p3-x637-y231-r0",
     "page": 3,
     "series": "カードシェーバー",
     "devices": [
@@ -1264,11 +1264,11 @@
       1148.0580714285716,
       318.49280000000005
     ],
-    "image_rel": "row-images/p3-t231-r0.png",
+    "image_rel": "row-images/p3-x637-y231-r0.png",
     "notes": []
   },
   {
-    "row_id": "p3-t254-r0",
+    "row_id": "p3-x42-y254-r0",
     "page": 3,
     "series": "システムスムーサー",
     "devices": [
@@ -1302,11 +1302,11 @@
       552.7805,
       335.9515
     ],
-    "image_rel": "row-images/p3-t254-r0.png",
+    "image_rel": "row-images/p3-x42-y254-r0.png",
     "notes": []
   },
   {
-    "row_id": "p3-t327-r0",
+    "row_id": "p3-x637-y327-r0",
     "page": 3,
     "series": "メンズシェーバー 1枚刃",
     "devices": [
@@ -1343,11 +1343,11 @@
       1148.0580714285716,
       470.98873999999995
     ],
-    "image_rel": "row-images/p3-t327-r0.png",
+    "image_rel": "row-images/p3-x637-y327-r0.png",
     "notes": []
   },
   {
-    "row_id": "p3-t327-r1",
+    "row_id": "p3-x637-y327-r1",
     "page": 3,
     "series": "",
     "devices": [
@@ -1366,11 +1366,11 @@
       1148.0580714285716,
       470.98873999999995
     ],
-    "image_rel": "row-images/p3-t327-r1.png",
+    "image_rel": "row-images/p3-x637-y327-r1.png",
     "notes": []
   },
   {
-    "row_id": "p3-t342-r0",
+    "row_id": "p3-x42-y342-r0",
     "page": 3,
     "series": "システムスムーサーライト",
     "devices": [
@@ -1395,11 +1395,11 @@
       552.7805,
       426.56293999999997
     ],
-    "image_rel": "row-images/p3-t342-r0.png",
+    "image_rel": "row-images/p3-x42-y342-r0.png",
     "notes": []
   },
   {
-    "row_id": "p3-t433-r0",
+    "row_id": "p3-x42-y433-r0",
     "page": 3,
     "series": "ツインエクスマイルドツイン",
     "devices": [
@@ -1434,11 +1434,11 @@
       552.7805,
       566.6076800000001
     ],
-    "image_rel": "row-images/p3-t433-r0.png",
+    "image_rel": "row-images/p3-x42-y433-r0.png",
     "notes": []
   },
   {
-    "row_id": "p3-t433-r1",
+    "row_id": "p3-x42-y433-r1",
     "page": 3,
     "series": "ツインエクスコンパクト",
     "devices": [
@@ -1459,11 +1459,11 @@
       552.7805,
       566.6076800000001
     ],
-    "image_rel": "row-images/p3-t433-r1.png",
+    "image_rel": "row-images/p3-x42-y433-r1.png",
     "notes": []
   },
   {
-    "row_id": "p3-t479-r0",
+    "row_id": "p3-x637-y479-r0",
     "page": 3,
     "series": "システムスムーサー",
     "devices": [
@@ -1485,11 +1485,11 @@
       1148.0580714285716,
       566.6076800000001
     ],
-    "image_rel": "row-images/p3-t479-r0.png",
+    "image_rel": "row-images/p3-x637-y479-r0.png",
     "notes": []
   },
   {
-    "row_id": "p3-t573-r0",
+    "row_id": "p3-x42-y573-r0",
     "page": 3,
     "series": "スーパーレザー",
     "devices": [
@@ -1516,11 +1516,11 @@
       552.7805,
       651.64942
     ],
-    "image_rel": "row-images/p3-t573-r0.png",
+    "image_rel": "row-images/p3-x42-y573-r0.png",
     "notes": []
   },
   {
-    "row_id": "p3-t576-r0",
+    "row_id": "p3-x637-y576-r0",
     "page": 3,
     "series": "スピンネット",
     "devices": [
@@ -1606,11 +1606,11 @@
       1148.0580714285716,
       783.9407083333334
     ],
-    "image_rel": "row-images/p3-t576-r0.png",
+    "image_rel": "row-images/p3-x637-y576-r0.png",
     "notes": []
   },
   {
-    "row_id": "p3-t658-r0",
+    "row_id": "p3-x42-y658-r0",
     "page": 3,
     "series": "スーパーレザー",
     "devices": [
@@ -1635,11 +1635,11 @@
       552.7805,
       783.9407083333334
     ],
-    "image_rel": "row-images/p3-t658-r0.png",
+    "image_rel": "row-images/p3-x42-y658-r0.png",
     "notes": []
   },
   {
-    "row_id": "p3-t658-r1",
+    "row_id": "p3-x42-y658-r1",
     "page": 3,
     "series": "",
     "devices": [
@@ -1668,7 +1668,7 @@
       552.7805,
       783.9407083333334
     ],
-    "image_rel": "row-images/p3-t658-r1.png",
+    "image_rel": "row-images/p3-x42-y658-r1.png",
     "notes": []
   }
 ]

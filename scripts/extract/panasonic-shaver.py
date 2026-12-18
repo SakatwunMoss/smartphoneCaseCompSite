@@ -533,7 +533,10 @@ def parse_device_table_row(
         )
         return
 
-    row_id = f"p{page_num}-t{int(table_bbox[1])}-r{row_index}"
+    # x0 も含め、同一ページの左右テーブルで ID が衝突しないようにする
+    row_id = (
+        f"p{page_num}-x{int(table_bbox[0])}-y{int(table_bbox[1])}-r{row_index}"
+    )
     notes: list[str] = []
     if is_integrated:
         notes.append("一体型セット刃")
