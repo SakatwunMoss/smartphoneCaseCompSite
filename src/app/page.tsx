@@ -80,7 +80,7 @@ export default function Home() {
   /** データのあるカテゴリが2つ以上のときだけセクションを出す（1以下は自動非表示） */
   const showCategories = categories.length > 1;
   const brands = getBrands();
-  const homeBrandSeries = buildHomeBrandSeries(brands, getDevicesByBrand);
+  const homeBrandSeries = buildHomeBrandSeries(brands, getDevicesByBrand); // SERIES_HOME_ORDER 準拠
   const deviceCount = getAllDevices().length;
   const isEmpty = deviceCount === 0;
 

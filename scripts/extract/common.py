@@ -205,12 +205,14 @@ def write_outputs(
     device_rows = []
     for m, meta in sorted(state.devices.items()):
         ids = sorted(device_row_ids.get(m, []))
+        series = (meta.get("series") or "").strip()
         device_rows.append(
             {
                 "category_slug": config.category,
                 "brand": config.brand,
                 "model_number": m,
                 "name": config.device_name_fn(m, meta),
+                "series": series,
                 "release_year": "",
                 "image_url": "",
                 "official_url": "",
@@ -275,6 +277,7 @@ def write_outputs(
                 "brand",
                 "model_number",
                 "name",
+                "series",
                 "release_year",
                 "image_url",
                 "official_url",

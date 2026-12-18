@@ -60,6 +60,7 @@ type DeviceRow = {
   brand: string;
   model_number: string;
   name: string;
+  series: string | null;
   release_year: number | null;
   image_url: string | null;
   official_url: string | null;
@@ -252,6 +253,7 @@ function validateAndNormalize(raw: {
       brand,
       model_number,
       name,
+      series: emptyToNull(row.series),
       release_year: parseOptionalInt(row.release_year),
       image_url: emptyToNull(row.image_url),
       official_url: emptyToNull(row.official_url),
@@ -947,6 +949,7 @@ async function main() {
       normalized_model_number: normalizeModelNumber(device.model_number),
       slug: existing?.slug ?? buildModelSlug(device.brand, device.model_number),
       name: device.name,
+      series: device.series,
       release_year: device.release_year,
       image_url: device.image_url,
       official_url: device.official_url,

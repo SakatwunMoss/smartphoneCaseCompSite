@@ -345,36 +345,180 @@ def estimate_device_count_from_text(text: str) -> int:
     return n
 
 
+_SERIES_SKIP = {
+    "一体型セット刃",
+    "セット刃",
+    "外刃",
+    "内刃",
+    "本体品番",
+    "スピンネット替刃",
+}
+_SERIES_MODIFIERS = {"PRO", "LITE", "枚刃"}
+# 直前のシリーズ名へ空白接続する語（新しいシリーズ開始ではない）
+_SERIES_CONTINUATION = {
+    "パームイン",
+    "マイルドツイン",
+    "コンパクト",
+    "トラベル",
+    "ライト",
+}
+_SERIES_FAMILY_START = re.compile(
+    r"^(ラムダッシュ|ツイン|メンズ|システム|スーパー|カード|スピン|リニア)"
+)
+
+
+def _split_glued_series_token(tok: str) -> list[str]:
+    """『ラムダッシュパームイン』のような膠着を分割する。"""
+    tok = tok.strip()
+    if not tok:
+        return []
+    out = [tok]
+    for glue, parts in (
+        ("ラムダッシュパームイン", ["ラムダッシュ", "パームイン"]),
+        ("システムスムーサーライト", ["システム", "スムーサーライト"]),
+        ("システムスムーサー", ["システムスムーサー"]),
+    ):
+        next_out: list[str] = []
+        for t in out:
+            if t == glue:
+                next_out.extend(parts)
+            elif "ラムダッシュ" in t and t != "ラムダッシュ" and t.startswith("ラムダッシュ"):
+                rest = t[len("ラムダッシュ") :]
+                next_out.append("ラムダッシュ")
+                if rest:
+                    next_out.extend(_split_glued_series_token(rest))
+            else:
+                next_out.append(t)
+        out = next_out
+    return out
+
+
+def _normalize_series_phrase(parts: list[str]) -> str:
+    """1シリーズ分の語を空白区切りに整える（例: ラムダッシュ PRO 6枚刃）。"""
+    if not parts:
+        return ""
+    flat: list[str] = []
+    for tok in parts:
+        flat.extend(_split_glued_series_token(tok))
+    out: list[str] = []
+    for tok in flat:
+        if re.fullmatch(r"\d+", tok):
+            # 枚刃の数字は次の「枚刃」と結合するため一旦別トークンで保持
+            out.append(tok)
+            continue
+        if tok == "枚刃":
+            if out and re.fullmatch(r"\d+", out[-1]):
+                out[-1] = f"{out[-1]}枚刃"
+            elif out and re.search(r"\d+$", out[-1]) and not out[-1].endswith("枚刃"):
+                out[-1] = f"{out[-1]}枚刃"
+            else:
+                out.append("枚刃")
+            continue
+        if tok == "スムーサーライト" and out and out[-1] == "システム":
+            out[-1] = "システムスムーサーライト"
+            continue
+        out.append(tok)
+    name = " ".join(out)
+    name = re.sub(r"\s+", " ", name).strip()
+    name = re.sub(r"(ラムダッシュ)(PRO|パームイン|LITE)", r"\1 \2", name)
+    name = re.sub(r"(パームイン)(PRO|LITE)", r"\1 \2", name)
+    # PDF 語順が PRO→パームイン でも製品名は「パームイン PRO」
+    name = re.sub(
+        r"(ラムダッシュ)\s+PRO\s+(パームイン)",
+        r"\1 \2 PRO",
+        name,
+    )
+    # 「メンズシェーバー 3枚刃」「パームイン 6枚刃」
+    name = re.sub(r"([^\s\d])\s*(\d+枚刃)", r"\1 \2", name)
+    name = re.sub(r"\b(PRO|LITE)\s+(\d+枚刃)\b", r"\1 \2", name)
+    return name.strip()
+
+
+def _is_modifier_token(tok: str) -> bool:
+    return tok in _SERIES_MODIFIERS or bool(re.fullmatch(r"\d+", tok))
+
+
+def _is_new_series_start(tok: str, current: list[str]) -> bool:
+    if not current:
+        return False
+    if _is_modifier_token(tok) or tok in _SERIES_CONTINUATION:
+        return False
+    if _SERIES_FAMILY_START.match(tok):
+        return True
+    return False
+
+
 def series_from_cell(text: str | None) -> str:
+    """セル内のシリーズ見出しを返す。複数見出しが縦並びなら「・」で区切る。"""
     if not text:
         return ""
-    # 型番トークンを除去してからシリーズ名を組み立てる
-    cleaned = DEVICE_TOKEN_RE.sub(" ", str(text))
-    cleaned = PART_TOKEN_RE.sub(" ", cleaned)
+    cleaned = DEVICE_TOKEN_RE.sub("\n", str(text))
+    cleaned = PART_TOKEN_RE.sub("\n", cleaned)
     cleaned = re.sub(r"[【】\[\]（）()]", " ", cleaned)
-    lines = [ln.strip() for ln in cleaned.splitlines() if ln.strip()]
-    keep = []
-    for ln in lines:
-        ln = re.sub(r"\s+", "", ln)
-        if not ln or ln in {"一体型セット刃", "セット刃", "外刃", "内刃"}:
-            continue
-        if re.fullmatch(r"\d+", ln):
-            if keep:
-                keep[-1] = f"{keep[-1]}{ln}"
+    raw_lines = [ln.strip() for ln in re.split(r"[\n\r]+", cleaned) if ln.strip()]
+
+    tokens: list[str] = []
+    for ln in raw_lines:
+        for tok in re.split(r"\s+", ln):
+            tok = tok.strip()
+            if not tok or tok in _SERIES_SKIP:
+                continue
+            if re.match(r"^[0-9.]+円", tok) or "オープン" in tok:
+                continue
+            if tok in {"〜", "番台", "（アルファベット）", "アルファベット"}:
+                continue
+            tokens.extend(_split_glued_series_token(tok))
+
+    if not tokens:
+        return ""
+
+    phrases: list[list[str]] = []
+    current: list[str] = []
+    pending_mods: list[str] = []
+    for tok in tokens:
+        if _is_modifier_token(tok):
+            if current:
+                current.append(tok)
             else:
-                keep.append(ln)
+                # PRO がシリーズ名より上に来ることがある → 次の語へ先送り
+                pending_mods.append(tok)
             continue
-        if ln in {"枚刃", "PRO"} and keep:
-            keep[-1] = f"{keep[-1]}{ln}"
+        if tok in _SERIES_CONTINUATION:
+            if current:
+                current.extend(pending_mods)
+                pending_mods = []
+                current.append(tok)
+            elif phrases:
+                phrases[-1].extend(pending_mods)
+                pending_mods = []
+                phrases[-1].append(tok)
+            else:
+                current.extend(pending_mods)
+                pending_mods = []
+                current.append(tok)
             continue
-        if re.match(r"^[0-9.]+円", ln) or "オープン" in ln:
-            continue
-        keep.append(ln)
-    name = "".join(keep)
-    name = re.sub(r"(ラムダッシュ)(PRO)", r"\1 \2", name)
-    name = re.sub(r"(PRO)(\d+枚刃)", r"\1 \2", name)
-    name = re.sub(r"([ァ-ヶー]+)(\d+枚刃)", r"\1 \2", name)
-    return name.strip()
+        if _is_new_series_start(tok, current):
+            phrases.append(current)
+            # PRO 等が見出しより上にある場合はファミリー名の直後へ
+            current = [tok, *pending_mods]
+            pending_mods = []
+        else:
+            current.append(tok)
+            if pending_mods:
+                current.extend(pending_mods)
+                pending_mods = []
+    if current:
+        if pending_mods:
+            current.extend(pending_mods)
+        phrases.append(current)
+    elif pending_mods and phrases:
+        phrases[-1].extend(pending_mods)
+
+    names = [_normalize_series_phrase(p) for p in phrases]
+    names = [n for n in names if n and n not in _SERIES_SKIP]
+    if not names:
+        return ""
+    return "・".join(names)
 
 
 def ensure_part(
@@ -437,10 +581,13 @@ def ensure_device(
             "is_new_model": is_new_model,
         }
     else:
-        # より短い・きれいなシリーズ名を優先（マージセル由来の汚染を避ける）
+        prev = (meta.get("series") or "").strip()
+        # 空→有値を優先。両方ある場合は「・」区切りやより短い（汚染の少ない）方
         if series and (
-            not meta["series"]
-            or (len(series) < len(meta["series"]) and m not in series)
+            not prev
+            or ("・" in series and "・" not in prev)
+            or (m not in series and m in prev)
+            or (len(series) < len(prev) and "・" not in prev)
         ):
             meta["series"] = series
             meta["name"] = device_display_name(series, m)
@@ -851,9 +998,12 @@ def parse_device_table_row(
     image_dir: Path,
     page,
     red_models: set[str],
-) -> None:
+    *,
+    carried_series: str = "",
+) -> str:
+    """行を処理し、次行へ引き継ぐシリーズ名を返す。"""
     if not row or is_header_row(row):
-        return
+        return ""
 
     # 列数を正規化（4 or 5）
     cells = list(row) + [None] * 5
@@ -867,7 +1017,6 @@ def parse_device_table_row(
     inner_text = ""
     set_text = ""
 
-    non_null = [c for c in row if c]
     if len(row) >= 5:
         series = series_from_cell(cells[0])
         device_text = str(cells[1] or "")
@@ -888,7 +1037,13 @@ def parse_device_table_row(
         set_text = str(cells[3] or "")
     else:
         state.warnings.append(f"page{page_num} row{row_index}: 想定外の列数 {len(row)}")
-        return
+        return carried_series
+
+    # マージセルでシリーズ列が空の行は、直前の見出しを引き継ぐ
+    if series:
+        carried_series = series
+    else:
+        series = carried_series
 
     devices = extract_device_tokens(device_text)
     estimated_device_count = estimate_device_count_from_text(device_text)
@@ -901,13 +1056,13 @@ def parse_device_table_row(
 
     # 空行スキップ
     if not devices and not outers and not inners and not sets:
-        return
+        return carried_series
 
     if not devices:
         state.needs_review.append(
             f"page{page_num} row{row_index}: 替刃はあるが本体品番が空（series={series!r}）"
         )
-        return
+        return carried_series
 
     # x0 も含め、同一ページの左右テーブルで ID が衝突しないようにする
     row_id = (
@@ -1005,6 +1160,7 @@ def parse_device_table_row(
     stats["links"] = stats.get("links", 0) + len(devices) * (
         len(outers) + len(inners) + len(sets)
     )
+    return carried_series
 
 
 def crop_and_save_row(
@@ -1074,13 +1230,15 @@ def extract_device_tables(state: ExtractState, page, page_num: int, image_dir: P
         if len(data) <= 1 and is_header_row(data[0]):
             continue
         data_row_i = 0
+        carried_series = ""
         for row in data:
             if is_header_row(row):
+                carried_series = ""
                 continue
             # 空行
             if not any(c for c in row):
                 continue
-            parse_device_table_row(
+            carried_series = parse_device_table_row(
                 state,
                 page_num,
                 (x0, top, x1, bottom),
@@ -1089,6 +1247,7 @@ def extract_device_tables(state: ExtractState, page, page_num: int, image_dir: P
                 image_dir,
                 page,
                 red_models,
+                carried_series=carried_series,
             )
             data_row_i += 1
 
@@ -1124,6 +1283,7 @@ def extract_page1_right_coordinate(state: ExtractState, page, image_dir: Path) -
         ]
 
     bands = [(ys[i], ys[i + 1]) for i in range(len(ys) - 1) if ys[i + 1] - ys[i] > 20]
+    carried_series = ""
     for bi, (y0, y1) in enumerate(bands):
         series_words = words_in_band(y0, y1, 630, 710)
         device_words = words_in_band(y0, y1, 710, 945)
@@ -1131,7 +1291,19 @@ def extract_page1_right_coordinate(state: ExtractState, page, image_dir: Path) -
         inner_words = words_in_band(y0, y1, 1015, 1078)
         set_words = words_in_band(y0, y1, 1078, 1150)
 
-        series = series_from_cell("\n".join(w["text"] for w in series_words))
+        series_words_sorted = sorted(series_words, key=lambda w: (w["top"], w["x0"]))
+        series = series_from_cell(
+            "\n".join(w["text"] for w in series_words_sorted)
+        )
+        # ヘッダ帯ではキャリーをリセット
+        header_text = "".join(w["text"] for w in series_words_sorted)
+        if "本体品番" in header_text:
+            carried_series = ""
+            series = ""
+        elif series:
+            carried_series = series
+        else:
+            series = carried_series
         # device: ES/EX は後ろの品番接頭辞として、同一行・x隣接のときだけ連結
         devices = join_device_words(device_words)
         estimated_device_count = estimate_device_count_from_words(device_words)

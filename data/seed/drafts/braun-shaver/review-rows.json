@@ -2221,7 +2221,7 @@
   {
     "row_id": "p1-fc96m",
     "page": 1,
-    "series": "Series 9",
+    "series": "シリーズ9",
     "devices": [
       "9687cc",
       "9680cc",
@@ -2264,7 +2264,7 @@
     ],
     "warnings": [],
     "estimated_device_count": 20,
-    "changed": true,
+    "changed": false,
     "previous_devices": [
       "9687cc",
       "9680cc",
@@ -2280,7 +2280,7 @@
       "9617s",
       "9615si",
       "9610s",
-      "9577cc-KG",
+      "9577cc",
       "9365cc",
       "9360cc",
       "9350cc",
@@ -2298,7 +2298,7 @@
   {
     "row_id": "p1-fc83m",
     "page": 1,
-    "series": "Series 8",
+    "series": "シリーズ8",
     "devices": [
       "8667cc",
       "8663cc",
@@ -2344,7 +2344,7 @@
   {
     "row_id": "p1-fc75s",
     "page": 1,
-    "series": "Series 7",
+    "series": "シリーズ7",
     "devices": [
       "73-N85010cc",
       "73-S85010cc",
@@ -2388,7 +2388,7 @@
   {
     "row_id": "p1-fc64b",
     "page": 1,
-    "series": "Series 6",
+    "series": "シリーズ6",
     "devices": [
       "62-B7200cc",
       "62-S7650cc",
@@ -2435,7 +2435,7 @@
   {
     "row_id": "p1-fc55b",
     "page": 1,
-    "series": "Series 5",
+    "series": "シリーズ5",
     "devices": [
       "53-A72000cc",
       "53-B70000cc",
@@ -2491,7 +2491,7 @@
   {
     "row_id": "p1-fc32b-6",
     "page": 1,
-    "series": "Series 3",
+    "series": "シリーズ3",
     "devices": [
       "3020s",
       "3010s",
@@ -2519,11 +2519,10 @@
     ],
     "warnings": [],
     "estimated_device_count": 5,
-    "changed": true,
+    "changed": false,
     "previous_devices": [
-      "3020s-B",
-      "3010s-BT",
-      "3010s-SP",
+      "3020s",
+      "3010s",
       "3000s"
     ],
     "previous_outer": [],
@@ -2537,7 +2536,7 @@
   {
     "row_id": "p1-fc21b",
     "page": 1,
-    "series": "Series 3",
+    "series": "シリーズ3",
     "devices": [
       "300s",
       "310s",
@@ -2564,10 +2563,9 @@
     ],
     "warnings": [],
     "estimated_device_count": 4,
-    "changed": true,
+    "changed": false,
     "previous_devices": [
-      "300s-B",
-      "300s-R",
+      "300s",
       "310s",
       "301s"
     ],
@@ -2582,7 +2580,7 @@
   {
     "row_id": "p1-fc26b",
     "page": 1,
-    "series": "その他シリーズ",
+    "series": "BRAUN mini",
     "devices": [
       "M1010-c",
       "M1011-c",
@@ -2626,7 +2624,7 @@
   {
     "row_id": "p1-xt20",
     "page": 1,
-    "series": "その他シリーズ",
+    "series": "Body & Face Groomer PRO X",
     "devices": [
       "XT5300",
       "XT5300-b",
@@ -2657,15 +2655,13 @@
       "片方のページのみ（page1）: XT5000"
     ],
     "estimated_device_count": 7,
-    "changed": true,
+    "changed": false,
     "previous_devices": [
       "XT5300",
       "XT5300-b",
       "XT5000",
       "XT5000-b",
-      "XT3000",
-      "XT3000-b",
-      "XT3000-c"
+      "XT3000"
     ],
     "previous_outer": [],
     "previous_inner": [],

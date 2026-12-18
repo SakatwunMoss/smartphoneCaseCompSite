@@ -45,9 +45,23 @@ function readCsv(path: string): CsvRow[] {
   return parsed.data;
 }
 
+function escapeCsvField(value: string): string {
+  if (/[",\n\r]/.test(value)) {
+    return `"${value.replace(/"/g, '""')}"`;
+  }
+  return value;
+}
+
 function writeCsv(path: string, rows: CsvRow[], fieldnames: string[]) {
-  const csv = Papa.unparse(rows, { columns: fieldnames, quotes: false });
-  writeFileSync(path, `${csv}\n`, "utf-8");
+  const lines = [fieldnames.join(",")];
+  for (const row of rows) {
+    lines.push(
+      fieldnames
+        .map((key) => escapeCsvField(String(row[key] ?? "")))
+        .join(","),
+    );
+  }
+  writeFileSync(path, `${lines.join("\n")}\n`, "utf-8");
 }
 
 function deviceKey(brand: string, model: string) {
@@ -218,6 +232,7 @@ function main() {
     "brand",
     "model_number",
     "name",
+    "series",
     "release_year",
     "image_url",
     "official_url",

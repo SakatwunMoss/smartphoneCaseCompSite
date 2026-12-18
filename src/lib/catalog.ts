@@ -74,6 +74,8 @@ export type CatalogDevice = {
   normalized_model_number: string;
   slug: string;
   name: string;
+  /** PDF 見出し由来のシリーズ名。null は見出しなし（その他のモデル） */
+  series: string | null;
   release_year: number | null;
   image_url: string | null;
   official_url: string | null;
@@ -196,7 +198,9 @@ type CatalogFilePartLink = {
   sort_order: number;
 };
 
-type CatalogFileDevice = Omit<CatalogDevice, "parts"> & {
+type CatalogFileDevice = Omit<CatalogDevice, "parts" | "series"> & {
+  /** 旧 catalog.json には無い場合あり */
+  series?: string | null;
   part_links?: CatalogFilePartLink[];
   /** 旧形式互換 */
   parts?: CatalogDevicePart[];
@@ -228,6 +232,7 @@ function hydrateCatalog(raw: CatalogFile): Catalog {
       categories: raw.categories,
       devices: raw.devices.map((d) => ({
         ...d,
+        series: d.series ?? null,
         parts: d.parts ?? [],
       })),
       parts: raw.parts.map((p) => ({
@@ -276,7 +281,11 @@ function hydrateCatalog(raw: CatalogFile): Catalog {
     );
 
     const { part_links: _links, parts: _legacyParts, ...rest } = device;
-    return { ...rest, parts: hydratedParts };
+    return {
+      ...rest,
+      series: rest.series ?? null,
+      parts: hydratedParts,
+    };
   });
 
   const devicesById = new Map(devices.map((d) => [d.id, d]));
