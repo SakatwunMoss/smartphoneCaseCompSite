@@ -1,6 +1,7 @@
 import catalogData from "@/data/catalog.json";
 import searchIndexData from "@/data/search-index.json";
 import {
+  buildBrandSlug,
   normalizeModelNumber,
   normalizePartNumber,
 } from "@/lib/normalize-model-number";
@@ -421,6 +422,22 @@ export function getDevicesByBrand(brand: string): CatalogDevice[] {
     .sort((a, b) => a.model_number.localeCompare(b.model_number, "ja"));
 }
 
+export function getPartsByBrand(brand: string): CatalogPart[] {
+  return catalog.parts
+    .filter((p) => p.brand === brand)
+    .sort((a, b) => a.part_number.localeCompare(b.part_number, "ja"));
+}
+
+/** slug（例: braun）からメーカー名を解決。見つからなければ null */
+export function getBrandBySlug(slug: string): string | null {
+  const needle = slug.trim().toLocaleLowerCase("en-US");
+  if (!needle) return null;
+  for (const brand of getBrands()) {
+    if (buildBrandSlug(brand) === needle) return brand;
+  }
+  return null;
+}
+
 export function getStaticDeviceParams(): { slug: string }[] {
   return catalog.devices.map((d) => ({ slug: d.slug }));
 }
@@ -431,6 +448,10 @@ export function getStaticPartParams(): { slug: string }[] {
 
 export function getStaticCategoryParams(): { slug: string }[] {
   return getAllCategories().map((c) => ({ slug: c.slug }));
+}
+
+export function getStaticBrandParams(): { slug: string }[] {
+  return getBrands().map((brand) => ({ slug: buildBrandSlug(brand) }));
 }
 
 /** 最安価格。オファーが無い場合は null */

@@ -16,6 +16,7 @@ import {
 import { formatMonthlyCost, formatYen } from "@/lib/format";
 import { buildDeviceProductJsonLd } from "@/lib/json-ld";
 import { buildPageMetadata } from "@/lib/metadata";
+import { buildBrandSlug } from "@/lib/normalize-model-number";
 import { roleLabel } from "@/lib/part-labels";
 import type { DevicePartRole } from "@/types/parts-db";
 
@@ -210,7 +211,14 @@ export default async function ModelPage({ params }: PageProps) {
             {device.name}
           </h1>
           <p className="mt-2 text-sm text-gray-600">
-            {device.brand} · 型番 {device.model_number}
+            <Link
+              href={`/brands/${buildBrandSlug(device.brand)}`}
+              className="transition-colors hover:text-orange-600 hover:underline"
+            >
+              {device.brand}
+            </Link>
+            {" · 型番 "}
+            {device.model_number}
             {device.release_year ? ` · ${device.release_year}年` : null}
           </p>
           {device.type_numbers && device.type_numbers.length > 0 ? (

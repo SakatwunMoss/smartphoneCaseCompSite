@@ -16,6 +16,7 @@ import {
 import { formatMonthlyCost, formatYen } from "@/lib/format";
 import { buildPartProductJsonLd } from "@/lib/json-ld";
 import { buildPageMetadata } from "@/lib/metadata";
+import { buildBrandSlug } from "@/lib/normalize-model-number";
 import { AUTHENTICITY_LABELS, roleLabel } from "@/lib/part-labels";
 
 type PageProps = {
@@ -89,7 +90,14 @@ export default async function PartPage({ params }: PageProps) {
             {part.name}
           </h1>
           <p className="mt-2 text-sm text-gray-600">
-            {part.brand} · 品番 {part.part_number}
+            <Link
+              href={`/brands/${buildBrandSlug(part.brand)}`}
+              className="transition-colors hover:text-orange-600 hover:underline"
+            >
+              {part.brand}
+            </Link>
+            {" · 品番 "}
+            {part.part_number}
           </p>
           {part.is_discontinued ? (
             <p className="mt-3 inline-block rounded border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-900">
