@@ -13,7 +13,9 @@
  *   --ids p2-t40-r0,p1-coord-r3
  *
  * 動作:
- *   - 指定 row_id に紐づく device_parts（および参照先 device/part）だけを seed に upsert
+ *   - 指定 row_id に紐づく device_parts（および参照先 device）を seed に upsert
+ *   - parts.csv は適合行の有無に関わらず draft の全件を seed に upsert
+ *     （PDF 替刃一覧にあるが本体適合が未抽出の品番も parts に残す）
  *   - verified=true / verified_at=実行日時 を付与
  *   - seed 本体の他行は維持
  */
@@ -152,7 +154,7 @@ function main() {
   const neededDevices = new Set(
     selectedLinks.map((r) => deviceKey(r.device_brand, r.device_model_number)),
   );
-  const neededParts = new Set(
+  const linkedPartKeys = new Set(
     selectedLinks.map((r) => partKey(r.part_brand, r.part_number)),
   );
 
@@ -164,8 +166,10 @@ function main() {
       return rest;
     });
 
-  const partsToMerge = draftParts.filter((p) =>
-    neededParts.has(partKey(p.brand, p.part_number)),
+  // 適合行が無い替刃（PDF カタログのみ）も含め、draft parts を全件マージする
+  const partsToMerge = draftParts;
+  const orphanParts = draftParts.filter(
+    (p) => !linkedPartKeys.has(partKey(p.brand, p.part_number)),
   );
 
   const linksToMerge = selectedLinks.map((row) => {
@@ -205,6 +209,7 @@ function main() {
     "list_price",
     "is_discontinued",
     "interchange_group",
+    "jan_code",
     "official_url",
     "image_url",
   ];
@@ -248,7 +253,13 @@ function main() {
   console.log(
     `devices: +${devicesMerged.inserted}/~${devicesMerged.updated}`,
   );
-  console.log(`parts: +${partsMerged.inserted}/~${partsMerged.updated}`);
+  console.log(
+    `parts: +${partsMerged.inserted}/~${partsMerged.updated} (draft全 ${draftParts.length} 件` +
+      (orphanParts.length > 0
+        ? ` / 適合なし ${orphanParts.length}: ${orphanParts.map((p) => p.part_number).join(", ")}`
+        : "") +
+      ")",
+  );
   console.log(`verified_at: ${now}`);
   console.log("次: npm run seed:import:dry → npm run seed:import → npm run export:catalog");
 }

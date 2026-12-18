@@ -164,7 +164,13 @@ export default async function PartPage({ params }: PageProps) {
           >
             価格一覧
           </h2>
-          <OfferPriceList offers={part.offers} />
+          <OfferPriceList
+            offers={part.offers}
+            searchPart={{
+              part_number: part.part_number,
+              jan_code: part.jan_code,
+            }}
+          />
         </section>
 
         {interchangeable.length > 0 ? (

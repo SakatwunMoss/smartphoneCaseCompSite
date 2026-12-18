@@ -148,7 +148,13 @@ function PartCard({ part }: { part: CatalogDevicePart }) {
 
       <div className="mb-3">
         <h4 className="mb-2 text-sm font-medium text-gray-800">価格一覧</h4>
-        <OfferPriceList offers={part.offers} />
+        <OfferPriceList
+          offers={part.offers}
+          searchPart={{
+            part_number: part.part_number,
+            jan_code: part.jan_code,
+          }}
+        />
       </div>
 
       <SourceLink

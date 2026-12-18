@@ -1,30 +1,76 @@
 /**
- * phones テーブルの各機種について、楽天・Yahoo からケース商品を検索し
- * marketplace_offers に upsert するバッチ。
+ * parts（authenticity = genuine）について楽天・Yahoo の価格を同期し
+ * part_offers に upsert する。今回取得できなかった既存行は削除する。
  *
- * 事前に以下のユニーク制約が必要（未追加なら実行すること）:
- *
- *   alter table marketplace_offers
- *     add constraint marketplace_offers_unique
- *     unique (phone_id, source, item_code);
+ * 検索順:
+ *   1. JAN がある部品は JAN で検索
+ *   2. JAN で 0 件、または JAN が無い部品は品番で検索
+ *      - 商品名に正規化品番が単語として含まれること
+ *      - 除外語（config.ts）にヒットしたら除外
  *
  * 使い方:
  *   npm run sync:offers
- *   npm run sync:offers -- --phone="iPhone 17"
+ *   npm run sync:offers -- --dry-run --limit 10
+ *   npm run sync:offers -- --part=ES9087
  */
 
 import { createClient } from "@supabase/supabase-js";
-import { isMatchingPhoneModel } from "./matcher";
-import { fetchRakutenOffers } from "./rakuten";
-import { fetchYahooOffers } from "./yahoo";
+import { existsSync, readFileSync } from "fs";
+import { resolve } from "path";
+import { BETWEEN_API_GAP_MS, PART_GAP_MS, PRICE_FLOOR_RATIO } from "./config";
+import {
+  formatExcludeReason,
+  matchPartOffer,
+  nameContainsPartNumber,
+  resolvePriceFloor,
+  type ExcludeMode,
+  type ExcludeReason,
+} from "./matcher";
+import { fetchRakutenOffers, type PartMarketplaceOffer as RakutenOffer } from "./rakuten";
+import { fetchYahooOffers, type PartMarketplaceOffer as YahooOffer } from "./yahoo";
 
-interface PhoneRow {
+/** seed / draft CSV から品番→JAN を読む（migration 前の dry-run 用） */
+function loadJanFromSeedCsv(): Map<string, string> {
+  const map = new Map<string, string>();
+  const candidates = [
+    resolve(process.cwd(), "data/seed/drafts/panasonic-shaver/parts.csv"),
+    resolve(process.cwd(), "data/seed/parts.csv"),
+  ];
+  for (const path of candidates) {
+    if (!existsSync(path)) continue;
+    const text = readFileSync(path, "utf-8");
+    const lines = text.split(/\r?\n/).filter(Boolean);
+    if (lines.length < 2) continue;
+    const headers = lines[0].split(",");
+    const janIdx = headers.indexOf("jan_code");
+    const pnIdx = headers.indexOf("part_number");
+    if (janIdx < 0 || pnIdx < 0) continue;
+    for (const line of lines.slice(1)) {
+      // 簡易 CSV（値にカンマ無し前提の seed）
+      const cols = line.split(",");
+      const pn = cols[pnIdx]?.trim();
+      const jan = cols[janIdx]?.trim();
+      if (pn && jan && /^\d{13}$/.test(jan) && !map.has(pn)) {
+        map.set(pn, jan);
+      }
+    }
+  }
+  return map;
+}
+
+type AnyOffer = RakutenOffer | YahooOffer;
+
+interface PartRow {
   id: string;
+  brand: string;
+  part_number: string;
   name: string;
+  jan_code: string | null;
+  list_price: number | null;
 }
 
 interface OfferRow {
-  phone_id: string;
+  part_id: string;
   source: "rakuten" | "yahoo";
   item_code: string;
   name: string;
@@ -34,7 +80,23 @@ interface OfferRow {
   image_url: string | null;
   review_count: number | null;
   review_rate: number | null;
+  is_shipping_free: boolean | null;
   fetched_at: string;
+}
+
+type SearchMethod = "jan" | "part_number" | "none";
+
+interface PartSyncStats {
+  partNumber: string;
+  janCode: string | null;
+  method: SearchMethod;
+  rakutenRaw: number;
+  yahooRaw: number;
+  rakutenKept: number;
+  yahooKept: number;
+  excluded: { source: string; name: string; reason: string }[];
+  suspicious: { source: string; name: string; note: string }[];
+  apiCalls: number;
 }
 
 function requireEnv(name: string): string {
@@ -54,35 +116,225 @@ function sleep(ms: number): Promise<void> {
   });
 }
 
-/** --phone="iPhone 17" または --phone=iPhone\ 17 をパース */
-function parsePhoneFilter(argv: string[]): string | null {
+function parseArgs(argv: string[]): {
+  dryRun: boolean;
+  limit: number | null;
+  partFilter: string | null;
+} {
+  let dryRun = false;
+  let limit: number | null = null;
+  let partFilter: string | null = null;
+
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
-    if (arg.startsWith("--phone=")) {
-      return arg.slice("--phone=".length).replace(/^["']|["']$/g, "");
+    if (arg === "--dry-run") {
+      dryRun = true;
+      continue;
     }
-    if (arg === "--phone" && argv[i + 1]) {
-      return argv[i + 1].replace(/^["']|["']$/g, "");
+    if (arg.startsWith("--limit=")) {
+      limit = Number(arg.slice("--limit=".length));
+      continue;
+    }
+    if (arg === "--limit" && argv[i + 1]) {
+      limit = Number(argv[++i]);
+      continue;
+    }
+    if (arg.startsWith("--part=")) {
+      partFilter = arg.slice("--part=".length).replace(/^["']|["']$/g, "");
+      continue;
+    }
+    if (arg === "--part" && argv[i + 1]) {
+      partFilter = argv[++i].replace(/^["']|["']$/g, "");
     }
   }
-  return null;
+
+  if (limit != null && (!Number.isFinite(limit) || limit <= 0)) {
+    console.error("--limit は正の整数で指定してください");
+    process.exit(1);
+  }
+
+  return { dryRun, limit, partFilter };
 }
 
-/**
- * 楽天APIは単独の1文字トークン（例: Galaxy Z Fold8 の "Z"）を含む
- * keyword を HTTP 400 (keyword is not valid) にする。
- * 検索用には1文字トークンを除き、一致判定は従来どおり phone.name を使う。
- */
-function buildSearchKeyword(phoneName: string): string {
-  const cleaned = phoneName
-    .split(/[\s\u3000]+/)
-    .filter((token) => token.length > 1)
-    .join(" ");
-  return `${cleaned || phoneName} ケース`;
+function filterOffers(
+  offers: AnyOffer[],
+  partNumber: string,
+  options: {
+    /** true: 品番必須。false: JAN検索（JAN一致 or 品番含有のどちらか） */
+    requirePartNumber: boolean;
+    expectedJan?: string | null;
+    excludeMode: ExcludeMode;
+  },
+): {
+  kept: AnyOffer[];
+  excluded: { offer: AnyOffer; reason: ExcludeReason }[];
+  suspicious: { offer: AnyOffer; note: string }[];
+} {
+  const kept: AnyOffer[] = [];
+  const excluded: { offer: AnyOffer; reason: ExcludeReason }[] = [];
+  const suspicious: { offer: AnyOffer; note: string }[] = [];
+
+  for (const offer of offers) {
+    const excludeOnly = matchPartOffer(offer.name, partNumber, {
+      requirePartNumber: false,
+      excludeMode: options.excludeMode,
+    });
+    if (!excludeOnly.ok) {
+      excluded.push({ offer, reason: excludeOnly.reason });
+      continue;
+    }
+
+    const janMatches =
+      !!options.expectedJan &&
+      !!offer.jan_code &&
+      offer.jan_code === options.expectedJan;
+    const janConflicts =
+      !!options.expectedJan &&
+      !!offer.jan_code &&
+      offer.jan_code !== options.expectedJan;
+    const nameMatches = nameContainsPartNumber(offer.name, partNumber);
+
+    if (janConflicts) {
+      suspicious.push({
+        offer,
+        note: `レスポンスJAN不一致 (expected ${options.expectedJan}, got ${offer.jan_code})`,
+      });
+      excluded.push({
+        offer,
+        reason: { type: "part_number_missing" },
+      });
+      continue;
+    }
+
+    if (options.requirePartNumber) {
+      if (!nameMatches) {
+        excluded.push({
+          offer,
+          reason: { type: "part_number_missing" },
+        });
+        continue;
+      }
+    } else if (!janMatches && !nameMatches) {
+      // JAN 検索: 楽天は keyword=JAN のため誤ヒットしやすい
+      excluded.push({
+        offer,
+        reason: { type: "part_number_missing" },
+      });
+      continue;
+    }
+
+    kept.push(offer);
+  }
+
+  return { kept, excluded, suspicious };
+}
+
+/** 価格異常を除外する（list_price または候補中央値の PRICE_FLOOR_RATIO 未満） */
+function applyPriceFloor(
+  offers: AnyOffer[],
+  listPrice: number | null,
+): {
+  kept: AnyOffer[];
+  excluded: { offer: AnyOffer; reason: ExcludeReason }[];
+} {
+  const floorInfo = resolvePriceFloor(
+    listPrice,
+    offers.map((o) => o.price),
+    PRICE_FLOOR_RATIO,
+  );
+  if (!floorInfo) {
+    return { kept: offers, excluded: [] };
+  }
+
+  const kept: AnyOffer[] = [];
+  const excluded: { offer: AnyOffer; reason: ExcludeReason }[] = [];
+  for (const offer of offers) {
+    if (offer.price < floorInfo.floor) {
+      excluded.push({
+        offer,
+        reason: {
+          type: "price_anomaly",
+          price: offer.price,
+          floor: floorInfo.floor,
+          basis: floorInfo.basis,
+        },
+      });
+    } else {
+      kept.push(offer);
+    }
+  }
+  return { kept, excluded };
+}
+
+async function searchSource(
+  source: "rakuten" | "yahoo",
+  part: PartRow,
+): Promise<{
+  offers: AnyOffer[];
+  method: SearchMethod;
+  rawCount: number;
+  apiCalls: number;
+  excluded: { offer: AnyOffer; reason: ExcludeReason }[];
+  suspicious: { offer: AnyOffer; note: string }[];
+}> {
+  const fetchFn = source === "rakuten" ? fetchRakutenOffers : fetchYahooOffers;
+  let apiCalls = 0;
+  let method: SearchMethod = "none";
+  let raw: AnyOffer[] = [];
+  let rawCount = 0;
+
+  const excluded: { offer: AnyOffer; reason: ExcludeReason }[] = [];
+  const suspicious: { offer: AnyOffer; note: string }[] = [];
+
+  if (part.jan_code) {
+    const janResult = await fetchFn(part.jan_code, "jan");
+    apiCalls += janResult.pages;
+    rawCount += janResult.rawCount;
+    // JAN 検索は品番必須にしない（除外語のみ）。JAN 不一致は filter 側で落とす
+    const filtered = filterOffers(janResult.offers, part.part_number, {
+      requirePartNumber: false,
+      expectedJan: part.jan_code,
+      excludeMode: "jan",
+    });
+    excluded.push(...filtered.excluded);
+    suspicious.push(...filtered.suspicious);
+    if (filtered.kept.length > 0) {
+      return {
+        offers: filtered.kept,
+        method: "jan",
+        rawCount,
+        apiCalls,
+        excluded,
+        suspicious,
+      };
+    }
+  }
+
+  // JAN 無し / JAN 0 件 / JAN ヒットが全除外 → 品番検索
+  const kwResult = await fetchFn(part.part_number, "keyword");
+  apiCalls += kwResult.pages;
+  rawCount += kwResult.rawCount;
+  method = "part_number";
+  raw = kwResult.offers;
+
+  const filtered = filterOffers(raw, part.part_number, {
+    requirePartNumber: true,
+    excludeMode: "keyword",
+  });
+  excluded.push(...filtered.excluded);
+  suspicious.push(...filtered.suspicious);
+
+  return {
+    offers: filtered.kept,
+    method,
+    rawCount,
+    apiCalls,
+    excluded,
+    suspicious,
+  };
 }
 
 async function main() {
-  // 起動時に必須環境変数を検証（楽天 accessKey も新APIでは必須）
   const supabaseUrl = requireEnv("NEXT_PUBLIC_SUPABASE_URL");
   const serviceRoleKey = requireEnv("SUPABASE_SERVICE_ROLE_KEY");
   requireEnv("RAKUTEN_APP_ID");
@@ -92,141 +344,270 @@ async function main() {
   requireEnv("VC_SID");
   requireEnv("VC_PID");
 
+  const { dryRun, limit, partFilter } = parseArgs(process.argv.slice(2));
   const supabase = createClient(supabaseUrl, serviceRoleKey);
-  const phoneFilter = parsePhoneFilter(process.argv.slice(2));
 
-  let query = supabase.from("phones").select("id, name").order("name");
+  let query = supabase
+    .from("parts")
+    .select("id, brand, part_number, name, jan_code, list_price")
+    .eq("authenticity", "genuine")
+    .order("part_number");
 
-  if (phoneFilter) {
-    // 部分一致でデバッグ用に絞り込み（例: --phone="iPhone 17"）
-    query = query.ilike("name", `%${phoneFilter}%`);
-    console.log(`機種フィルタ: "${phoneFilter}"`);
+  if (partFilter) {
+    query = query.ilike("part_number", `%${partFilter}%`);
+    console.log(`品番フィルタ: "${partFilter}"`);
   }
 
-  const { data: phones, error: phonesError } = await query;
-
-  if (phonesError) {
-    console.error("phones の取得に失敗しました:", phonesError.message);
+  let { data: partsData, error: partsError } = await query;
+  if (partsError && /jan_code/i.test(partsError.message)) {
+    console.warn(
+      "警告: parts.jan_code 列がありません。migration 適用前のため JAN なしで続行します。",
+    );
+    let fallback = supabase
+      .from("parts")
+      .select("id, brand, part_number, name, list_price")
+      .eq("authenticity", "genuine")
+      .order("part_number");
+    if (partFilter) {
+      fallback = fallback.ilike("part_number", `%${partFilter}%`);
+    }
+    const retry = await fallback;
+    partsData = (retry.data ?? []).map((row) => ({
+      ...row,
+      jan_code: null,
+    }));
+    partsError = retry.error;
+  }
+  if (partsError) {
+    console.error("parts の取得に失敗しました:", partsError.message);
     process.exit(1);
   }
 
-  if (!phones || phones.length === 0) {
-    console.log("処理対象の機種がありません。");
+  let parts = (partsData ?? []) as PartRow[];
+
+  // DB に JAN が無い場合はローカル seed CSV で補完（主に dry-run / migration 前）
+  const missingJan = parts.filter((p) => !p.jan_code).length;
+  if (missingJan > 0) {
+    const fromCsv = loadJanFromSeedCsv();
+    let filled = 0;
+    parts = parts.map((p) => {
+      if (p.jan_code) return p;
+      const jan = fromCsv.get(p.part_number) ?? null;
+      if (jan) filled += 1;
+      return { ...p, jan_code: jan };
+    });
+    if (filled > 0) {
+      console.log(
+        `JAN補完: seed CSV から ${filled} 件（DB未設定 ${missingJan} 件中）`,
+      );
+    }
+  }
+
+  if (limit != null) {
+    parts = parts.slice(0, limit);
+  }
+
+  if (parts.length === 0) {
+    console.log("処理対象の部品がありません。");
     return;
   }
 
-  console.log(`処理対象: ${phones.length} 機種\n`);
+  console.log(
+    `処理対象: ${parts.length} 部品` +
+      (dryRun ? "（dry-run: DB 書き込みなし）" : "") +
+      "\n",
+  );
 
+  const allStats: PartSyncStats[] = [];
   let totalRakuten = 0;
   let totalYahoo = 0;
   let successCount = 0;
   let errorCount = 0;
+  let totalApiCalls = 0;
 
-  for (let i = 0; i < phones.length; i++) {
-    const phone = phones[i] as PhoneRow;
-    const keyword = buildSearchKeyword(phone.name);
-    if (keyword !== `${phone.name} ケース`) {
-      console.log(`${phone.name}: 検索キーワード "${keyword}"`);
-    }
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i];
+    const stats: PartSyncStats = {
+      partNumber: part.part_number,
+      janCode: part.jan_code,
+      method: "none",
+      rakutenRaw: 0,
+      yahooRaw: 0,
+      rakutenKept: 0,
+      yahooKept: 0,
+      excluded: [],
+      suspicious: [],
+      apiCalls: 0,
+    };
 
     try {
-      // レート制限回避のため楽天→Yahoo を直列実行（片方失敗しても他方は保存）
-      let rakutenOffers: Awaited<ReturnType<typeof fetchRakutenOffers>> = [];
-      let yahooOffers: Awaited<ReturnType<typeof fetchYahooOffers>> = [];
       let rakutenFailed = false;
       let yahooFailed = false;
+      let rakutenOffers: AnyOffer[] = [];
+      let yahooOffers: AnyOffer[] = [];
+      let rakutenMethod: SearchMethod = "none";
+      let yahooMethod: SearchMethod = "none";
 
       try {
-        rakutenOffers = await fetchRakutenOffers(keyword);
+        const r = await searchSource("rakuten", part);
+        rakutenOffers = r.offers;
+        rakutenMethod = r.method;
+        stats.rakutenRaw = r.rawCount;
+        stats.apiCalls += r.apiCalls;
+        for (const ex of r.excluded) {
+          stats.excluded.push({
+            source: "rakuten",
+            name: ex.offer.name,
+            reason: formatExcludeReason(ex.reason),
+          });
+        }
+        for (const s of r.suspicious) {
+          stats.suspicious.push({
+            source: "rakuten",
+            name: s.offer.name,
+            note: s.note,
+          });
+        }
       } catch (err) {
         rakutenFailed = true;
         const msg = err instanceof Error ? err.message : String(err);
-        console.error(`${phone.name}: 楽天エラー — ${msg}`);
+        console.error(`${part.part_number}: 楽天エラー — ${msg}`);
       }
 
-      await sleep(500);
+      await sleep(BETWEEN_API_GAP_MS);
 
       try {
-        yahooOffers = await fetchYahooOffers(keyword);
+        const y = await searchSource("yahoo", part);
+        yahooOffers = y.offers;
+        yahooMethod = y.method;
+        stats.yahooRaw = y.rawCount;
+        stats.apiCalls += y.apiCalls;
+        for (const ex of y.excluded) {
+          stats.excluded.push({
+            source: "yahoo",
+            name: ex.offer.name,
+            reason: formatExcludeReason(ex.reason),
+          });
+        }
+        for (const s of y.suspicious) {
+          stats.suspicious.push({
+            source: "yahoo",
+            name: s.offer.name,
+            note: s.note,
+          });
+        }
       } catch (err) {
         yahooFailed = true;
         const msg = err instanceof Error ? err.message : String(err);
-        console.error(`${phone.name}: Yahooエラー — ${msg}`);
+        console.error(`${part.part_number}: Yahooエラー — ${msg}`);
       }
 
-      const rakutenBefore = rakutenOffers.length;
-      const yahooBefore = yahooOffers.length;
+      // 採用メソッド: どちらかが jan なら jan、それ以外は part_number
+      if (rakutenMethod === "jan" || yahooMethod === "jan") {
+        stats.method = "jan";
+      } else if (
+        rakutenMethod === "part_number" ||
+        yahooMethod === "part_number"
+      ) {
+        stats.method = "part_number";
+      }
+
+      // 価格異常チェック（両ソース合算の候補に対して）
+      const beforePrice = [...rakutenOffers, ...yahooOffers];
+      const priced = applyPriceFloor(beforePrice, part.list_price ?? null);
+      for (const ex of priced.excluded) {
+        stats.excluded.push({
+          source: ex.offer.source,
+          name: ex.offer.name,
+          reason: formatExcludeReason(ex.reason),
+        });
+        console.log(
+          `  価格異常: [${ex.offer.source}] ¥${ex.offer.price} ${ex.offer.name.slice(0, 60)}`,
+        );
+      }
+      const pricedKeys = new Set(
+        priced.kept.map((o) => `${o.source}::${o.item_code}`),
+      );
       rakutenOffers = rakutenOffers.filter((o) =>
-        isMatchingPhoneModel(phone.name, o.name),
+        pricedKeys.has(`${o.source}::${o.item_code}`),
       );
       yahooOffers = yahooOffers.filter((o) =>
-        isMatchingPhoneModel(phone.name, o.name),
+        pricedKeys.has(`${o.source}::${o.item_code}`),
       );
-      const rakutenExcluded = rakutenBefore - rakutenOffers.length;
-      const yahooExcluded = yahooBefore - yahooOffers.length;
 
-      if (rakutenExcluded > 0) {
-        console.log(
-          `${phone.name}: 楽天${rakutenBefore}件中${rakutenExcluded}件を機種名不一致で除外`,
-        );
-      }
-      if (yahooExcluded > 0) {
-        console.log(
-          `${phone.name}: Yahoo${yahooBefore}件中${yahooExcluded}件を機種名不一致で除外`,
-        );
-      }
+      stats.rakutenKept = rakutenOffers.length;
+      stats.yahooKept = yahooOffers.length;
+      totalApiCalls += stats.apiCalls;
 
       const fetchedAt = new Date().toISOString();
       const rows: OfferRow[] = [
         ...rakutenOffers.map((o) => ({
-          phone_id: phone.id,
-          ...o,
+          part_id: part.id,
+          source: o.source,
+          item_code: o.item_code,
+          name: o.name,
+          brand: o.brand,
+          price: o.price,
+          url: o.url,
+          image_url: o.image_url,
+          review_count: o.review_count,
+          review_rate: o.review_rate,
+          is_shipping_free: o.is_shipping_free,
           fetched_at: fetchedAt,
         })),
         ...yahooOffers.map((o) => ({
-          phone_id: phone.id,
-          ...o,
+          part_id: part.id,
+          source: o.source,
+          item_code: o.item_code,
+          name: o.name,
+          brand: o.brand,
+          price: o.price,
+          url: o.url,
+          image_url: o.image_url,
+          review_count: o.review_count,
+          review_rate: o.review_rate,
+          is_shipping_free: o.is_shipping_free,
           fetched_at: fetchedAt,
         })),
       ];
 
-      if (rows.length > 0) {
-        const { error: upsertError } = await supabase
-          .from("marketplace_offers")
-          .upsert(rows, {
-            onConflict: "phone_id,source,item_code",
-          });
+      const keptKeys = new Set(rows.map((r) => `${r.source}::${r.item_code}`));
 
-        if (upsertError) {
-          throw new Error(`upsert失敗: ${upsertError.message}`);
+      if (!dryRun) {
+        if (rows.length > 0) {
+          const { error: upsertError } = await supabase
+            .from("part_offers")
+            .upsert(rows, { onConflict: "part_id,source,item_code" });
+          if (upsertError) {
+            throw new Error(`upsert失敗: ${upsertError.message}`);
+          }
         }
-      }
 
-      // 既存行のうち新 matcher で不一致のものを削除（upsert だけでは残るため）
-      const { data: existingOffers, error: existingError } = await supabase
-        .from("marketplace_offers")
-        .select("id, name")
-        .eq("phone_id", phone.id);
-
-      if (existingError) {
-        throw new Error(`既存offers取得失敗: ${existingError.message}`);
-      }
-
-      const staleIds = (existingOffers ?? [])
-        .filter((row) => !isMatchingPhoneModel(phone.name, row.name))
-        .map((row) => row.id);
-
-      if (staleIds.length > 0) {
-        const { error: deleteError } = await supabase
-          .from("marketplace_offers")
-          .delete()
-          .in("id", staleIds);
-        if (deleteError) {
-          throw new Error(`不一致offers削除失敗: ${deleteError.message}`);
+        // 今回取得できなかった既存行を削除
+        const { data: existing, error: existingError } = await supabase
+          .from("part_offers")
+          .select("id, source, item_code")
+          .eq("part_id", part.id);
+        if (existingError) {
+          throw new Error(`既存offers取得失敗: ${existingError.message}`);
         }
-        console.log(
-          `${phone.name}: 既存${staleIds.length}件を機種名不一致で削除`,
-        );
+
+        const staleIds = (existing ?? [])
+          .filter((row) => !keptKeys.has(`${row.source}::${row.item_code}`))
+          .map((row) => row.id);
+
+        if (staleIds.length > 0) {
+          const { error: deleteError } = await supabase
+            .from("part_offers")
+            .delete()
+            .in("id", staleIds);
+          if (deleteError) {
+            throw new Error(`旧offers削除失敗: ${deleteError.message}`);
+          }
+          console.log(
+            `${part.part_number}: 取得漏れの既存 ${staleIds.length} 件を削除`,
+          );
+        }
       }
 
       if (rakutenFailed && yahooFailed) {
@@ -237,24 +618,116 @@ async function main() {
         totalYahoo += yahooOffers.length;
       }
 
+      const excludeSummary =
+        stats.excluded.length > 0
+          ? ` / 除外${stats.excluded.length}`
+          : "";
       console.log(
-        `${phone.name}: 楽天${rakutenOffers.length}件、Yahoo${yahooOffers.length}件 保存`,
+        `${part.part_number}` +
+          (part.jan_code ? ` JAN=${part.jan_code}` : " JANなし") +
+          `: method=${stats.method}` +
+          ` 楽天 raw${stats.rakutenRaw}→${stats.rakutenKept}` +
+          ` Yahoo raw${stats.yahooRaw}→${stats.yahooKept}` +
+          excludeSummary +
+          ` API=${stats.apiCalls}`,
       );
+
+      if (dryRun && stats.excluded.length > 0) {
+        const reasonCounts = new Map<string, number>();
+        for (const ex of stats.excluded) {
+          reasonCounts.set(ex.reason, (reasonCounts.get(ex.reason) ?? 0) + 1);
+        }
+        for (const [reason, count] of reasonCounts) {
+          console.log(`  除外: ${reason} × ${count}`);
+        }
+      }
     } catch (err) {
       errorCount += 1;
       const message = err instanceof Error ? err.message : String(err);
-      console.error(`${phone.name}: エラー — ${message}`);
+      console.error(`${part.part_number}: エラー — ${message}`);
     }
 
-    // レート制限対策: 機種間は2秒待機
-    if (i < phones.length - 1) {
-      await sleep(2000);
+    allStats.push(stats);
+
+    if (i < parts.length - 1) {
+      await sleep(PART_GAP_MS);
     }
   }
 
   console.log("\n--- サマリー ---");
-  console.log(`成功: ${successCount} 機種 / 失敗: ${errorCount} 機種`);
-  console.log(`合計: 楽天 ${totalRakuten} 件、Yahoo ${totalYahoo} 件`);
+  console.log(`成功: ${successCount} / 失敗: ${errorCount}`);
+  console.log(`合計オファー: 楽天 ${totalRakuten} / Yahoo ${totalYahoo}`);
+  console.log(`API呼び出し: ${totalApiCalls} 回`);
+
+  const byMethod = { jan: 0, part_number: 0, none: 0 };
+  for (const s of allStats) byMethod[s.method] += 1;
+  console.log(
+    `検索方法: JAN ${byMethod.jan} / 品番 ${byMethod.part_number} / なし ${byMethod.none}`,
+  );
+
+  const reasonTotals = new Map<string, number>();
+  for (const s of allStats) {
+    for (const ex of s.excluded) {
+      // 理由をざっくりカテゴリ化（中古/本体/対応/価格異常 等）
+      let key = ex.reason;
+      const kw = ex.reason.match(/^除外語「(.+)」$/);
+      if (kw) key = `除外語「${kw[1]}」`;
+      else if (ex.reason.startsWith("価格異常")) key = "価格異常";
+      else if (ex.reason.includes("品番")) key = "品番不一致";
+      reasonTotals.set(key, (reasonTotals.get(key) ?? 0) + 1);
+    }
+  }
+  if (reasonTotals.size > 0) {
+    console.log("\n除外理由の合計:");
+    for (const [reason, count] of [...reasonTotals.entries()].sort(
+      (a, b) => b[1] - a[1],
+    )) {
+      console.log(`  ${reason}: ${count}`);
+    }
+  }
+
+  const zeroOffer = allStats.filter(
+    (s) => s.rakutenKept + s.yahooKept === 0,
+  );
+  console.log(`\n採用0件の部品: ${zeroOffer.length} 件`);
+  for (const s of zeroOffer) {
+    console.log(
+      `  - ${s.partNumber}` +
+        (s.janCode ? ` JAN=${s.janCode}` : "") +
+        ` method=${s.method} raw楽天${s.rakutenRaw}/Yahoo${s.yahooRaw} 除外${s.excluded.length}`,
+    );
+  }
+
+  const suspiciousAll = allStats.flatMap((s) =>
+    s.suspicious.map((x) => ({ part: s.partNumber, ...x })),
+  );
+  if (suspiciousAll.length > 0) {
+    console.log("\n--- 誤マッチ疑い ---");
+    for (const s of suspiciousAll.slice(0, 50)) {
+      console.log(
+        `- [${s.part}] ${s.source}: ${s.note} / ${s.name.slice(0, 80)}`,
+      );
+    }
+    if (suspiciousAll.length > 50) {
+      console.log(`  …他 ${suspiciousAll.length - 50} 件`);
+    }
+  } else {
+    console.log("\n誤マッチ疑い: なし");
+  }
+
+  // 全件実行の概算（この実行が limit 付きの場合）
+  if (limit != null && partsData && partsData.length > limit) {
+    const avgCalls = totalApiCalls / Math.max(parts.length, 1);
+    const fullParts = partsData.length;
+    const estCalls = Math.round(avgCalls * fullParts);
+    const avgSec =
+      (PART_GAP_MS + BETWEEN_API_GAP_MS + 2300) / 1000; // ページ待ち概算
+    const estMin = ((avgSec * fullParts) / 60).toFixed(1);
+    console.log(
+      `\n全件(${fullParts})想定: API約 ${estCalls} 回 / 所要約 ${estMin} 分` +
+        `（今回平均 ${avgCalls.toFixed(1)} call/部品）`,
+    );
+  }
 }
 
 main().catch((err) => {

@@ -5,692 +5,862 @@
 <title>Panasonic shaver 抽出レビュー</title>
 <style>
   body { font-family: system-ui, sans-serif; margin: 0; background: #f6f6f4; color: #222; }
-  header { padding: 16px 24px; background: #fff; border-bottom: 1px solid #ddd; position: sticky; top: 0; }
+  header { padding: 16px 24px; background: #fff; border-bottom: 1px solid #ddd; position: sticky; top: 0; z-index: 2; }
   main { padding: 16px 24px; }
   .row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; background: #fff;
          border: 1px solid #ddd; margin-bottom: 16px; padding: 12px; }
+  .row.has-warn { border-color: #c45c26; background: #fff6f0; }
+  .row.has-changed { box-shadow: inset 3px 0 0 #2a6f97; }
   .img img { max-width: 100%; height: auto; border: 1px solid #ccc; }
   .meta h2 { margin: 0 0 8px; font-size: 16px; }
   .meta p { margin: 4px 0; font-size: 14px; }
   .notes { color: #666; font-size: 12px; }
+  .warn-list { margin: 8px 0; padding-left: 1.2em; color: #8a2b0a; font-size: 13px; }
+  .diff { margin-top: 8px; padding: 8px; background: #eef6fb; border: 1px solid #b5d3e7; font-size: 13px; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 6px;
+            border-radius: 3px; vertical-align: middle; }
+  .badge.warn { background: #f3d2c2; color: #6b2410; }
+  .badge.changed { background: #cfe3f2; color: #184862; }
   button { margin-right: 8px; }
+  .summary { color: #444; font-size: 13px; margin-top: 6px; }
+  .parts-jan { background: #fff; border: 1px solid #ddd; padding: 12px 16px; margin-bottom: 20px; }
+  .parts-jan table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .parts-jan th, .parts-jan td { border-bottom: 1px solid #eee; padding: 4px 8px; text-align: left; }
+  .parts-jan .miss { color: #a33; font-weight: 600; }
   @media (max-width: 900px) { .row { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <header>
   <strong>Panasonic シェーバー替刃 抽出レビュー</strong>
+  <div class="summary">警告行: 1 / 変更行: 0 / 全行: 47</div>
   <div style="margin-top:8px">
     <button type="button" id="export">確認OKの行IDを JSON 出力</button>
     <button type="button" id="check-all">すべてチェック</button>
+    <button type="button" id="check-clear">チェック解除</button>
     <span id="status"></span>
   </div>
 </header>
 <main>
 
-<section class="row" id="p1-coord-r0">
-  <div class="img"><img src="row-images/p1-coord-r0.png" alt="p1-coord-r0" /></div>
-  <div class="meta">
-    <h2>p1-coord-r0 <small>page 1</small></h2>
-    <p><strong>シリーズ</strong>: ラムダッシュ PRO 6枚刃</p>
-    <p><strong>本体</strong>: ES-L650DES, ES-L670UES, ES-L650D, ES-L650U, ES-L690U</p>
-    <p><strong>外刃</strong>: —</p>
-    <p><strong>内刃</strong>: —</p>
-    <p><strong>セット刃</strong>: ES9610（一体型）</p>
-    <p class="notes">座標抽出（page1右）</p>
-    <label><input type="checkbox" data-row-id="p1-coord-r0" /> 確認OK</label>
-  </div>
+<section class="parts-jan">
+  <h2>替刃一覧と JANコード（page1 左）</h2>
+  <p class="notes">バーコード画像から復号。チェックディジット不正・未取得は警告に出ます。</p>
+  <table>
+    <thead><tr><th>#</th><th>品番</th><th>種別</th><th>JAN</th><th>希望小売</th><th>交換目安</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>ES9006</td><td>blade_set</td><td>4989602849537</td><td>6,600</td><td>外刃 約1年 / 内刃 約2年</td></tr><tr><td>2</td><td>ES9011</td><td>blade_set</td><td>4547441242010</td><td>6,820</td><td>外刃 約1年 / 内刃 約2年</td></tr><tr><td>3</td><td>ES9012</td><td>blade_set</td><td>4547441284928</td><td>5,830</td><td>外刃 約1年 / 内刃 約2年</td></tr><tr><td>4</td><td>ES9013</td><td>blade_set</td><td>4547441432756</td><td>6,600</td><td>外刃 約1年 / 内刃 約2年</td></tr><tr><td>5</td><td>ES9014</td><td>blade_set</td><td>4547441355246</td><td>6,820</td><td>外刃 約1年 / 内刃 約2年</td></tr><tr><td>6</td><td>ES9015</td><td>blade_set</td><td>4549077460073</td><td>6,600</td><td>外刃 約1年 / 内刃 約2年</td></tr><tr><td>7</td><td>ES9020</td><td>blade_set</td><td>4547441432701</td><td>8,360</td><td>外刃 約1年 / 内刃 約2年</td></tr><tr><td>8</td><td>ES9021</td><td>blade_set</td><td>4547441432671</td><td>8,360</td><td>外刃 約1年 / 内刃 約2年</td></tr><tr><td>9</td><td>ES9025</td><td>blade_set</td><td>4547441825565</td><td>8,030</td><td>外刃 約1年 / 内刃 約2年</td></tr><tr><td>10</td><td>ES9027</td><td>blade_set</td><td>4547441870169</td><td>8,030</td><td>外刃 約1年 / 内刃 約2年</td></tr><tr><td>11</td><td>ES9032</td><td>blade_set</td><td>4902704814715</td><td>8,470</td><td>外刃 約1年 / 内刃 約2年</td></tr><tr><td>12</td><td>ES9034</td><td>blade_set</td><td>4549077460059</td><td>9,350</td><td>外刃 約1年 / 内刃 約2年</td></tr><tr><td>13</td><td>ES9036</td><td>blade_set</td><td>4549077974075</td><td>9,350</td><td>外刃 約1年 / 内刃 約2年</td></tr><tr><td>14</td><td>ES9038</td><td>blade_set</td><td>4549980355190</td><td>9,350</td><td>外刃 約1年 / 内刃 約2年</td></tr><tr><td>15</td><td>ES9040</td><td>blade_set</td><td>4549980490839</td><td>10,450</td><td>外刃 約1年 / 内刃 約2年</td></tr><tr><td>16</td><td>ES9063</td><td>outer_blade</td><td>4989602849520</td><td>4,290</td><td>約1年</td></tr><tr><td>17</td><td>ES9064</td><td>inner_blade</td><td>4989602849629</td><td>2,860</td><td>約2年</td></tr><tr><td>18</td><td>ES9065</td><td>outer_blade</td><td>4547441242034</td><td>4,400</td><td>約1年</td></tr><tr><td>19</td><td>ES9067</td><td>outer_blade</td><td>4547441355222</td><td>4,400</td><td>約1年</td></tr><tr><td>20</td><td>ES9068</td><td>inner_blade</td><td>4547441355239</td><td>2,970</td><td>約2年</td></tr><tr><td>21</td><td>ES9081</td><td>outer_blade</td><td>4989602350859</td><td>4,290</td><td>約1年</td></tr><tr><td>22</td><td>ES9085</td><td>outer_blade</td><td>4547441284935</td><td>3,520</td><td>約1年</td></tr><tr><td>23</td><td>ES9087</td><td>outer_blade</td><td>4547441432763</td><td>4,070</td><td>約1年</td></tr><tr><td>24</td><td>ES9089</td><td>outer_blade</td><td>4549077460066</td><td>4,070</td><td>約1年</td></tr><tr><td>25</td><td>ES9092</td><td>outer_blade</td><td>4549980885543</td><td>5,170</td><td>約1年</td></tr><tr><td>26</td><td>ES9161</td><td>outer_blade</td><td>4547441432749</td><td>5,940</td><td>約1年</td></tr><tr><td>27</td><td>ES9163</td><td>outer_blade</td><td>4547441432732</td><td>5,940</td><td>約1年</td></tr><tr><td>28</td><td>ES9165</td><td>outer_blade</td><td>4547441825558</td><td>5,610</td><td>約1年</td></tr><tr><td>29</td><td>ES9167</td><td>outer_blade</td><td>4547441870176</td><td>5,610</td><td>約1年</td></tr><tr><td>30</td><td>ES9170</td><td>inner_blade</td><td>4547441920635</td><td>2,970</td><td>約2年</td></tr><tr><td>31</td><td>ES9173</td><td>outer_blade</td><td>4902704814647</td><td>6,050</td><td>約1年</td></tr><tr><td>32</td><td>ES9175</td><td>outer_blade</td><td>4549077460042</td><td>6,930</td><td>約1年</td></tr><tr><td>33</td><td>ES9177</td><td>outer_blade</td><td>4549077974068</td><td>6,930</td><td>約1年</td></tr><tr><td>34</td><td>ES9179</td><td>outer_blade</td><td>4549980355183</td><td>6,930</td><td>約1年</td></tr><tr><td>35</td><td>ES9181</td><td>outer_blade</td><td>4549980490846</td><td>8,030</td><td>約1年</td></tr><tr><td>36</td><td>ES9310</td><td>blade_set</td><td>4549980885550</td><td>7,700</td><td>外刃 約1年 / 内刃 約2年</td></tr><tr><td>37</td><td>ES9392</td><td>blade_set</td><td>4902710225239</td><td>1,430</td><td>外刃 約1年 / 内刃 約2年</td></tr><tr><td>38</td><td>ES9510</td><td>blade_set</td><td>4549980809655</td><td>10,890</td><td>約1.5年</td></tr><tr><td>39</td><td>ES9600</td><td>blade_set</td><td>4549980490822</td><td>12,650</td><td>約1.5年</td></tr><tr><td>40</td><td>ES9610</td><td>blade_set</td><td>4549980809648</td><td>オープン</td><td>約1.5年</td></tr><tr><td>41</td><td>ES9852</td><td>inner_blade</td><td>4989602527596</td><td>2,310</td><td>約2年</td></tr><tr><td>42</td><td>ES9857</td><td>outer_blade</td><td>4989602529507</td><td>2,640</td><td>約1年</td></tr><tr><td>43</td><td>ES9859</td><td>outer_blade</td><td>4989602529491</td><td>2,640</td><td>約1年</td></tr><tr><td>44</td><td>ES9863</td><td>outer_blade</td><td>4549077770073</td><td>2,640</td><td>約1年</td></tr><tr><td>45</td><td>ES9932</td><td>inner_blade</td><td>4902710230271</td><td>1,430</td><td>約2年</td></tr><tr><td>46</td><td>ES9933</td><td>outer_blade</td><td>4902710230288</td><td>1,760</td><td>約1年</td></tr><tr><td>47</td><td>ES9942</td><td>inner_blade</td><td>4902710221743</td><td>1,485</td><td>約2年</td></tr><tr><td>48</td><td>ES9943</td><td>outer_blade</td><td>4902710227110</td><td>1,540</td><td>約1年</td></tr><tr><td>49</td><td>ES-9S51</td><td>blade_set</td><td>4550719178140</td><td>オープン</td><td>約1.5年</td></tr><tr><td>50</td><td>ES-9S62</td><td>blade_set</td><td>4550719178157</td><td>オープン</td><td>約1.5年</td></tr>
+    </tbody>
+  </table>
 </section>
 
-<section class="row" id="p1-coord-r1">
-  <div class="img"><img src="row-images/p1-coord-r1.png" alt="p1-coord-r1" /></div>
-  <div class="meta">
-    <h2>p1-coord-r1 <small>page 1</small></h2>
-    <p><strong>シリーズ</strong>: —</p>
-    <p><strong>本体</strong>: ES-LS9PES, ES-LS9P, ES-LS9AX, ES-LS5B, ES-CLS5A, ES-LS9Q, ES-LS9BX, ES-LS5C, ES-CLS9AX, ES-LS9CX, ES-LS5P, ES-CLS9N, ES-LS9N, ES-LS5Q, ES-LS5A</p>
-    <p><strong>外刃</strong>: —</p>
-    <p><strong>内刃</strong>: —</p>
-    <p><strong>セット刃</strong>: ES9600（一体型）</p>
-    <p class="notes">座標抽出（page1右）</p>
-    <label><input type="checkbox" data-row-id="p1-coord-r1" /> 確認OK</label>
-  </div>
-</section>
 
-<section class="row" id="p1-coord-r2">
-  <div class="img"><img src="row-images/p1-coord-r2.png" alt="p1-coord-r2" /></div>
-  <div class="meta">
-    <h2>p1-coord-r2 <small>page 1</small></h2>
-    <p><strong>シリーズ</strong>: ラムダッシュパームインPRO 6枚刃</p>
-    <p><strong>本体</strong>: ES-P650UES, ES-P650U, ES-P680U, ES-P690U</p>
-    <p><strong>外刃</strong>: —</p>
-    <p><strong>内刃</strong>: —</p>
-    <p><strong>セット刃</strong>: ES-9S62（一体型）</p>
-    <p class="notes">座標抽出（page1右）</p>
-    <label><input type="checkbox" data-row-id="p1-coord-r2" /> 確認OK</label>
-  </div>
-</section>
-
-<section class="row" id="p1-coord-r3">
-  <div class="img"><img src="row-images/p1-coord-r3.png" alt="p1-coord-r3" /></div>
-  <div class="meta">
-    <h2>p1-coord-r3 <small>page 1</small></h2>
-    <p><strong>シリーズ</strong>: ラムダッシュ PRO 5枚刃</p>
-    <p><strong>本体</strong>: ES-NL5F2UES, ES-NL5F2U, ES-L552D, ES-NL5H2U, ES-L552U, ES-L572D, ES-L572U</p>
-    <p><strong>外刃</strong>: —</p>
-    <p><strong>内刃</strong>: —</p>
-    <p><strong>セット刃</strong>: ES-9S51（一体型）</p>
-    <p class="notes">座標抽出（page1右）</p>
-    <label><input type="checkbox" data-row-id="p1-coord-r3" /> 確認OK</label>
-  </div>
-</section>
-
-<section class="row" id="p1-coord-r4">
-  <div class="img"><img src="row-images/p1-coord-r4.png" alt="p1-coord-r4" /></div>
-  <div class="meta">
-    <h2>p1-coord-r4 <small>page 1</small></h2>
-    <p><strong>シリーズ</strong>: —</p>
-    <p><strong>本体</strong>: ES-L550DES, ES-L550D, ES-L570D, ES-L580U, ES-L550U, ES-L570W, ES-L551D, ES-L571D, ES-L551U, ES-L571U</p>
-    <p><strong>外刃</strong>: —</p>
-    <p><strong>内刃</strong>: —</p>
-    <p><strong>セット刃</strong>: ES9510（一体型）</p>
-    <p class="notes">座標抽出（page1右）</p>
-    <label><input type="checkbox" data-row-id="p1-coord-r4" /> 確認OK</label>
-  </div>
-</section>
-
-<section class="row" id="p1-coord-r5">
-  <div class="img"><img src="row-images/p1-coord-r5.png" alt="p1-coord-r5" /></div>
-  <div class="meta">
-    <h2>p1-coord-r5 <small>page 1</small></h2>
-    <p><strong>シリーズ</strong>: —</p>
-    <p><strong>本体</strong>: ES-CLV5GES, ES-CLV5G, ES-L512W, ES-LV5U, ES-LV7J, ES-LV9V, ES-CLV5U, ES-L532W, ES-LV5V, ES-LV7U, ES-LV9W, ES-CLV7G, ES-LV5G, ES-LV5W, ES-LV7V, ES-NL5B2W, ES-CLV7U, ES-LV5H, ES-LV7G, ES-LV7W, ES-NL5D2W, ES-CLV9U, ES-LV5J, ES-LV7H, ES-LV9U</p>
-    <p><strong>外刃</strong>: ES9181</p>
-    <p><strong>内刃</strong>: ES9170</p>
-    <p><strong>セット刃</strong>: ES9040</p>
-    <p class="notes">座標抽出（page1右）</p>
-    <label><input type="checkbox" data-row-id="p1-coord-r5" /> 確認OK</label>
-  </div>
-</section>
-
-<section class="row" id="p1-coord-r6">
-  <div class="img"><img src="row-images/p1-coord-r6.png" alt="p1-coord-r6" /></div>
-  <div class="meta">
-    <h2>p1-coord-r6 <small>page 1</small></h2>
-    <p><strong>シリーズ</strong>: ラムダッシュパームイン 5枚刃</p>
-    <p><strong>本体</strong>: ES-PV3AES, ES-PV3A, ES-NP5D0U, ES-PV6A, ES-NP5F0U, ES-PV70, ES-P530U, ES-PVHF, ES-P550U</p>
-    <p><strong>外刃</strong>: ES9181</p>
-    <p><strong>内刃</strong>: ES9170</p>
-    <p><strong>セット刃</strong>: ES9040</p>
-    <p class="notes">座標抽出（page1右）</p>
-    <label><input type="checkbox" data-row-id="p1-coord-r6" /> 確認OK</label>
-  </div>
-</section>
-
-<section class="row" id="p1-coord-r7">
-  <div class="img"><img src="row-images/p1-coord-r7.png" alt="p1-coord-r7" /></div>
-  <div class="meta">
-    <h2>p1-coord-r7 <small>page 1</small></h2>
-    <p><strong>シリーズ</strong>: ラムダッシュ 5枚刃</p>
-    <p><strong>本体</strong>: ES-CLV5EES, ES-CLV5E, ES-CLV7T, ES-CLV9FX, ES-LV5F, ES-LV9E, ES-CLV5F, ES-CLV8E, ES-CSV6S, ES-LV5T, ES-LV9EX, ES-CLV5T, ES-CLV9E, ES-ELV7E, ES-LV7E, ES-LV9F, ES-CLV7E, ES-CLV9EX, ES-ELV7T, ES-LV7F, ES-LV9FX, ES-CLV7F, ES-CLV9F, ES-LV5E, ES-LV7T, ES-TLVFE</p>
-    <p><strong>外刃</strong>: ES9179</p>
-    <p><strong>内刃</strong>: ES9170</p>
-    <p><strong>セット刃</strong>: ES9038</p>
-    <p class="notes">座標抽出（page1右）</p>
-    <label><input type="checkbox" data-row-id="p1-coord-r7" /> 確認OK</label>
-  </div>
-</section>
-
-<section class="row" id="p2-x42-y40-r0">
-  <div class="img"><img src="row-images/p2-x42-y40-r0.png" alt="p2-x42-y40-r0" /></div>
-  <div class="meta">
-    <h2>p2-x42-y40-r0 <small>page 2</small></h2>
-    <p><strong>シリーズ</strong>: ラムダッシュ 5枚刃</p>
-    <p><strong>本体</strong>: ES-CLV5C, ES-CLV9CX, ES-ELV7D, ES-LV9D, ES-CLV5D, ES-CLV9D, ES-LV5C, ES-LV9DX, ES-CLV7C, ES-CLV9DX, ES-LV5D, ES-NLV5DKT, ES-CLV7D, ES-CSV6Q, ES-LV7C, ES-NLV7DKT, ES-CLV8C, ES-CSV6R, ES-LV7D, ES-XLV9C, ES-CLV8D, ES-CV70, ES-LV9C, ES-CLV9C, ES-ELV7C, ES-LV9CX</p>
-    <p><strong>外刃</strong>: ES9177</p>
-    <p><strong>内刃</strong>: ES9170</p>
-    <p><strong>セット刃</strong>: ES9036</p>
-    <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p2-x42-y40-r0" /> 確認OK</label>
-  </div>
-</section>
-
-<section class="row" id="p2-x42-y40-r1">
+<section class="row has-warn" id="p2-x42-y40-r1">
   <div class="img"><img src="row-images/p2-x42-y40-r1.png" alt="p2-x42-y40-r1" /></div>
   <div class="meta">
-    <h2>p2-x42-y40-r1 <small>page 2</small></h2>
+    <h2>p2-x42-y40-r1 <small>page 2</small> <span class="badge warn">警告</span></h2>
     <p><strong>シリーズ</strong>: —</p>
     <p><strong>本体</strong>: ES-CLV5A, ES-ELV7AE3, ES-CLV5B, ES-LV5A, ES-CLV7A, ES-LV5B, ES-CLV7B, ES-LV7A, ES-CLV8A, ES-LV7B, ES-CLV8B, ES-LV9A, ES-CLV9A, ES-LV9B, ES-CLV9B, ES-CSV6N, ES-CSV6P, ES-ELV5B, ES-ELV7A</p>
     <p><strong>外刃</strong>: —</p>
     <p><strong>内刃</strong>: ES9170</p>
     <p><strong>セット刃</strong>: ES9038, ES9036, ES9034</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p2-x42-y40-r1" /> 確認OK</label>
+    <ul class="warn-list"><li>本体品番数の不一致: 抽出=19 / 単語塊推定=20</li></ul>
+    
+    <label><input type="checkbox" data-row-id="p2-x42-y40-r1" data-fingerprint="{&quot;devices&quot;:[&quot;ES-CLV5A&quot;,&quot;ES-ELV7AE3&quot;,&quot;ES-CLV5B&quot;,&quot;ES-LV5A&quot;,&quot;ES-CLV7A&quot;,&quot;ES-LV5B&quot;,&quot;ES-CLV7B&quot;,&quot;ES-LV7A&quot;,&quot;ES-CLV8A&quot;,&quot;ES-LV7B&quot;,&quot;ES-CLV8B&quot;,&quot;ES-LV9A&quot;,&quot;ES-CLV9A&quot;,&quot;ES-LV9B&quot;,&quot;ES-CLV9B&quot;,&quot;ES-CSV6N&quot;,&quot;ES-CSV6P&quot;,&quot;ES-ELV5B&quot;,&quot;ES-ELV7A&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[&quot;ES9170&quot;],&quot;blade_set&quot;:[&quot;ES9038&quot;,&quot;ES9036&quot;,&quot;ES9034&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row" id="p1-coord-r0">
+  <div class="img"><img src="row-images/p1-coord-r0.png" alt="p1-coord-r0" /></div>
+  <div class="meta">
+    <h2>p1-coord-r0 <small>page 1</small> </h2>
+    <p><strong>シリーズ</strong>: ラムダッシュ PRO 6枚刃</p>
+    <p><strong>本体</strong>: ES-L650D, ES-L650U, ES-L670U, ES-L690U</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: ES9610（一体型）</p>
+    <p class="notes">座標抽出（page1右）</p>
+    
+    
+    <label><input type="checkbox" data-row-id="p1-coord-r0" data-fingerprint="{&quot;devices&quot;:[&quot;ES-L650D&quot;,&quot;ES-L650U&quot;,&quot;ES-L670U&quot;,&quot;ES-L690U&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;ES9610&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row" id="p1-coord-r1">
+  <div class="img"><img src="row-images/p1-coord-r1.png" alt="p1-coord-r1" /></div>
+  <div class="meta">
+    <h2>p1-coord-r1 <small>page 1</small> </h2>
+    <p><strong>シリーズ</strong>: —</p>
+    <p><strong>本体</strong>: ES-CLS5A, ES-LS5B, ES-LS9AX, ES-LS9P, ES-CLS9AX, ES-LS5C, ES-LS9BX, ES-LS9Q, ES-CLS9N, ES-LS5P, ES-LS9CX, ES-LS5A, ES-LS5Q, ES-LS9N</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: ES9600（一体型）</p>
+    <p class="notes">座標抽出（page1右）</p>
+    
+    
+    <label><input type="checkbox" data-row-id="p1-coord-r1" data-fingerprint="{&quot;devices&quot;:[&quot;ES-CLS5A&quot;,&quot;ES-LS5B&quot;,&quot;ES-LS9AX&quot;,&quot;ES-LS9P&quot;,&quot;ES-CLS9AX&quot;,&quot;ES-LS5C&quot;,&quot;ES-LS9BX&quot;,&quot;ES-LS9Q&quot;,&quot;ES-CLS9N&quot;,&quot;ES-LS5P&quot;,&quot;ES-LS9CX&quot;,&quot;ES-LS5A&quot;,&quot;ES-LS5Q&quot;,&quot;ES-LS9N&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;ES9600&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row" id="p1-coord-r2">
+  <div class="img"><img src="row-images/p1-coord-r2.png" alt="p1-coord-r2" /></div>
+  <div class="meta">
+    <h2>p1-coord-r2 <small>page 1</small> </h2>
+    <p><strong>シリーズ</strong>: ラムダッシュパームインPRO 6枚刃</p>
+    <p><strong>本体</strong>: ES-P650U, ES-P680U, ES-P690U</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: ES-9S62（一体型）</p>
+    <p class="notes">座標抽出（page1右）</p>
+    
+    
+    <label><input type="checkbox" data-row-id="p1-coord-r2" data-fingerprint="{&quot;devices&quot;:[&quot;ES-P650U&quot;,&quot;ES-P680U&quot;,&quot;ES-P690U&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;ES-9S62&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row" id="p1-coord-r3">
+  <div class="img"><img src="row-images/p1-coord-r3.png" alt="p1-coord-r3" /></div>
+  <div class="meta">
+    <h2>p1-coord-r3 <small>page 1</small> </h2>
+    <p><strong>シリーズ</strong>: ラムダッシュ PRO 5枚刃</p>
+    <p><strong>本体</strong>: ES-L552D, ES-NL5F2U, ES-L552U, ES-NL5H2U, ES-L572D, ES-L572U</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: ES-9S51（一体型）</p>
+    <p class="notes">座標抽出（page1右）</p>
+    
+    
+    <label><input type="checkbox" data-row-id="p1-coord-r3" data-fingerprint="{&quot;devices&quot;:[&quot;ES-L552D&quot;,&quot;ES-NL5F2U&quot;,&quot;ES-L552U&quot;,&quot;ES-NL5H2U&quot;,&quot;ES-L572D&quot;,&quot;ES-L572U&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;ES-9S51&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row" id="p1-coord-r4">
+  <div class="img"><img src="row-images/p1-coord-r4.png" alt="p1-coord-r4" /></div>
+  <div class="meta">
+    <h2>p1-coord-r4 <small>page 1</small> </h2>
+    <p><strong>シリーズ</strong>: —</p>
+    <p><strong>本体</strong>: ES-L550D, ES-L570D, ES-L580U, ES-L550U, ES-L570W, ES-L551D, ES-L571D, ES-L551U, ES-L571U</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: ES9510（一体型）</p>
+    <p class="notes">座標抽出（page1右）</p>
+    
+    
+    <label><input type="checkbox" data-row-id="p1-coord-r4" data-fingerprint="{&quot;devices&quot;:[&quot;ES-L550D&quot;,&quot;ES-L570D&quot;,&quot;ES-L580U&quot;,&quot;ES-L550U&quot;,&quot;ES-L570W&quot;,&quot;ES-L551D&quot;,&quot;ES-L571D&quot;,&quot;ES-L551U&quot;,&quot;ES-L571U&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;ES9510&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row" id="p1-coord-r5">
+  <div class="img"><img src="row-images/p1-coord-r5.png" alt="p1-coord-r5" /></div>
+  <div class="meta">
+    <h2>p1-coord-r5 <small>page 1</small> </h2>
+    <p><strong>シリーズ</strong>: —</p>
+    <p><strong>本体</strong>: ES-CLV5G, ES-L512W, ES-LV5U, ES-LV7J, ES-LV9V, ES-CLV5U, ES-L532W, ES-LV5V, ES-LV7U, ES-LV9W, ES-CLV7G, ES-LV5G, ES-LV5W, ES-LV7V, ES-NL5B2W, ES-CLV7U, ES-LV5H, ES-LV7G, ES-LV7W, ES-NL5D2W, ES-CLV9U, ES-LV5J, ES-LV7H, ES-LV9U</p>
+    <p><strong>外刃</strong>: ES9181</p>
+    <p><strong>内刃</strong>: ES9170</p>
+    <p><strong>セット刃</strong>: ES9040</p>
+    <p class="notes">座標抽出（page1右）</p>
+    
+    
+    <label><input type="checkbox" data-row-id="p1-coord-r5" data-fingerprint="{&quot;devices&quot;:[&quot;ES-CLV5G&quot;,&quot;ES-L512W&quot;,&quot;ES-LV5U&quot;,&quot;ES-LV7J&quot;,&quot;ES-LV9V&quot;,&quot;ES-CLV5U&quot;,&quot;ES-L532W&quot;,&quot;ES-LV5V&quot;,&quot;ES-LV7U&quot;,&quot;ES-LV9W&quot;,&quot;ES-CLV7G&quot;,&quot;ES-LV5G&quot;,&quot;ES-LV5W&quot;,&quot;ES-LV7V&quot;,&quot;ES-NL5B2W&quot;,&quot;ES-CLV7U&quot;,&quot;ES-LV5H&quot;,&quot;ES-LV7G&quot;,&quot;ES-LV7W&quot;,&quot;ES-NL5D2W&quot;,&quot;ES-CLV9U&quot;,&quot;ES-LV5J&quot;,&quot;ES-LV7H&quot;,&quot;ES-LV9U&quot;],&quot;outer&quot;:[&quot;ES9181&quot;],&quot;inner&quot;:[&quot;ES9170&quot;],&quot;blade_set&quot;:[&quot;ES9040&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row" id="p1-coord-r6">
+  <div class="img"><img src="row-images/p1-coord-r6.png" alt="p1-coord-r6" /></div>
+  <div class="meta">
+    <h2>p1-coord-r6 <small>page 1</small> </h2>
+    <p><strong>シリーズ</strong>: ラムダッシュパームイン 5枚刃</p>
+    <p><strong>本体</strong>: ES-NP5D0U, ES-PV3A, ES-NP5F0U, ES-PV6A, ES-P530U, ES-PV70, ES-P550U, ES-PVHF</p>
+    <p><strong>外刃</strong>: ES9181</p>
+    <p><strong>内刃</strong>: ES9170</p>
+    <p><strong>セット刃</strong>: ES9040</p>
+    <p class="notes">座標抽出（page1右）</p>
+    
+    
+    <label><input type="checkbox" data-row-id="p1-coord-r6" data-fingerprint="{&quot;devices&quot;:[&quot;ES-NP5D0U&quot;,&quot;ES-PV3A&quot;,&quot;ES-NP5F0U&quot;,&quot;ES-PV6A&quot;,&quot;ES-P530U&quot;,&quot;ES-PV70&quot;,&quot;ES-P550U&quot;,&quot;ES-PVHF&quot;],&quot;outer&quot;:[&quot;ES9181&quot;],&quot;inner&quot;:[&quot;ES9170&quot;],&quot;blade_set&quot;:[&quot;ES9040&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row" id="p1-coord-r7">
+  <div class="img"><img src="row-images/p1-coord-r7.png" alt="p1-coord-r7" /></div>
+  <div class="meta">
+    <h2>p1-coord-r7 <small>page 1</small> </h2>
+    <p><strong>シリーズ</strong>: ラムダッシュ 5枚刃</p>
+    <p><strong>本体</strong>: ES-CLV5E, ES-CLV7T, ES-CLV9FX, ES-LV5F, ES-LV9E, ES-CLV5F, ES-CLV8E, ES-CSV6S, ES-LV5T, ES-LV9EX, ES-CLV5T, ES-CLV9E, ES-ELV7E, ES-LV7E, ES-LV9F, ES-CLV7E, ES-CLV9EX, ES-ELV7T, ES-LV7F, ES-LV9FX, ES-CLV7F, ES-CLV9F, ES-LV5E, ES-LV7T, ES-TLVFE</p>
+    <p><strong>外刃</strong>: ES9179</p>
+    <p><strong>内刃</strong>: ES9170</p>
+    <p><strong>セット刃</strong>: ES9038</p>
+    <p class="notes">座標抽出（page1右）</p>
+    
+    
+    <label><input type="checkbox" data-row-id="p1-coord-r7" data-fingerprint="{&quot;devices&quot;:[&quot;ES-CLV5E&quot;,&quot;ES-CLV7T&quot;,&quot;ES-CLV9FX&quot;,&quot;ES-LV5F&quot;,&quot;ES-LV9E&quot;,&quot;ES-CLV5F&quot;,&quot;ES-CLV8E&quot;,&quot;ES-CSV6S&quot;,&quot;ES-LV5T&quot;,&quot;ES-LV9EX&quot;,&quot;ES-CLV5T&quot;,&quot;ES-CLV9E&quot;,&quot;ES-ELV7E&quot;,&quot;ES-LV7E&quot;,&quot;ES-LV9F&quot;,&quot;ES-CLV7E&quot;,&quot;ES-CLV9EX&quot;,&quot;ES-ELV7T&quot;,&quot;ES-LV7F&quot;,&quot;ES-LV9FX&quot;,&quot;ES-CLV7F&quot;,&quot;ES-CLV9F&quot;,&quot;ES-LV5E&quot;,&quot;ES-LV7T&quot;,&quot;ES-TLVFE&quot;],&quot;outer&quot;:[&quot;ES9179&quot;],&quot;inner&quot;:[&quot;ES9170&quot;],&quot;blade_set&quot;:[&quot;ES9038&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row" id="p2-x42-y40-r0">
+  <div class="img"><img src="row-images/p2-x42-y40-r0.png" alt="p2-x42-y40-r0" /></div>
+  <div class="meta">
+    <h2>p2-x42-y40-r0 <small>page 2</small> </h2>
+    <p><strong>シリーズ</strong>: ラムダッシュ 5枚刃</p>
+    <p><strong>本体</strong>: ES-CLV5C, ES-CLV9CX, ES-ELV7D, ES-LV9D, ES-CLV5D, ES-CLV9D, ES-LV5C, ES-LV9DX, ES-CLV7C, ES-CLV9DX, ES-LV5D, ES-NLV5DKT, ES-CLV7D, ES-CSV6Q, ES-LV7C, ES-NLV7DKT, ES-CLV8C, ES-CSV6R, ES-LV7D, ES-XLV9C, ES-CLV8D, ES-CV70, ES-LV9C, ES-CLV9C, ES-ELV7C, ES-LV9CX</p>
+    <p><strong>外刃</strong>: ES9177</p>
+    <p><strong>内刃</strong>: ES9170</p>
+    <p><strong>セット刃</strong>: ES9036</p>
+    <p class="notes"></p>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-x42-y40-r0" data-fingerprint="{&quot;devices&quot;:[&quot;ES-CLV5C&quot;,&quot;ES-CLV9CX&quot;,&quot;ES-ELV7D&quot;,&quot;ES-LV9D&quot;,&quot;ES-CLV5D&quot;,&quot;ES-CLV9D&quot;,&quot;ES-LV5C&quot;,&quot;ES-LV9DX&quot;,&quot;ES-CLV7C&quot;,&quot;ES-CLV9DX&quot;,&quot;ES-LV5D&quot;,&quot;ES-NLV5DKT&quot;,&quot;ES-CLV7D&quot;,&quot;ES-CSV6Q&quot;,&quot;ES-LV7C&quot;,&quot;ES-NLV7DKT&quot;,&quot;ES-CLV8C&quot;,&quot;ES-CSV6R&quot;,&quot;ES-LV7D&quot;,&quot;ES-XLV9C&quot;,&quot;ES-CLV8D&quot;,&quot;ES-CV70&quot;,&quot;ES-LV9C&quot;,&quot;ES-CLV9C&quot;,&quot;ES-ELV7C&quot;,&quot;ES-LV9CX&quot;],&quot;outer&quot;:[&quot;ES9177&quot;],&quot;inner&quot;:[&quot;ES9170&quot;],&quot;blade_set&quot;:[&quot;ES9036&quot;]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p2-x42-y40-r2">
   <div class="img"><img src="row-images/p2-x42-y40-r2.png" alt="p2-x42-y40-r2" /></div>
   <div class="meta">
-    <h2>p2-x42-y40-r2 <small>page 2</small></h2>
+    <h2>p2-x42-y40-r2 <small>page 2</small> </h2>
     <p><strong>シリーズ</strong>: —</p>
     <p><strong>本体</strong>: ES-CLV56, ES-ELV8, ES-LV56, ES-LV90, ES-LVK8, ES-CLV76, ES-ELV9, ES-LV67, ES-LV92, ES-SV61, ES-CLV86, ES-ELV76, ES-LV70, ES-LV94, ES-NLV5X, ES-CLV96, ES-ELV76E2, ES-LV72, ES-LV96, ES-NLV7X, ES-CSV67, ES-FSV6, ES-LV74, ES-LVF6, ES-NLV68, ES-ELV5, ES-LV50, ES-LV76, ES-LVFX, ES-NLV98, ES-ELV7, ES-LV52, ES-LV80, ES-LVG8, ES-YLV74, ES-ELV7E1, ES-LV54, ES-LV82, ES-LVHX</p>
     <p><strong>外刃</strong>: —</p>
     <p><strong>内刃</strong>: ES9170</p>
     <p><strong>セット刃</strong>: ES9032</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p2-x42-y40-r2" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-x42-y40-r2" data-fingerprint="{&quot;devices&quot;:[&quot;ES-CLV56&quot;,&quot;ES-ELV8&quot;,&quot;ES-LV56&quot;,&quot;ES-LV90&quot;,&quot;ES-LVK8&quot;,&quot;ES-CLV76&quot;,&quot;ES-ELV9&quot;,&quot;ES-LV67&quot;,&quot;ES-LV92&quot;,&quot;ES-SV61&quot;,&quot;ES-CLV86&quot;,&quot;ES-ELV76&quot;,&quot;ES-LV70&quot;,&quot;ES-LV94&quot;,&quot;ES-NLV5X&quot;,&quot;ES-CLV96&quot;,&quot;ES-ELV76E2&quot;,&quot;ES-LV72&quot;,&quot;ES-LV96&quot;,&quot;ES-NLV7X&quot;,&quot;ES-CSV67&quot;,&quot;ES-FSV6&quot;,&quot;ES-LV74&quot;,&quot;ES-LVF6&quot;,&quot;ES-NLV68&quot;,&quot;ES-ELV5&quot;,&quot;ES-LV50&quot;,&quot;ES-LV76&quot;,&quot;ES-LVFX&quot;,&quot;ES-NLV98&quot;,&quot;ES-ELV7&quot;,&quot;ES-LV52&quot;,&quot;ES-LV80&quot;,&quot;ES-LVG8&quot;,&quot;ES-YLV74&quot;,&quot;ES-ELV7E1&quot;,&quot;ES-LV54&quot;,&quot;ES-LV82&quot;,&quot;ES-LVHX&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[&quot;ES9170&quot;],&quot;blade_set&quot;:[&quot;ES9032&quot;]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p2-x42-y40-r3">
   <div class="img"><img src="row-images/p2-x42-y40-r3.png" alt="p2-x42-y40-r3" /></div>
   <div class="meta">
-    <h2>p2-x42-y40-r3 <small>page 2</small></h2>
+    <h2>p2-x42-y40-r3 <small>page 2</small> </h2>
     <p><strong>シリーズ</strong>: ラムダッシュ 4枚刃</p>
     <p><strong>本体</strong>: ES-LA10, ES-LA30, ES-LA50</p>
     <p><strong>外刃</strong>: —</p>
     <p><strong>内刃</strong>: ES9068</p>
     <p><strong>セット刃</strong>: ES9020</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p2-x42-y40-r3" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-x42-y40-r3" data-fingerprint="{&quot;devices&quot;:[&quot;ES-LA10&quot;,&quot;ES-LA30&quot;,&quot;ES-LA50&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[&quot;ES9068&quot;],&quot;blade_set&quot;:[&quot;ES9020&quot;]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p2-x42-y40-r4">
   <div class="img"><img src="row-images/p2-x42-y40-r4.png" alt="p2-x42-y40-r4" /></div>
   <div class="meta">
-    <h2>p2-x42-y40-r4 <small>page 2</small></h2>
+    <h2>p2-x42-y40-r4 <small>page 2</small> </h2>
     <p><strong>シリーズ</strong>: —</p>
     <p><strong>本体</strong>: ES-LA12, ES-SF21, ES-LF30, ES-SF23, ES-LF70, ES-KSF2D</p>
     <p><strong>外刃</strong>: —</p>
     <p><strong>内刃</strong>: ES9068</p>
     <p><strong>セット刃</strong>: ES9027</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p2-x42-y40-r4" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-x42-y40-r4" data-fingerprint="{&quot;devices&quot;:[&quot;ES-LA12&quot;,&quot;ES-SF21&quot;,&quot;ES-LF30&quot;,&quot;ES-SF23&quot;,&quot;ES-LF70&quot;,&quot;ES-KSF2D&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[&quot;ES9068&quot;],&quot;blade_set&quot;:[&quot;ES9027&quot;]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p2-x42-y40-r5">
   <div class="img"><img src="row-images/p2-x42-y40-r5.png" alt="p2-x42-y40-r5" /></div>
   <div class="meta">
-    <h2>p2-x42-y40-r5 <small>page 2</small></h2>
+    <h2>p2-x42-y40-r5 <small>page 2</small> </h2>
     <p><strong>シリーズ</strong>: —</p>
     <p><strong>本体</strong>: ES-LA52, ES-LA74, ES-LA92, ES-LA54, ES-LA82, ES-LA94, ES-LA72, ES-LA84</p>
     <p><strong>外刃</strong>: —</p>
     <p><strong>内刃</strong>: ES9068</p>
     <p><strong>セット刃</strong>: ES9025</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p2-x42-y40-r5" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-x42-y40-r5" data-fingerprint="{&quot;devices&quot;:[&quot;ES-LA52&quot;,&quot;ES-LA74&quot;,&quot;ES-LA92&quot;,&quot;ES-LA54&quot;,&quot;ES-LA82&quot;,&quot;ES-LA94&quot;,&quot;ES-LA72&quot;,&quot;ES-LA84&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[&quot;ES9068&quot;],&quot;blade_set&quot;:[&quot;ES9025&quot;]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p2-x42-y40-r6">
   <div class="img"><img src="row-images/p2-x42-y40-r6.png" alt="p2-x42-y40-r6" /></div>
   <div class="meta">
-    <h2>p2-x42-y40-r6 <small>page 2</small></h2>
+    <h2>p2-x42-y40-r6 <small>page 2</small> </h2>
     <p><strong>シリーズ</strong>: —</p>
     <p><strong>本体</strong>: ES-LA70, ES-LA90</p>
     <p><strong>外刃</strong>: —</p>
     <p><strong>内刃</strong>: ES9068</p>
     <p><strong>セット刃</strong>: ES9021</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p2-x42-y40-r6" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-x42-y40-r6" data-fingerprint="{&quot;devices&quot;:[&quot;ES-LA70&quot;,&quot;ES-LA90&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[&quot;ES9068&quot;],&quot;blade_set&quot;:[&quot;ES9021&quot;]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p2-x42-y40-r7">
   <div class="img"><img src="row-images/p2-x42-y40-r7.png" alt="p2-x42-y40-r7" /></div>
   <div class="meta">
-    <h2>p2-x42-y40-r7 <small>page 2</small></h2>
+    <h2>p2-x42-y40-r7 <small>page 2</small> </h2>
     <p><strong>シリーズ</strong>: ラムダッシュパームインLITEラムダッシュ 3枚刃</p>
     <p><strong>本体</strong>: ES-P330U, ES-L361D, ES-L362W, ES-L361W, ES-L381W, ES-L362D, ES-L382W</p>
     <p><strong>外刃</strong>: —</p>
     <p><strong>内刃</strong>: ES9068</p>
     <p><strong>セット刃</strong>: ES9310</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p2-x42-y40-r7" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-x42-y40-r7" data-fingerprint="{&quot;devices&quot;:[&quot;ES-P330U&quot;,&quot;ES-L361D&quot;,&quot;ES-L362W&quot;,&quot;ES-L361W&quot;,&quot;ES-L381W&quot;,&quot;ES-L362D&quot;,&quot;ES-L382W&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[&quot;ES9068&quot;],&quot;blade_set&quot;:[&quot;ES9310&quot;]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p2-x42-y40-r8">
   <div class="img"><img src="row-images/p2-x42-y40-r8.png" alt="p2-x42-y40-r8" /></div>
   <div class="meta">
-    <h2>p2-x42-y40-r8 <small>page 2</small></h2>
+    <h2>p2-x42-y40-r8 <small>page 2</small> </h2>
     <p><strong>シリーズ</strong>: ラムダッシュ 3枚刃</p>
     <p><strong>本体</strong>: ES-ELT4A, ES-L380W, ES-LT6P, ES-LT8C, ES-ELT4AE3, ES-LT2A, ES-LT6Q, ES-LT8P, ES-L360D, ES-LT5A, ES-LT7A, ES-LT8Q, ES-L360W, ES-LT6B, ES-LT8A, ES-L380D, ES-LT6C, ES-LT8B</p>
     <p><strong>外刃</strong>: —</p>
     <p><strong>内刃</strong>: ES9068</p>
     <p><strong>セット刃</strong>: ES9015</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p2-x42-y40-r8" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-x42-y40-r8" data-fingerprint="{&quot;devices&quot;:[&quot;ES-ELT4A&quot;,&quot;ES-L380W&quot;,&quot;ES-LT6P&quot;,&quot;ES-LT8C&quot;,&quot;ES-ELT4AE3&quot;,&quot;ES-LT2A&quot;,&quot;ES-LT6Q&quot;,&quot;ES-LT8P&quot;,&quot;ES-L360D&quot;,&quot;ES-LT5A&quot;,&quot;ES-LT7A&quot;,&quot;ES-LT8Q&quot;,&quot;ES-L360W&quot;,&quot;ES-LT6B&quot;,&quot;ES-LT8A&quot;,&quot;ES-L380D&quot;,&quot;ES-LT6C&quot;,&quot;ES-LT8B&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[&quot;ES9068&quot;],&quot;blade_set&quot;:[&quot;ES9015&quot;]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p2-x42-y40-r9">
   <div class="img"><img src="row-images/p2-x42-y40-r9.png" alt="p2-x42-y40-r9" /></div>
   <div class="meta">
-    <h2>p2-x42-y40-r9 <small>page 2</small></h2>
+    <h2>p2-x42-y40-r9 <small>page 2</small> </h2>
     <p><strong>シリーズ</strong>: —</p>
     <p><strong>本体</strong>: ES-AST2A, ES-CST6Q, ES-CT20, ES-L322W, ES-LT2B, ES-CLT2, ES-CST6R, ES-GA21, ES-L340D, ES-LT2C, ES-CLT3E1, ES-CST6S, ES-GA25, ES-L340W, ES-LT2P, ES-CLT7E1, ES-CST6T, ES-L320D, ES-L341D, ES-LT2Q, ES-CST2Q, ES-CST8Q, ES-L320W, ES-L341W, ES-LT4B, ES-CST2R, ES-CST8R, ES-L321D, ES-L342D, ES-LT4C, ES-CST2S, ES-CST8S, ES-L321W, ES-L342W, ES-LT4P, ES-CST2T, ES-CST8T, ES-L322D, ES-LC20, ES-LT4Q</p>
     <p><strong>外刃</strong>: —</p>
     <p><strong>内刃</strong>: ES9068</p>
     <p><strong>セット刃</strong>: ES9013</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p2-x42-y40-r9" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-x42-y40-r9" data-fingerprint="{&quot;devices&quot;:[&quot;ES-AST2A&quot;,&quot;ES-CST6Q&quot;,&quot;ES-CT20&quot;,&quot;ES-L322W&quot;,&quot;ES-LT2B&quot;,&quot;ES-CLT2&quot;,&quot;ES-CST6R&quot;,&quot;ES-GA21&quot;,&quot;ES-L340D&quot;,&quot;ES-LT2C&quot;,&quot;ES-CLT3E1&quot;,&quot;ES-CST6S&quot;,&quot;ES-GA25&quot;,&quot;ES-L340W&quot;,&quot;ES-LT2P&quot;,&quot;ES-CLT7E1&quot;,&quot;ES-CST6T&quot;,&quot;ES-L320D&quot;,&quot;ES-L341D&quot;,&quot;ES-LT2Q&quot;,&quot;ES-CST2Q&quot;,&quot;ES-CST8Q&quot;,&quot;ES-L320W&quot;,&quot;ES-L341W&quot;,&quot;ES-LT4B&quot;,&quot;ES-CST2R&quot;,&quot;ES-CST8R&quot;,&quot;ES-L321D&quot;,&quot;ES-L342D&quot;,&quot;ES-LT4C&quot;,&quot;ES-CST2S&quot;,&quot;ES-CST8S&quot;,&quot;ES-L321W&quot;,&quot;ES-L342W&quot;,&quot;ES-LT4P&quot;,&quot;ES-CST2T&quot;,&quot;ES-CST8T&quot;,&quot;ES-L322D&quot;,&quot;ES-LC20&quot;,&quot;ES-LT4Q&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[&quot;ES9068&quot;],&quot;blade_set&quot;:[&quot;ES9013&quot;]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p2-x637-y40-r0">
   <div class="img"><img src="row-images/p2-x637-y40-r0.png" alt="p2-x637-y40-r0" /></div>
   <div class="meta">
-    <h2>p2-x637-y40-r0 <small>page 2</small></h2>
+    <h2>p2-x637-y40-r0 <small>page 2</small> </h2>
     <p><strong>シリーズ</strong>: ラムダッシュ 3枚刃</p>
     <p><strong>本体</strong>: ES-LT20, ES-MT22, ES-ST6N, ES-ST8Q, ES-ST29, ES-LT22, ES-ST2N, ES-ST6P, ES-ST8R, ES-ST37, ES-LT30, ES-ST2P, ES-ST6Q, ES-ST8S, ES-ST39, ES-LT50, ES-ST2PKT, ES-ST6R, ES-ST8T, ES-TSTFN, ES-LT52, ES-ST2Q, ES-ST6S, ES-ST21, ES-LT70, ES-ST2R, ES-ST6T, ES-ST23, ES-LT72, ES-ST2S, ES-ST8N, ES-ST25, ES-MT21, ES-ST2T, ES-ST8P, ES-ST27</p>
     <p><strong>外刃</strong>: ES9087</p>
     <p><strong>内刃</strong>: ES9068</p>
     <p><strong>セット刃</strong>: ES9013</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p2-x637-y40-r0" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-x637-y40-r0" data-fingerprint="{&quot;devices&quot;:[&quot;ES-LT20&quot;,&quot;ES-MT22&quot;,&quot;ES-ST6N&quot;,&quot;ES-ST8Q&quot;,&quot;ES-ST29&quot;,&quot;ES-LT22&quot;,&quot;ES-ST2N&quot;,&quot;ES-ST6P&quot;,&quot;ES-ST8R&quot;,&quot;ES-ST37&quot;,&quot;ES-LT30&quot;,&quot;ES-ST2P&quot;,&quot;ES-ST6Q&quot;,&quot;ES-ST8S&quot;,&quot;ES-ST39&quot;,&quot;ES-LT50&quot;,&quot;ES-ST2PKT&quot;,&quot;ES-ST6R&quot;,&quot;ES-ST8T&quot;,&quot;ES-TSTFN&quot;,&quot;ES-LT52&quot;,&quot;ES-ST2Q&quot;,&quot;ES-ST6S&quot;,&quot;ES-ST21&quot;,&quot;ES-LT70&quot;,&quot;ES-ST2R&quot;,&quot;ES-ST6T&quot;,&quot;ES-ST23&quot;,&quot;ES-LT72&quot;,&quot;ES-ST2S&quot;,&quot;ES-ST8N&quot;,&quot;ES-ST25&quot;,&quot;ES-MT21&quot;,&quot;ES-ST2T&quot;,&quot;ES-ST8P&quot;,&quot;ES-ST27&quot;],&quot;outer&quot;:[&quot;ES9087&quot;],&quot;inner&quot;:[&quot;ES9068&quot;],&quot;blade_set&quot;:[&quot;ES9013&quot;]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p2-x637-y174-r0">
   <div class="img"><img src="row-images/p2-x637-y174-r0.png" alt="p2-x637-y174-r0" /></div>
   <div class="meta">
-    <h2>p2-x637-y174-r0 <small>page 2</small></h2>
+    <h2>p2-x637-y174-r0 <small>page 2</small> </h2>
     <p><strong>シリーズ</strong>: メンズシェーバー 3枚刃</p>
     <p><strong>本体</strong>: ES-ERT26E2, ES-RL34, ES-RT4N, ES-RT36, ES-SL41, ES-ERT28, ES-RT1A, ES-RT17, ES-RT39, ES-RL13, ES-RT1AU, ES-RT19, ES-RT46, ES-RL15, ES-RT2N, ES-RT26, ES-RT48, ES-RL32, ES-RT4AU, ES-RT28, ES-SL21</p>
     <p><strong>外刃</strong>: ES9087</p>
     <p><strong>内刃</strong>: ES9068</p>
     <p><strong>セット刃</strong>: ES9013</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p2-x637-y174-r0" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-x637-y174-r0" data-fingerprint="{&quot;devices&quot;:[&quot;ES-ERT26E2&quot;,&quot;ES-RL34&quot;,&quot;ES-RT4N&quot;,&quot;ES-RT36&quot;,&quot;ES-SL41&quot;,&quot;ES-ERT28&quot;,&quot;ES-RT1A&quot;,&quot;ES-RT17&quot;,&quot;ES-RT39&quot;,&quot;ES-RL13&quot;,&quot;ES-RT1AU&quot;,&quot;ES-RT19&quot;,&quot;ES-RT46&quot;,&quot;ES-RL15&quot;,&quot;ES-RT2N&quot;,&quot;ES-RT26&quot;,&quot;ES-RT48&quot;,&quot;ES-RL32&quot;,&quot;ES-RT4AU&quot;,&quot;ES-RT28&quot;,&quot;ES-SL21&quot;],&quot;outer&quot;:[&quot;ES9087&quot;],&quot;inner&quot;:[&quot;ES9068&quot;],&quot;blade_set&quot;:[&quot;ES9013&quot;]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p2-x637-y174-r1">
   <div class="img"><img src="row-images/p2-x637-y174-r1.png" alt="p2-x637-y174-r1" /></div>
   <div class="meta">
-    <h2>p2-x637-y174-r1 <small>page 2</small></h2>
+    <h2>p2-x637-y174-r1 <small>page 2</small> </h2>
     <p><strong>シリーズ</strong>: —</p>
     <p><strong>本体</strong>: ES-RT20, ES-RT30, ES-RT60</p>
     <p><strong>外刃</strong>: ES9085</p>
     <p><strong>内刃</strong>: ES9064</p>
     <p><strong>セット刃</strong>: ES9012</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p2-x637-y174-r1" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-x637-y174-r1" data-fingerprint="{&quot;devices&quot;:[&quot;ES-RT20&quot;,&quot;ES-RT30&quot;,&quot;ES-RT60&quot;],&quot;outer&quot;:[&quot;ES9085&quot;],&quot;inner&quot;:[&quot;ES9064&quot;],&quot;blade_set&quot;:[&quot;ES9012&quot;]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p2-x637-y174-r2">
   <div class="img"><img src="row-images/p2-x637-y174-r2.png" alt="p2-x637-y174-r2" /></div>
   <div class="meta">
-    <h2>p2-x637-y174-r2 <small>page 2</small></h2>
+    <h2>p2-x637-y174-r2 <small>page 2</small> </h2>
     <p><strong>シリーズ</strong>: メンズシェーバー 2枚刃</p>
     <p><strong>本体</strong>: ES-RW30</p>
     <p><strong>外刃</strong>: ES9859</p>
     <p><strong>内刃</strong>: ES9852</p>
     <p><strong>セット刃</strong>: —</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p2-x637-y174-r2" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-x637-y174-r2" data-fingerprint="{&quot;devices&quot;:[&quot;ES-RW30&quot;],&quot;outer&quot;:[&quot;ES9859&quot;],&quot;inner&quot;:[&quot;ES9852&quot;],&quot;blade_set&quot;:[]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p2-x637-y174-r3">
   <div class="img"><img src="row-images/p2-x637-y174-r3.png" alt="p2-x637-y174-r3" /></div>
   <div class="meta">
-    <h2>p2-x637-y174-r3 <small>page 2</small></h2>
+    <h2>p2-x637-y174-r3 <small>page 2</small> </h2>
     <p><strong>シリーズ</strong>: —</p>
     <p><strong>本体</strong>: ES-RP30</p>
     <p><strong>外刃</strong>: ES9863</p>
     <p><strong>内刃</strong>: ES9064</p>
     <p><strong>セット刃</strong>: —</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p2-x637-y174-r3" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-x637-y174-r3" data-fingerprint="{&quot;devices&quot;:[&quot;ES-RP30&quot;],&quot;outer&quot;:[&quot;ES9863&quot;],&quot;inner&quot;:[&quot;ES9064&quot;],&quot;blade_set&quot;:[]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p2-x637-y174-r4">
   <div class="img"><img src="row-images/p2-x637-y174-r4.png" alt="p2-x637-y174-r4" /></div>
   <div class="meta">
-    <h2>p2-x637-y174-r4 <small>page 2</small></h2>
+    <h2>p2-x637-y174-r4 <small>page 2</small> </h2>
     <p><strong>シリーズ</strong>: メンズシェーバー 1枚刃</p>
     <p><strong>本体</strong>: ES-RQ40, ES-RS10, ES-SA60</p>
     <p><strong>外刃</strong>: ES9943</p>
     <p><strong>内刃</strong>: ES9942</p>
     <p><strong>セット刃</strong>: —</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p2-x637-y174-r4" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-x637-y174-r4" data-fingerprint="{&quot;devices&quot;:[&quot;ES-RQ40&quot;,&quot;ES-RS10&quot;,&quot;ES-SA60&quot;],&quot;outer&quot;:[&quot;ES9943&quot;],&quot;inner&quot;:[&quot;ES9942&quot;],&quot;blade_set&quot;:[]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p2-x637-y174-r5">
   <div class="img"><img src="row-images/p2-x637-y174-r5.png" alt="p2-x637-y174-r5" /></div>
   <div class="meta">
-    <h2>p2-x637-y174-r5 <small>page 2</small></h2>
+    <h2>p2-x637-y174-r5 <small>page 2</small> </h2>
     <p><strong>シリーズ</strong>: ラムダッシュ 3枚刃</p>
     <p><strong>本体</strong>: ES-LC60</p>
     <p><strong>外刃</strong>: ES9065</p>
     <p><strong>内刃</strong>: ES9068</p>
     <p><strong>セット刃</strong>: ES9011</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p2-x637-y174-r5" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-x637-y174-r5" data-fingerprint="{&quot;devices&quot;:[&quot;ES-LC60&quot;],&quot;outer&quot;:[&quot;ES9065&quot;],&quot;inner&quot;:[&quot;ES9068&quot;],&quot;blade_set&quot;:[&quot;ES9011&quot;]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p2-x637-y526-r0">
   <div class="img"><img src="row-images/p2-x637-y526-r0.png" alt="p2-x637-y526-r0" /></div>
   <div class="meta">
-    <h2>p2-x637-y526-r0 <small>page 2</small></h2>
+    <h2>p2-x637-y526-r0 <small>page 2</small> </h2>
     <p><strong>シリーズ</strong>: ラムダッシュ 4枚刃</p>
     <p><strong>本体</strong>: ES8251, ES8255, ES8258</p>
     <p><strong>外刃</strong>: ES9161</p>
     <p><strong>内刃</strong>: ES9068</p>
     <p><strong>セット刃</strong>: ES9020</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p2-x637-y526-r0" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-x637-y526-r0" data-fingerprint="{&quot;devices&quot;:[&quot;ES8251&quot;,&quot;ES8255&quot;,&quot;ES8258&quot;],&quot;outer&quot;:[&quot;ES9161&quot;],&quot;inner&quot;:[&quot;ES9068&quot;],&quot;blade_set&quot;:[&quot;ES9020&quot;]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p2-x637-y526-r1">
   <div class="img"><img src="row-images/p2-x637-y526-r1.png" alt="p2-x637-y526-r1" /></div>
   <div class="meta">
-    <h2>p2-x637-y526-r1 <small>page 2</small></h2>
+    <h2>p2-x637-y526-r1 <small>page 2</small> </h2>
     <p><strong>シリーズ</strong>: —</p>
     <p><strong>本体</strong>: ES8259</p>
     <p><strong>外刃</strong>: ES9163</p>
     <p><strong>内刃</strong>: ES9068</p>
     <p><strong>セット刃</strong>: ES9021</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p2-x637-y526-r1" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-x637-y526-r1" data-fingerprint="{&quot;devices&quot;:[&quot;ES8259&quot;],&quot;outer&quot;:[&quot;ES9163&quot;],&quot;inner&quot;:[&quot;ES9068&quot;],&quot;blade_set&quot;:[&quot;ES9021&quot;]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p2-x637-y526-r2">
   <div class="img"><img src="row-images/p2-x637-y526-r2.png" alt="p2-x637-y526-r2" /></div>
   <div class="meta">
-    <h2>p2-x637-y526-r2 <small>page 2</small></h2>
+    <h2>p2-x637-y526-r2 <small>page 2</small> </h2>
     <p><strong>シリーズ</strong>: ラムダッシュ 3枚刃</p>
     <p><strong>本体</strong>: ES8092, ES8154, ES8973, ES8093, ES8155, ES8990, ES8153, ES8156, ES8991</p>
     <p><strong>外刃</strong>: ES9063</p>
     <p><strong>内刃</strong>: ES9064</p>
     <p><strong>セット刃</strong>: ES9006</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p2-x637-y526-r2" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-x637-y526-r2" data-fingerprint="{&quot;devices&quot;:[&quot;ES8092&quot;,&quot;ES8154&quot;,&quot;ES8973&quot;,&quot;ES8093&quot;,&quot;ES8155&quot;,&quot;ES8990&quot;,&quot;ES8153&quot;,&quot;ES8156&quot;,&quot;ES8991&quot;],&quot;outer&quot;:[&quot;ES9063&quot;],&quot;inner&quot;:[&quot;ES9064&quot;],&quot;blade_set&quot;:[&quot;ES9006&quot;]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p2-x637-y526-r3">
   <div class="img"><img src="row-images/p2-x637-y526-r3.png" alt="p2-x637-y526-r3" /></div>
   <div class="meta">
-    <h2>p2-x637-y526-r3 <small>page 2</small></h2>
+    <h2>p2-x637-y526-r3 <small>page 2</small> </h2>
     <p><strong>シリーズ</strong>: —</p>
     <p><strong>本体</strong>: ES8111, ES8115P, ES8954, ES8111P, ES8119, ES8954P, ES8115, ES8119P</p>
     <p><strong>外刃</strong>: ES9087</p>
     <p><strong>内刃</strong>: ES9068</p>
     <p><strong>セット刃</strong>: ES9013</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p2-x637-y526-r3" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-x637-y526-r3" data-fingerprint="{&quot;devices&quot;:[&quot;ES8111&quot;,&quot;ES8115P&quot;,&quot;ES8954&quot;,&quot;ES8111P&quot;,&quot;ES8119&quot;,&quot;ES8954P&quot;,&quot;ES8115&quot;,&quot;ES8119P&quot;],&quot;outer&quot;:[&quot;ES9087&quot;],&quot;inner&quot;:[&quot;ES9068&quot;],&quot;blade_set&quot;:[&quot;ES9013&quot;]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p2-x637-y526-r4">
   <div class="img"><img src="row-images/p2-x637-y526-r4.png" alt="p2-x637-y526-r4" /></div>
   <div class="meta">
-    <h2>p2-x637-y526-r4 <small>page 2</small></h2>
+    <h2>p2-x637-y526-r4 <small>page 2</small> </h2>
     <p><strong>シリーズ</strong>: —</p>
     <p><strong>本体</strong>: ES8171, ES8191, ES8801, ES8993, ES8175, ES8195, ES8801P, ES8176, ES8196, ES8992</p>
     <p><strong>外刃</strong>: ES9065</p>
     <p><strong>内刃</strong>: ES9068</p>
     <p><strong>セット刃</strong>: ES9011</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p2-x637-y526-r4" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-x637-y526-r4" data-fingerprint="{&quot;devices&quot;:[&quot;ES8171&quot;,&quot;ES8191&quot;,&quot;ES8801&quot;,&quot;ES8993&quot;,&quot;ES8175&quot;,&quot;ES8195&quot;,&quot;ES8801P&quot;,&quot;ES8176&quot;,&quot;ES8196&quot;,&quot;ES8992&quot;],&quot;outer&quot;:[&quot;ES9065&quot;],&quot;inner&quot;:[&quot;ES9068&quot;],&quot;blade_set&quot;:[&quot;ES9011&quot;]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p3-x42-y40-r0">
   <div class="img"><img src="row-images/p3-x42-y40-r0.png" alt="p3-x42-y40-r0" /></div>
   <div class="meta">
-    <h2>p3-x42-y40-r0 <small>page 3</small></h2>
+    <h2>p3-x42-y40-r0 <small>page 3</small> </h2>
     <p><strong>シリーズ</strong>: ラムダッシュ 3枚刃</p>
     <p><strong>本体</strong>: ES8232, ES8238, ES8232P, ES8238P, ES8237</p>
     <p><strong>外刃</strong>: ES9067</p>
     <p><strong>内刃</strong>: ES9068</p>
     <p><strong>セット刃</strong>: ES9014</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p3-x42-y40-r0" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p3-x42-y40-r0" data-fingerprint="{&quot;devices&quot;:[&quot;ES8232&quot;,&quot;ES8238&quot;,&quot;ES8232P&quot;,&quot;ES8238P&quot;,&quot;ES8237&quot;],&quot;outer&quot;:[&quot;ES9067&quot;],&quot;inner&quot;:[&quot;ES9068&quot;],&quot;blade_set&quot;:[&quot;ES9014&quot;]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p3-x42-y40-r1">
   <div class="img"><img src="row-images/p3-x42-y40-r1.png" alt="p3-x42-y40-r1" /></div>
   <div class="meta">
-    <h2>p3-x42-y40-r1 <small>page 3</small></h2>
+    <h2>p3-x42-y40-r1 <small>page 3</small> </h2>
     <p><strong>シリーズ</strong>: リニアスムーサー3Dリニアスムーサー</p>
     <p><strong>本体</strong>: ES8001, ES8003</p>
     <p><strong>外刃</strong>: ES9081</p>
     <p><strong>内刃</strong>: —</p>
     <p><strong>セット刃</strong>: —</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p3-x42-y40-r1" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p3-x42-y40-r1" data-fingerprint="{&quot;devices&quot;:[&quot;ES8001&quot;,&quot;ES8003&quot;],&quot;outer&quot;:[&quot;ES9081&quot;],&quot;inner&quot;:[],&quot;blade_set&quot;:[]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p3-x42-y40-r2">
   <div class="img"><img src="row-images/p3-x42-y40-r2.png" alt="p3-x42-y40-r2" /></div>
   <div class="meta">
-    <h2>p3-x42-y40-r2 <small>page 3</small></h2>
+    <h2>p3-x42-y40-r2 <small>page 3</small> </h2>
     <p><strong>シリーズ</strong>: —</p>
     <p><strong>本体</strong>: ES8045, ES8086, ES8815P, ES8961, ES8046, ES8088, ES8952, ES8085, ES8815, ES8953</p>
     <p><strong>外刃</strong>: ES9085</p>
     <p><strong>内刃</strong>: ES9064</p>
     <p><strong>セット刃</strong>: ES9012</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p3-x42-y40-r2" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p3-x42-y40-r2" data-fingerprint="{&quot;devices&quot;:[&quot;ES8045&quot;,&quot;ES8086&quot;,&quot;ES8815P&quot;,&quot;ES8961&quot;,&quot;ES8046&quot;,&quot;ES8088&quot;,&quot;ES8952&quot;,&quot;ES8085&quot;,&quot;ES8815&quot;,&quot;ES8953&quot;],&quot;outer&quot;:[&quot;ES9085&quot;],&quot;inner&quot;:[&quot;ES9064&quot;],&quot;blade_set&quot;:[&quot;ES9012&quot;]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p3-x637-y40-r0">
   <div class="img"><img src="row-images/p3-x637-y40-r0.png" alt="p3-x637-y40-r0" /></div>
   <div class="meta">
-    <h2>p3-x637-y40-r0 <small>page 3</small></h2>
+    <h2>p3-x637-y40-r0 <small>page 3</small> </h2>
     <p><strong>シリーズ</strong>: ツインエクストラベル</p>
     <p><strong>本体</strong>: ES805</p>
     <p><strong>外刃</strong>: ES9857</p>
     <p><strong>内刃</strong>: ES9852</p>
     <p><strong>セット刃</strong>: —</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p3-x637-y40-r0" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p3-x637-y40-r0" data-fingerprint="{&quot;devices&quot;:[&quot;ES805&quot;],&quot;outer&quot;:[&quot;ES9857&quot;],&quot;inner&quot;:[&quot;ES9852&quot;],&quot;blade_set&quot;:[]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p3-x637-y136-r0">
   <div class="img"><img src="row-images/p3-x637-y136-r0.png" alt="p3-x637-y136-r0" /></div>
   <div class="meta">
-    <h2>p3-x637-y136-r0 <small>page 3</small></h2>
+    <h2>p3-x637-y136-r0 <small>page 3</small> </h2>
     <p><strong>シリーズ</strong>: ツインエクスツイントラベルツインダム</p>
     <p><strong>本体</strong>: ES721, ES727, ES732, ES754, ES722, ES729, ES733, ES755, ES725, ES731, ES734</p>
     <p><strong>外刃</strong>: ES9859</p>
     <p><strong>内刃</strong>: ES9852</p>
     <p><strong>セット刃</strong>: —</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p3-x637-y136-r0" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p3-x637-y136-r0" data-fingerprint="{&quot;devices&quot;:[&quot;ES721&quot;,&quot;ES727&quot;,&quot;ES732&quot;,&quot;ES754&quot;,&quot;ES722&quot;,&quot;ES729&quot;,&quot;ES733&quot;,&quot;ES755&quot;,&quot;ES725&quot;,&quot;ES731&quot;,&quot;ES734&quot;],&quot;outer&quot;:[&quot;ES9859&quot;],&quot;inner&quot;:[&quot;ES9852&quot;],&quot;blade_set&quot;:[]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p3-x637-y231-r0">
   <div class="img"><img src="row-images/p3-x637-y231-r0.png" alt="p3-x637-y231-r0" /></div>
   <div class="meta">
-    <h2>p3-x637-y231-r0 <small>page 3</small></h2>
+    <h2>p3-x637-y231-r0 <small>page 3</small> </h2>
     <p><strong>シリーズ</strong>: カードシェーバー</p>
     <p><strong>本体</strong>: ES511, ES514, ES517, ES512, ES515, ES518, ES513, ES516, ES519</p>
     <p><strong>外刃</strong>: ES9933</p>
     <p><strong>内刃</strong>: ES9932</p>
     <p><strong>セット刃</strong>: —</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p3-x637-y231-r0" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p3-x637-y231-r0" data-fingerprint="{&quot;devices&quot;:[&quot;ES511&quot;,&quot;ES514&quot;,&quot;ES517&quot;,&quot;ES512&quot;,&quot;ES515&quot;,&quot;ES518&quot;,&quot;ES513&quot;,&quot;ES516&quot;,&quot;ES519&quot;],&quot;outer&quot;:[&quot;ES9933&quot;],&quot;inner&quot;:[&quot;ES9932&quot;],&quot;blade_set&quot;:[]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p3-x42-y254-r0">
   <div class="img"><img src="row-images/p3-x42-y254-r0.png" alt="p3-x42-y254-r0" /></div>
   <div class="meta">
-    <h2>p3-x42-y254-r0 <small>page 3</small></h2>
+    <h2>p3-x42-y254-r0 <small>page 3</small> </h2>
     <p><strong>シリーズ</strong>: システムスムーサー</p>
     <p><strong>本体</strong>: ES7043, ES7110P, ES7115P, ES7961, ES7045, ES7111, ES7911, ES7046, ES7111P, ES7912, ES7110, ES7115, ES7912P</p>
     <p><strong>外刃</strong>: ES9085</p>
     <p><strong>内刃</strong>: ES9064</p>
     <p><strong>セット刃</strong>: ES9012</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p3-x42-y254-r0" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p3-x42-y254-r0" data-fingerprint="{&quot;devices&quot;:[&quot;ES7043&quot;,&quot;ES7110P&quot;,&quot;ES7115P&quot;,&quot;ES7961&quot;,&quot;ES7045&quot;,&quot;ES7111&quot;,&quot;ES7911&quot;,&quot;ES7046&quot;,&quot;ES7111P&quot;,&quot;ES7912&quot;,&quot;ES7110&quot;,&quot;ES7115&quot;,&quot;ES7912P&quot;],&quot;outer&quot;:[&quot;ES9085&quot;],&quot;inner&quot;:[&quot;ES9064&quot;],&quot;blade_set&quot;:[&quot;ES9012&quot;]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p3-x637-y327-r0">
   <div class="img"><img src="row-images/p3-x637-y327-r0.png" alt="p3-x637-y327-r0" /></div>
   <div class="meta">
-    <h2>p3-x637-y327-r0 <small>page 3</small></h2>
+    <h2>p3-x637-y327-r0 <small>page 3</small> </h2>
     <p><strong>シリーズ</strong>: メンズシェーバー 1枚刃</p>
     <p><strong>本体</strong>: ES331, ES336, ES364, ES385, ES332, ES337, ES365, ES386, ES333, ES338, ES367, ES388, ES334, ES339, ES382, ES335, ES353, ES383</p>
     <p><strong>外刃</strong>: ES9943</p>
     <p><strong>内刃</strong>: ES9942</p>
     <p><strong>セット刃</strong>: —</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p3-x637-y327-r0" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p3-x637-y327-r0" data-fingerprint="{&quot;devices&quot;:[&quot;ES331&quot;,&quot;ES336&quot;,&quot;ES364&quot;,&quot;ES385&quot;,&quot;ES332&quot;,&quot;ES337&quot;,&quot;ES365&quot;,&quot;ES386&quot;,&quot;ES333&quot;,&quot;ES338&quot;,&quot;ES367&quot;,&quot;ES388&quot;,&quot;ES334&quot;,&quot;ES339&quot;,&quot;ES382&quot;,&quot;ES335&quot;,&quot;ES353&quot;,&quot;ES383&quot;],&quot;outer&quot;:[&quot;ES9943&quot;],&quot;inner&quot;:[&quot;ES9942&quot;],&quot;blade_set&quot;:[]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p3-x637-y327-r1">
   <div class="img"><img src="row-images/p3-x637-y327-r1.png" alt="p3-x637-y327-r1" /></div>
   <div class="meta">
-    <h2>p3-x637-y327-r1 <small>page 3</small></h2>
+    <h2>p3-x637-y327-r1 <small>page 3</small> </h2>
     <p><strong>シリーズ</strong>: —</p>
     <p><strong>本体</strong>: ES380, ES381</p>
     <p><strong>外刃</strong>: ES9943</p>
     <p><strong>内刃</strong>: —</p>
     <p><strong>セット刃</strong>: —</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p3-x637-y327-r1" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p3-x637-y327-r1" data-fingerprint="{&quot;devices&quot;:[&quot;ES380&quot;,&quot;ES381&quot;],&quot;outer&quot;:[&quot;ES9943&quot;],&quot;inner&quot;:[],&quot;blade_set&quot;:[]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p3-x42-y342-r0">
   <div class="img"><img src="row-images/p3-x42-y342-r0.png" alt="p3-x42-y342-r0" /></div>
   <div class="meta">
-    <h2>p3-x42-y342-r0 <small>page 3</small></h2>
+    <h2>p3-x42-y342-r0 <small>page 3</small> </h2>
     <p><strong>シリーズ</strong>: システムスムーサーライト</p>
     <p><strong>本体</strong>: ES6013, ES6015P, ES6013P, ES6015</p>
     <p><strong>外刃</strong>: ES9085</p>
     <p><strong>内刃</strong>: ES9064</p>
     <p><strong>セット刃</strong>: ES9012</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p3-x42-y342-r0" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p3-x42-y342-r0" data-fingerprint="{&quot;devices&quot;:[&quot;ES6013&quot;,&quot;ES6015P&quot;,&quot;ES6013P&quot;,&quot;ES6015&quot;],&quot;outer&quot;:[&quot;ES9085&quot;],&quot;inner&quot;:[&quot;ES9064&quot;],&quot;blade_set&quot;:[&quot;ES9012&quot;]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p3-x42-y433-r0">
   <div class="img"><img src="row-images/p3-x42-y433-r0.png" alt="p3-x42-y433-r0" /></div>
   <div class="meta">
-    <h2>p3-x42-y433-r0 <small>page 3</small></h2>
+    <h2>p3-x42-y433-r0 <small>page 3</small> </h2>
     <p><strong>シリーズ</strong>: ツインエクスマイルドツイン</p>
     <p><strong>本体</strong>: ES4001, ES4035, ES4815P, ES4910P, ES4025, ES4035P, ES4820, ES4950, ES4033, ES4501, ES4820P, ES4951, ES4033P, ES4815, ES4910, ES4951P</p>
     <p><strong>外刃</strong>: ES9857</p>
     <p><strong>内刃</strong>: ES9852</p>
     <p><strong>セット刃</strong>: —</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p3-x42-y433-r0" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p3-x42-y433-r0" data-fingerprint="{&quot;devices&quot;:[&quot;ES4001&quot;,&quot;ES4035&quot;,&quot;ES4815P&quot;,&quot;ES4910P&quot;,&quot;ES4025&quot;,&quot;ES4035P&quot;,&quot;ES4820&quot;,&quot;ES4950&quot;,&quot;ES4033&quot;,&quot;ES4501&quot;,&quot;ES4820P&quot;,&quot;ES4951&quot;,&quot;ES4033P&quot;,&quot;ES4815&quot;,&quot;ES4910&quot;,&quot;ES4951P&quot;],&quot;outer&quot;:[&quot;ES9857&quot;],&quot;inner&quot;:[&quot;ES9852&quot;],&quot;blade_set&quot;:[]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p3-x42-y433-r1">
   <div class="img"><img src="row-images/p3-x42-y433-r1.png" alt="p3-x42-y433-r1" /></div>
   <div class="meta">
-    <h2>p3-x42-y433-r1 <small>page 3</small></h2>
+    <h2>p3-x42-y433-r1 <small>page 3</small> </h2>
     <p><strong>シリーズ</strong>: ツインエクスコンパクト</p>
     <p><strong>本体</strong>: ES4853, ES4853P</p>
     <p><strong>外刃</strong>: ES9859</p>
     <p><strong>内刃</strong>: ES9852</p>
     <p><strong>セット刃</strong>: —</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p3-x42-y433-r1" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p3-x42-y433-r1" data-fingerprint="{&quot;devices&quot;:[&quot;ES4853&quot;,&quot;ES4853P&quot;],&quot;outer&quot;:[&quot;ES9859&quot;],&quot;inner&quot;:[&quot;ES9852&quot;],&quot;blade_set&quot;:[]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p3-x637-y479-r0">
   <div class="img"><img src="row-images/p3-x637-y479-r0.png" alt="p3-x637-y479-r0" /></div>
   <div class="meta">
-    <h2>p3-x637-y479-r0 <small>page 3</small></h2>
+    <h2>p3-x637-y479-r0 <small>page 3</small> </h2>
     <p><strong>シリーズ</strong>: システムスムーサー</p>
     <p><strong>本体</strong>: EX7043</p>
     <p><strong>外刃</strong>: ES9085</p>
     <p><strong>内刃</strong>: ES9064</p>
     <p><strong>セット刃</strong>: ES9012</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p3-x637-y479-r0" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p3-x637-y479-r0" data-fingerprint="{&quot;devices&quot;:[&quot;EX7043&quot;],&quot;outer&quot;:[&quot;ES9085&quot;],&quot;inner&quot;:[&quot;ES9064&quot;],&quot;blade_set&quot;:[&quot;ES9012&quot;]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p3-x42-y573-r0">
   <div class="img"><img src="row-images/p3-x42-y573-r0.png" alt="p3-x42-y573-r0" /></div>
   <div class="meta">
-    <h2>p3-x42-y573-r0 <small>page 3</small></h2>
+    <h2>p3-x42-y573-r0 <small>page 3</small> </h2>
     <p><strong>シリーズ</strong>: スーパーレザー</p>
     <p><strong>本体</strong>: ES3001, ES3830, ES3850, ES3050, ES3832, ES3920DE, ES3701, ES3832P</p>
     <p><strong>外刃</strong>: ES9943</p>
     <p><strong>内刃</strong>: ES9942</p>
     <p><strong>セット刃</strong>: —</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p3-x42-y573-r0" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p3-x42-y573-r0" data-fingerprint="{&quot;devices&quot;:[&quot;ES3001&quot;,&quot;ES3830&quot;,&quot;ES3850&quot;,&quot;ES3050&quot;,&quot;ES3832&quot;,&quot;ES3920DE&quot;,&quot;ES3701&quot;,&quot;ES3832P&quot;],&quot;outer&quot;:[&quot;ES9943&quot;],&quot;inner&quot;:[&quot;ES9942&quot;],&quot;blade_set&quot;:[]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p3-x637-y576-r0">
   <div class="img"><img src="row-images/p3-x637-y576-r0.png" alt="p3-x637-y576-r0" /></div>
   <div class="meta">
-    <h2>p3-x637-y576-r0 <small>page 3</small></h2>
+    <h2>p3-x637-y576-r0 <small>page 3</small> </h2>
     <p><strong>シリーズ</strong>: スピンネット</p>
     <p><strong>本体</strong>: ES500, ES602, ES655, ES692, ES501, ES603, ES669, ES693, ES503, ES605, ES670, ES694, ES504, ES606, ES671, ES695, ES505, ES607, ES673, ES696, ES521, ES611, ES674, ES697, ES522, ES612, ES675, ES699, ES551, ES620, ES676, ES810, ES552, ES626, ES677, ES6500, ES553, ES627, ES678, ES6500P, ES561, ES630, ES679, ES6510, ES565, ES631, ES683, ES6510P, ES567, ES635, ES685, ES6801, ES568, ES641, ES686, ES6801P, ES569, ES643, ES688, ES-KS30, ES570, ES651, ES689, ES575, ES652, ES690, ES601, ES653, ES691</p>
     <p><strong>外刃</strong>: —</p>
     <p><strong>内刃</strong>: —</p>
     <p><strong>セット刃</strong>: ES9392</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p3-x637-y576-r0" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p3-x637-y576-r0" data-fingerprint="{&quot;devices&quot;:[&quot;ES500&quot;,&quot;ES602&quot;,&quot;ES655&quot;,&quot;ES692&quot;,&quot;ES501&quot;,&quot;ES603&quot;,&quot;ES669&quot;,&quot;ES693&quot;,&quot;ES503&quot;,&quot;ES605&quot;,&quot;ES670&quot;,&quot;ES694&quot;,&quot;ES504&quot;,&quot;ES606&quot;,&quot;ES671&quot;,&quot;ES695&quot;,&quot;ES505&quot;,&quot;ES607&quot;,&quot;ES673&quot;,&quot;ES696&quot;,&quot;ES521&quot;,&quot;ES611&quot;,&quot;ES674&quot;,&quot;ES697&quot;,&quot;ES522&quot;,&quot;ES612&quot;,&quot;ES675&quot;,&quot;ES699&quot;,&quot;ES551&quot;,&quot;ES620&quot;,&quot;ES676&quot;,&quot;ES810&quot;,&quot;ES552&quot;,&quot;ES626&quot;,&quot;ES677&quot;,&quot;ES6500&quot;,&quot;ES553&quot;,&quot;ES627&quot;,&quot;ES678&quot;,&quot;ES6500P&quot;,&quot;ES561&quot;,&quot;ES630&quot;,&quot;ES679&quot;,&quot;ES6510&quot;,&quot;ES565&quot;,&quot;ES631&quot;,&quot;ES683&quot;,&quot;ES6510P&quot;,&quot;ES567&quot;,&quot;ES635&quot;,&quot;ES685&quot;,&quot;ES6801&quot;,&quot;ES568&quot;,&quot;ES641&quot;,&quot;ES686&quot;,&quot;ES6801P&quot;,&quot;ES569&quot;,&quot;ES643&quot;,&quot;ES688&quot;,&quot;ES-KS30&quot;,&quot;ES570&quot;,&quot;ES651&quot;,&quot;ES689&quot;,&quot;ES575&quot;,&quot;ES652&quot;,&quot;ES690&quot;,&quot;ES601&quot;,&quot;ES653&quot;,&quot;ES691&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;ES9392&quot;]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p3-x42-y658-r0">
   <div class="img"><img src="row-images/p3-x42-y658-r0.png" alt="p3-x42-y658-r0" /></div>
   <div class="meta">
-    <h2>p3-x42-y658-r0 <small>page 3</small></h2>
+    <h2>p3-x42-y658-r0 <small>page 3</small> </h2>
     <p><strong>シリーズ</strong>: スーパーレザー</p>
     <p><strong>本体</strong>: ES800, ES855, ES885, ES820, ES860, ES895, ES826, ES870</p>
     <p><strong>外刃</strong>: ES9943</p>
     <p><strong>内刃</strong>: —</p>
     <p><strong>セット刃</strong>: —</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p3-x42-y658-r0" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p3-x42-y658-r0" data-fingerprint="{&quot;devices&quot;:[&quot;ES800&quot;,&quot;ES855&quot;,&quot;ES885&quot;,&quot;ES820&quot;,&quot;ES860&quot;,&quot;ES895&quot;,&quot;ES826&quot;,&quot;ES870&quot;],&quot;outer&quot;:[&quot;ES9943&quot;],&quot;inner&quot;:[],&quot;blade_set&quot;:[]}" /> 確認OK</label>
   </div>
 </section>
 
 <section class="row" id="p3-x42-y658-r1">
   <div class="img"><img src="row-images/p3-x42-y658-r1.png" alt="p3-x42-y658-r1" /></div>
   <div class="meta">
-    <h2>p3-x42-y658-r1 <small>page 3</small></h2>
+    <h2>p3-x42-y658-r1 <small>page 3</small> </h2>
     <p><strong>シリーズ</strong>: —</p>
     <p><strong>本体</strong>: ES802, ES818, ES845, ES894, ES803, ES841, ES875, ES815, ES843, ES893</p>
     <p><strong>外刃</strong>: ES9943</p>
     <p><strong>内刃</strong>: ES9942</p>
     <p><strong>セット刃</strong>: —</p>
     <p class="notes"></p>
-    <label><input type="checkbox" data-row-id="p3-x42-y658-r1" /> 確認OK</label>
+    
+    
+    <label><input type="checkbox" data-row-id="p3-x42-y658-r1" data-fingerprint="{&quot;devices&quot;:[&quot;ES802&quot;,&quot;ES818&quot;,&quot;ES845&quot;,&quot;ES894&quot;,&quot;ES803&quot;,&quot;ES841&quot;,&quot;ES875&quot;,&quot;ES815&quot;,&quot;ES843&quot;,&quot;ES893&quot;],&quot;outer&quot;:[&quot;ES9943&quot;],&quot;inner&quot;:[&quot;ES9942&quot;],&quot;blade_set&quot;:[]}" /> 確認OK</label>
   </div>
 </section>
 
 </main>
 <script>
+const STORAGE_KEY = 'panasonic-shaver-review-checks-v1';
 const status = document.getElementById('status');
+
+function loadStore() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+  catch { return {}; }
+}
+function saveStore(store) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+}
+function persistChecks() {
+  const store = loadStore();
+  document.querySelectorAll('input[type=checkbox][data-row-id]').forEach(cb => {
+    const id = cb.dataset.rowId;
+    const fp = cb.dataset.fingerprint;
+    if (cb.checked) store[id] = { checked: true, fingerprint: fp };
+    else if (store[id]) delete store[id];
+  });
+  saveStore(store);
+  status.textContent = `保存済みチェック: ${Object.keys(store).length} 件`;
+}
+
+// 抽出結果が変わっていない行だけチェックを引き継ぎ、変わった行は外す
+(function restoreChecks() {
+  const store = loadStore();
+  let kept = 0, dropped = 0;
+  document.querySelectorAll('input[type=checkbox][data-row-id]').forEach(cb => {
+    const prev = store[cb.dataset.rowId];
+    if (!prev || !prev.checked) return;
+    if (prev.fingerprint === cb.dataset.fingerprint) {
+      cb.checked = true;
+      kept += 1;
+    } else {
+      cb.checked = false;
+      dropped += 1;
+      delete store[cb.dataset.rowId];
+    }
+  });
+  saveStore(store);
+  status.textContent = `チェック引き継ぎ: ${kept} / 変更で解除: ${dropped}`;
+})();
+
+document.querySelectorAll('input[type=checkbox][data-row-id]').forEach(cb => {
+  cb.addEventListener('change', persistChecks);
+});
 document.getElementById('check-all').onclick = () => {
   document.querySelectorAll('input[type=checkbox][data-row-id]').forEach(cb => cb.checked = true);
+  persistChecks();
+};
+document.getElementById('check-clear').onclick = () => {
+  document.querySelectorAll('input[type=checkbox][data-row-id]').forEach(cb => cb.checked = false);
+  persistChecks();
 };
 document.getElementById('export').onclick = () => {
   const ids = [...document.querySelectorAll('input[type=checkbox][data-row-id]:checked')]

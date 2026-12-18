@@ -30,6 +30,11 @@ except ImportError:
     print("pdfplumber が必要です: pip install pdfplumber", file=sys.stderr)
     sys.exit(1)
 
+try:
+    from PIL import Image
+except ImportError:
+    Image = None  # type: ignore[misc, assignment]
+
 SOURCE_URL = "https://ec-plus.panasonic.jp/store/page/consumables/shaver/"
 BRAND = "Panasonic"
 CATEGORY = "shaver"
@@ -52,13 +57,22 @@ INTERCHANGE_SET = {
 INTERCHANGE_GROUP_OUTER = "outer_blade_es917x"
 INTERCHANGE_GROUP_SET = "blade_set_es903x"
 
-# 交換目安（PDF記載）。セット刃(外刃+内刃)は明記なし → 空
+# 交換目安（PDF記載）。
+# セット刃(外刃+内刃)は PDF に単一の月数がないためテキストのみ（月額コスト非表示）
 INTERVAL = {
     "outer_blade": ("約1年", 12),
     "inner_blade": ("約2年", 24),
     "blade_set_integrated": ("約1.5年", 18),
-    "blade_set_combo": (None, None),
+    "blade_set_combo": ("外刃 約1年 / 内刃 約2年", None),
 }
+
+# 実在する「EX」末尾の本体品番（膠着誤検知の許可リスト）
+KNOWN_EX_SUFFIX_DEVICES = frozenset(
+    {
+        "ES-LV9EX",
+        "ES-CLV9EX",
+    }
+)
 
 PART_TYPE_LABEL = {
     "outer_blade": "外刃",
@@ -85,6 +99,21 @@ PART_OK_RE = re.compile(
     r"^(?:ES9\d{3}[A-Z]*|ES-9S\d{2}[A-Z]*)$",
     re.IGNORECASE,
 )
+DEVICE_PREFIXES = frozenset({"ES", "ER", "EX"})
+HYPHEN_CHARS = frozenset({"-", "—", "－", "–", "−"})
+# 同一行・隣接判定（PDF ポイント）。接頭辞 ES + "-" + 本体 のみ連結する
+WORD_LINE_TOL = 3.0
+WORD_X_GAP_MAX = 4.0
+# 膠着した「前品番末尾 + 次品番の ES-/ER-」を分割
+GLUED_PREFIX_SPLIT_RE = re.compile(
+    r"(?<=[0-9A-Z])(?=(?:ES|ER)-[A-Z0-9])",
+    re.IGNORECASE,
+)
+GLUED_EX_NUM_SPLIT_RE = re.compile(
+    r"(?<=[0-9A-Z])(?=EX\d)",
+    re.IGNORECASE,
+)
+DOUBLE_ES_RE = re.compile(r"ES-?", re.IGNORECASE)
 # カタログ上「一体型セット刃」の品番（ES9392 は通常のセット刃）
 INTEGRATED_SET_PARTS = {
     "ES9510",
@@ -106,6 +135,7 @@ class PartInfo:
     part_type: str | None = None  # outer_blade / inner_blade / blade_set
     is_integrated_set: bool = False
     name_hint: str | None = None
+    jan_code: str | None = None
 
 
 @dataclass
@@ -121,6 +151,14 @@ class ReviewRow:
     bbox: tuple[float, float, float, float]
     image_rel: str
     notes: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+    # セル内単語から推定した本体品番数（検証用）。未設定は None
+    estimated_device_count: int | None = None
+    changed: bool = False
+    previous_devices: list[str] = field(default_factory=list)
+    previous_outer: list[str] = field(default_factory=list)
+    previous_inner: list[str] = field(default_factory=list)
+    previous_blade_set: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -187,10 +225,24 @@ def extract_part_tokens(text: str) -> list[str]:
     return out
 
 
+def _split_glued_device_prefixes(text: str) -> str:
+    """前の品番末尾に次品番の ES-/ER- が膠着している場合に空白を入れる。
+
+    例: ES-CLV5EES-CLV7T → ES-CLV5E ES-CLV7T
+    ES/EX を前トークン末尾へ付け足すことはしない。
+    """
+    text = GLUED_PREFIX_SPLIT_RE.sub(" ", text)
+    text = GLUED_EX_NUM_SPLIT_RE.sub(" ", text)
+    return text
+
+
 def extract_device_tokens(text: str) -> list[str]:
     if not text or DASH_RE.match(text.strip()):
         return []
+    # 膠着分割を先に行い、前品番への ES 連結を防ぐ
+    text = _split_glued_device_prefixes(text)
     # ハイフンが別トークンに割れているケースを吸収（ES - L670U → ES-L670U）
+    # 接頭辞は後ろの本体にのみ付ける
     compact = re.sub(r"(ES|ER|EX)\s*-\s*", r"\1-", text, flags=re.I)
     compact = re.sub(r"\s*-\s*", "-", compact)
     compact = compact.replace("—", " ").replace("－", " ")
@@ -200,7 +252,7 @@ def extract_device_tokens(text: str) -> list[str]:
         # 替刃品番は除外
         if PART_OK_RE.match(tok) or re.match(r"^ES9\d{3}", tok) or tok.startswith("ES-9S"):
             continue
-        if tok in {"ES", "ER", "EX"}:
+        if tok in DEVICE_PREFIXES:
             continue
         found.append(tok)
     seen = set()
@@ -210,6 +262,128 @@ def extract_device_tokens(text: str) -> list[str]:
             seen.add(d)
             out.append(d)
     return out
+
+
+def _words_same_line(a: dict[str, Any], b: dict[str, Any], tol: float = WORD_LINE_TOL) -> bool:
+    return abs(float(a["top"]) - float(b["top"])) <= tol
+
+
+def _words_x_adjacent(a: dict[str, Any], b: dict[str, Any], max_gap: float = WORD_X_GAP_MAX) -> bool:
+    """b が a の直後（同一行想定）で x 座標が隣接しているか。"""
+    gap = float(b["x0"]) - float(a["x1"])
+    return -1.5 <= gap <= max_gap
+
+
+def join_device_words(words: list[dict[str, Any]]) -> list[str]:
+    """PDF 単語列から本体品番を組み立てる。
+
+    - ES / EX / ER は「後ろに続く品番の接頭辞」としてのみ連結する
+    - 前のトークン末尾には絶対に付けない
+    - 連結は同一行かつ x 座標が隣接している場合のみ
+    """
+    if not words:
+        return []
+
+    ordered = sorted(words, key=lambda w: (round(float(w["top"]), 1), float(w["x0"])))
+    lines: list[list[dict[str, Any]]] = []
+    for w in ordered:
+        if not lines or not _words_same_line(lines[-1][0], w):
+            lines.append([w])
+        else:
+            lines[-1].append(w)
+
+    raw_models: list[str] = []
+    for line in lines:
+        line = sorted(line, key=lambda w: float(w["x0"]))
+        i = 0
+        while i < len(line):
+            w = line[i]
+            text = str(w["text"]).strip()
+            upper = text.upper()
+
+            if upper in DEVICE_PREFIXES:
+                # 接頭辞は前方連結のみ（後方＝前トークンへの付与はしない）
+                parts = [upper]
+                j = i + 1
+                prev = w
+                if (
+                    j < len(line)
+                    and str(line[j]["text"]).strip() in HYPHEN_CHARS
+                    and _words_same_line(prev, line[j])
+                    and _words_x_adjacent(prev, line[j])
+                ):
+                    parts.append("-")
+                    prev = line[j]
+                    j += 1
+                if (
+                    j < len(line)
+                    and re.fullmatch(r"[A-Z0-9]+", str(line[j]["text"]).strip(), re.I)
+                    and _words_same_line(prev, line[j])
+                    and _words_x_adjacent(prev, line[j])
+                ):
+                    parts.append(str(line[j]["text"]).strip().upper())
+                    raw_models.append("".join(parts))
+                    i = j + 1
+                    continue
+                # 孤立接頭辞は捨てる（前への膠着をしない）
+                i += 1
+                continue
+
+            if text in HYPHEN_CHARS:
+                i += 1
+                continue
+
+            # 既に結合済みの単語（例: ES-L650D）はそのまま
+            raw_models.append(text)
+            i += 1
+
+    out: list[str] = []
+    seen: set[str] = set()
+    for raw in raw_models:
+        for d in extract_device_tokens(raw):
+            if d not in seen:
+                seen.add(d)
+                out.append(d)
+    return out
+
+
+def estimate_device_count_from_words(words: list[dict[str, Any]]) -> int:
+    """セル内の文字の塊から本体品番数を推定する。"""
+    if not words:
+        return 0
+    complete = 0
+    prefixes = 0
+    for w in words:
+        t = str(w["text"]).strip()
+        tu = t.upper()
+        if tu in DEVICE_PREFIXES:
+            prefixes += 1
+            continue
+        if t in HYPHEN_CHARS:
+            continue
+        if extract_device_tokens(t):
+            complete += 1
+            continue
+        # ハイフン無し本体（L670U 等）は接頭辞と対になるので単独では数えない
+    return complete + prefixes
+
+
+def estimate_device_count_from_text(text: str) -> int:
+    if not text or DASH_RE.match(text.strip()):
+        return 0
+    # 改行・空白で分かれた塊を数え、膠着は分割してから
+    chunks = re.split(r"[\s、,]+", _split_glued_device_prefixes(text))
+    n = 0
+    for ch in chunks:
+        ch = ch.strip()
+        if not ch or ch in HYPHEN_CHARS or DASH_RE.match(ch):
+            continue
+        if ch.upper() in DEVICE_PREFIXES:
+            n += 1
+            continue
+        if extract_device_tokens(ch):
+            n += 1
+    return n
 
 
 def series_from_cell(text: str | None) -> str:
@@ -459,6 +633,258 @@ def extract_blade_catalog(state: ExtractState, page) -> None:
 
 
 # ---------------------------------------------------------------------------
+# JAN / barcode (page 1 left catalog)
+# ---------------------------------------------------------------------------
+
+# EAN-13 左6桁の L/G パターンと右6桁の R パターン
+_EAN_L = {
+    "0001101": "0",
+    "0011001": "1",
+    "0010011": "2",
+    "0111101": "3",
+    "0100011": "4",
+    "0110001": "5",
+    "0101111": "6",
+    "0111011": "7",
+    "0110111": "8",
+    "0001011": "9",
+}
+_EAN_G = {
+    "0100111": "0",
+    "0110011": "1",
+    "0011011": "2",
+    "0100001": "3",
+    "0011101": "4",
+    "0111001": "5",
+    "0000101": "6",
+    "0010001": "7",
+    "0001001": "8",
+    "0010111": "9",
+}
+_EAN_R = {
+    "1110010": "0",
+    "1100110": "1",
+    "1101100": "2",
+    "1000010": "3",
+    "1011100": "4",
+    "1001110": "5",
+    "1010000": "6",
+    "1000100": "7",
+    "1001000": "8",
+    "1110100": "9",
+}
+_EAN_FIRST = {
+    "LLLLLL": "0",
+    "LLGLGG": "1",
+    "LLGGLG": "2",
+    "LLGGGL": "3",
+    "LGLLGG": "4",
+    "LGGLLG": "5",
+    "LGGGLL": "6",
+    "LGLGLG": "7",
+    "LGLGGL": "8",
+    "LGGLGL": "9",
+}
+_PART_IN_CELL_RE = re.compile(r"(ES-9S\d{2}|ES9\d{3})[A-Z]*", re.IGNORECASE)
+
+
+def jan_check_digit_ok(code: str) -> bool:
+    """JAN/EAN-13 のチェックディジットを検証する。"""
+    if not re.fullmatch(r"\d{13}", code):
+        return False
+    digits = [int(c) for c in code]
+    total = sum(digits[i] * (1 if i % 2 == 0 else 3) for i in range(12))
+    check = (10 - (total % 10)) % 10
+    return check == digits[12]
+
+
+def decode_ean13_from_image(im: Any) -> str | None:
+    """レンダリングしたバーコード画像から EAN-13 を読む。"""
+    if Image is None:
+        return None
+    import statistics
+
+    gray = im.convert("L")
+    width, height = gray.size
+    if width < 50 or height < 10:
+        return None
+    ys = range(max(1, height // 4), max(2, 3 * height // 4))
+    cols = [
+        statistics.median(gray.getpixel((x, y)) for y in ys) for x in range(width)
+    ]
+    thr = (min(cols) + max(cols)) / 2
+    binary = [1 if v < thr else 0 for v in cols]
+    try:
+        start = next(i for i, bit in enumerate(binary) if bit == 1)
+        end = len(binary) - next(
+            i for i, bit in enumerate(reversed(binary)) if bit == 1
+        )
+    except StopIteration:
+        return None
+    binary = binary[start:end]
+    runs: list[tuple[int, int]] = []
+    cur = binary[0]
+    n = 1
+    for bit in binary[1:]:
+        if bit == cur:
+            n += 1
+        else:
+            runs.append((cur, n))
+            cur = bit
+            n = 1
+    runs.append((cur, n))
+    total_px = sum(length for _, length in runs)
+    module = total_px / 95.0
+    if module < 1:
+        return None
+
+    for adj in range(-40, 41):
+        m = module * (1 + adj * 0.003)
+        bits: list[int] = []
+        for color, length in runs:
+            bits.extend([color] * max(1, int(round(length / m))))
+        if len(bits) < 95:
+            continue
+        for off in range(0, len(bits) - 94):
+            s = "".join(str(b) for b in bits[off : off + 95])
+            if not (
+                s.startswith("101") and s.endswith("101") and s[45:50] == "01010"
+            ):
+                continue
+            left, right = s[3:45], s[50:92]
+            digits: list[str] = []
+            parity: list[str] = []
+            ok = True
+            for i in range(6):
+                chunk = left[i * 7 : (i + 1) * 7]
+                if chunk in _EAN_L:
+                    digits.append(_EAN_L[chunk])
+                    parity.append("L")
+                elif chunk in _EAN_G:
+                    digits.append(_EAN_G[chunk])
+                    parity.append("G")
+                else:
+                    ok = False
+                    break
+            if not ok:
+                continue
+            for i in range(6):
+                chunk = right[i * 7 : (i + 1) * 7]
+                if chunk in _EAN_R:
+                    digits.append(_EAN_R[chunk])
+                else:
+                    ok = False
+                    break
+            if not ok:
+                continue
+            first = _EAN_FIRST.get("".join(parity))
+            if first is None:
+                continue
+            code = first + "".join(digits)
+            if jan_check_digit_ok(code):
+                return code
+    return None
+
+
+def _text_layer_jan(page, box: tuple[float, float, float, float]) -> str | None:
+    """セル近傍の OCR-B 数字テキストから 13 桁 JAN を拾う。"""
+    x0, top, x1, bottom = box
+    chars = [
+        c
+        for c in page.chars
+        if x0 - 5 <= c["x0"] <= x1 + 5
+        and top - 5 <= c["top"] <= bottom + 10
+        and c["text"].isdigit()
+    ]
+    if not chars:
+        return None
+    digits = "".join(c["text"] for c in sorted(chars, key=lambda c: c["x0"]))
+    m = re.search(r"\d{13}", digits)
+    if m and jan_check_digit_ok(m.group()):
+        return m.group()
+    # 先頭 4 が分離されているケース
+    if re.fullmatch(r"\d{12}", digits) and jan_check_digit_ok("4" + digits):
+        return "4" + digits
+    return None
+
+
+def extract_jan_codes(state: ExtractState, page) -> None:
+    """page1 左側の替刃一覧セルからバーコードを読み、parts.jan_code を埋める。"""
+    if Image is None:
+        state.warnings.append("Pillow が無いため JAN バーコード復号をスキップしました")
+        return
+
+    tables = page.find_tables()
+    target = None
+    for t in tables:
+        x0, _, x1, _ = t.bbox
+        if x1 < 620 and (x1 - x0) > 400:
+            target = t
+            break
+    if target is None:
+        state.warnings.append("page1: JAN抽出用の替刃一覧テーブルが見つかりません")
+        return
+
+    part_cells: list[tuple[str, tuple[float, float, float, float]]] = []
+    barcode_cells: list[tuple[float, float, float, float]] = []
+    for cell in target.cells:
+        x0, top, x1, bottom = cell
+        h = bottom - top
+        w = x1 - x0
+        txt = page.crop(cell).extract_text() or ""
+        m = _PART_IN_CELL_RE.search(txt.replace("★", ""))
+        if m:
+            part_cells.append((normalize_model(m.group(0)), cell))
+        elif 35 <= h <= 50 and w > 50:
+            barcode_cells.append(cell)
+
+    decoded = 0
+    for pn, cell in part_cells:
+        x0, top, x1, bottom = cell
+        cx = (x0 + x1) / 2
+        cands = [
+            bc
+            for bc in barcode_cells
+            if bottom - 5 <= bc[1] <= bottom + 55
+            and abs((bc[0] + bc[2]) / 2 - cx) <= 30
+        ]
+        if cands:
+            crop_box = min(cands, key=lambda c: c[1])
+        else:
+            crop_box = (x0, bottom, x1, min(bottom + 45, float(page.height)))
+
+        try:
+            im = page.crop(crop_box).to_image(resolution=400).original
+            code = decode_ean13_from_image(im)
+        except Exception as exc:  # noqa: BLE001 — 1セル失敗で全体を止めない
+            state.warnings.append(f"{pn}: バーコード画像の復号に失敗: {exc}")
+            code = None
+
+        if not code:
+            code = _text_layer_jan(page, crop_box)
+
+        if not code:
+            state.warnings.append(f"{pn}: JANコードを取得できませんでした")
+            continue
+        if not jan_check_digit_ok(code):
+            state.warnings.append(f"{pn}: JANチェックディジット不正: {code}")
+            continue
+
+        info = state.parts.get(pn)
+        if info is None:
+            info = ensure_part(state, pn)
+        if info.jan_code and info.jan_code != code:
+            state.warnings.append(
+                f"{pn}: JANが複数候補（既存 {info.jan_code} / 新規 {code}）"
+            )
+        else:
+            info.jan_code = code
+            decoded += 1
+
+    state.page_stats.setdefault(1, {})["jan_decoded"] = decoded
+
+
+# ---------------------------------------------------------------------------
 # Device tables via find_tables (pages 1-3)
 # ---------------------------------------------------------------------------
 
@@ -516,6 +942,7 @@ def parse_device_table_row(
         return
 
     devices = extract_device_tokens(device_text)
+    estimated_device_count = estimate_device_count_from_text(device_text)
     # series だけの行で devices が空、かつ次行継承はしない（明示行のみ）
     outers, outer_disc, _, _ = parse_blade_cell(outer_text)
     inners, inner_disc, _, _ = parse_blade_cell(inner_text)
@@ -620,6 +1047,7 @@ def parse_device_table_row(
                 bbox=table_bbox,
                 image_rel=image_rel,
                 notes=notes,
+                estimated_device_count=estimated_device_count,
             )
         )
     stats = state.page_stats.setdefault(page_num, {})
@@ -670,21 +1098,13 @@ def crop_and_save_row(
 def collect_red_models(page) -> set[str]:
     words = page.extract_words(extra_attrs=["non_stroking_color"])
     reds = set()
-    # ハイフン分割対策: 赤文字を x 近傍で結合
+    # ハイフン分割対策: 赤文字を同一行・x隣接でのみ結合（ES は接頭辞のみ）
     red_words = [w for w in words if is_red(w.get("non_stroking_color"))]
-    # 単純トークン
     for w in red_words:
         for d in extract_device_tokens(w["text"]):
             reds.add(d)
-    # 近傍結合: "ES" + "-" + "L670U" など
-    by_line: dict[int, list] = defaultdict(list)
-    for w in red_words:
-        by_line[round(w["top"])].append(w)
-    for group in by_line.values():
-        group = sorted(group, key=lambda w: w["x0"])
-        text = "".join(w["text"] for w in group)
-        for d in extract_device_tokens(text):
-            reds.add(d)
+    for d in join_device_words(red_words):
+        reds.add(d)
     return reds
 
 
@@ -763,23 +1183,19 @@ def extract_page1_right_coordinate(state: ExtractState, page, image_dir: Path) -
         set_words = words_in_band(y0, y1, 1078, 1150)
 
         series = series_from_cell("\n".join(w["text"] for w in series_words))
-        # device: 隣接する ES / - / 型番 を結合してからトークン化
-        device_text = "".join(
-            w["text"] for w in sorted(device_words, key=lambda w: (w["top"], w["x0"]))
-        )
-        # 読み順が崩れる場合に備えスペース区切りも併用
-        device_text_spaced = " ".join(
-            w["text"] for w in sorted(device_words, key=lambda w: (w["top"], w["x0"]))
-        )
-        devices = extract_device_tokens(device_text)
-        for d in extract_device_tokens(device_text_spaced):
-            if d not in devices:
-                devices.append(d)
-        # 赤字判定: 単語単位
+        # device: ES/EX は後ろの品番接頭辞として、同一行・x隣接のときだけ連結
+        devices = join_device_words(device_words)
+        estimated_device_count = estimate_device_count_from_words(device_words)
+        # 赤字判定: 単語単位 + 隣接結合
         for w in device_words:
             if is_red(w.get("non_stroking_color")):
                 for d in extract_device_tokens(w["text"]):
                     red_models.add(d)
+        red_device_words = [
+            w for w in device_words if is_red(w.get("non_stroking_color"))
+        ]
+        for d in join_device_words(red_device_words):
+            red_models.add(d)
 
         outer_text = " ".join(w["text"] for w in outer_words)
         inner_text = " ".join(w["text"] for w in inner_words)
@@ -851,6 +1267,7 @@ def extract_page1_right_coordinate(state: ExtractState, page, image_dir: Path) -
                 bbox=(x_min, y0, x_max, y1),
                 image_rel=image_rel,
                 notes=["座標抽出（page1右）"],
+                estimated_device_count=estimated_device_count,
             )
         )
 
@@ -869,6 +1286,162 @@ def finalize_part_meta(state: ExtractState) -> None:
             if pn.startswith("ES90") and len(pn) >= 5 and pn[4] in "012345":
                 info.part_type = "blade_set"
             state.needs_review.append(f"{pn}: part_type を推定しました（要確認）")
+
+
+def cluster_glyph_words(words: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """1文字ずつ分割された PDF 単語を、同一行・x隣接で塊に戻す。"""
+    if not words:
+        return []
+    ordered = sorted(words, key=lambda w: (round(float(w["top"]), 1), float(w["x0"])))
+    clusters: list[dict[str, Any]] = []
+    for w in ordered:
+        text = str(w["text"])
+        if not clusters:
+            clusters.append(dict(w))
+            continue
+        prev = clusters[-1]
+        if _words_same_line(prev, w) and _words_x_adjacent(prev, w, max_gap=WORD_X_GAP_MAX):
+            prev["text"] = str(prev["text"]) + text
+            prev["x1"] = max(float(prev["x1"]), float(w["x1"]))
+            prev["top"] = min(float(prev["top"]), float(w["top"]))
+        else:
+            clusters.append(dict(w))
+    return clusters
+
+
+def build_page_device_vocab(page) -> set[str]:
+    """ページ上の単語（および隣接結合）から本体品番の語彙を作る。"""
+    # 座標抽出と同じ属性付き抽出を使い、文字分割の差を抑える
+    words = page.extract_words(extra_attrs=["non_stroking_color", "size"])
+    clustered = cluster_glyph_words(words)
+    vocab: set[str] = set()
+    for group in (words, clustered):
+        for w in group:
+            for d in extract_device_tokens(w["text"]):
+                vocab.add(d)
+        spaced = " ".join(w["text"] for w in group)
+        for d in extract_device_tokens(spaced):
+            vocab.add(d)
+        for d in join_device_words(group):
+            vocab.add(d)
+    return vocab
+
+
+def device_looks_suffix_glued(model: str) -> bool:
+    """末尾が ES/EX で、膠着の疑いがあるか。許可リストの正規品番は除外。"""
+    m = model.upper()
+    if m in KNOWN_EX_SUFFIX_DEVICES:
+        return False
+    return bool(re.search(r"(?:ES|EX)$", m))
+
+
+def device_has_double_es(model: str) -> bool:
+    """品番中に ES- / ES が2回以上出るか。"""
+    return len(DOUBLE_ES_RE.findall(model.upper())) >= 2
+
+
+def validate_extracted_devices(
+    state: ExtractState,
+    page_vocabs: dict[int, set[str]],
+) -> None:
+    """本体品番の抽出品質チェック。引っかかったものは行 warnings と state.warnings へ。"""
+    for row in state.review_rows:
+        row_warns: list[str] = []
+        devices = list(row.devices)
+        device_set = set(devices)
+
+        for d in devices:
+            if device_looks_suffix_glued(d):
+                row_warns.append(f"本体品番が ES/EX で終わる: {d}")
+            if device_has_double_es(d):
+                row_warns.append(f"本体品番内に ES が複数: {d}")
+
+            vocab = page_vocabs.get(row.page, set())
+            if vocab and d not in vocab:
+                row_warns.append(f"ページ単語に存在しない本体品番: {d}")
+
+        # 末尾ゆれ: XXXES / XXXEX と XXX の片方だけ / 共存
+        # ただし正規の型番末尾（例: ES-LV9EX）は、stem が短すぎる／母体が別系列のときは
+        # 「ES/EXで終わる」警告のみとし、ゆれ警告は膠着っぽい場合に限定する
+        for d in devices:
+            for suffix in ("ES", "EX"):
+                if not d.upper().endswith(suffix) or len(d) <= len(suffix):
+                    continue
+                stem = d[: -len(suffix)]
+                if not DEVICE_OK_RE.match(stem):
+                    continue
+                has_stem = stem in device_set
+                # 膠着疑い: 末尾の直前が英字1文字で stem も十分長い（ES-CLV5EES → ES-CLV5E）
+                glued_like = bool(re.search(r"[A-Z]$", stem, re.I)) and device_has_double_es(d)
+                if has_stem:
+                    row_warns.append(f"末尾ゆれ（共存）: {stem} と {d}")
+                elif glued_like:
+                    row_warns.append(f"末尾ゆれ疑い（対応品番なし）: {d} ↔ {stem}")
+
+        if row.estimated_device_count is not None:
+            got = len(devices)
+            est = row.estimated_device_count
+            if got != est:
+                row_warns.append(
+                    f"本体品番数の不一致: 抽出={got} / 単語塊推定={est}"
+                )
+
+        # 行内重複除去しつつ順序維持
+        seen: set[str] = set()
+        uniq: list[str] = []
+        for w in row_warns:
+            if w not in seen:
+                seen.add(w)
+                uniq.append(w)
+        row.warnings = uniq
+        for w in uniq:
+            state.warnings.append(f"{row.row_id}: {w}")
+
+
+def load_previous_review_rows(out_dir: Path) -> dict[str, dict[str, Any]]:
+    path = out_dir / "review-rows.json"
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return {str(r["row_id"]): r for r in data if isinstance(r, dict) and "row_id" in r}
+
+
+def apply_review_diffs(
+    state: ExtractState,
+    previous: dict[str, dict[str, Any]],
+) -> None:
+    for row in state.review_rows:
+        prev = previous.get(row.row_id)
+        if not prev:
+            row.changed = False
+            continue
+        prev_devices = list(prev.get("devices") or [])
+        prev_outer = list(prev.get("outer") or [])
+        prev_inner = list(prev.get("inner") or [])
+        prev_set = list(prev.get("blade_set") or [])
+        row.previous_devices = prev_devices
+        row.previous_outer = prev_outer
+        row.previous_inner = prev_inner
+        row.previous_blade_set = prev_set
+        row.changed = (
+            prev_devices != row.devices
+            or prev_outer != row.outer
+            or prev_inner != row.inner
+            or prev_set != row.blade_set
+        )
+
+
+def row_content_fingerprint(row: ReviewRow) -> str:
+    payload = {
+        "devices": row.devices,
+        "outer": row.outer,
+        "inner": row.inner,
+        "blade_set": row.blade_set,
+    }
+    return json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
 
 
 def part_intervals(info: PartInfo) -> tuple[str | None, int | None]:
@@ -902,20 +1475,16 @@ def write_csv(path: Path, fieldnames: list[str], rows: Iterable[dict[str, Any]])
     return len(rows)
 
 
-def write_outputs(state: ExtractState, out_dir: Path) -> dict[str, int]:
+def write_outputs(
+    state: ExtractState,
+    out_dir: Path,
+    *,
+    page_vocabs: dict[int, set[str]] | None = None,
+    previous_rows: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, int]:
     finalize_part_meta(state)
-
-    # セット刃(外+内)の interval 空を一度だけ要確認に
-    combo_parts = [
-        pn
-        for pn, info in state.parts.items()
-        if info.part_type == "blade_set" and not info.is_integrated_set
-    ]
-    if combo_parts:
-        state.needs_review.append(
-            "セット刃(外刃+内刃)の交換目安はPDFに明記がないため空欄: "
-            + ", ".join(sorted(combo_parts))
-        )
+    validate_extracted_devices(state, page_vocabs or {})
+    apply_review_diffs(state, previous_rows or {})
 
     linked_devices = {link["device"] for link in state.links.values()}
     orphan_devices = sorted(set(state.devices) - linked_devices)
@@ -970,6 +1539,7 @@ def write_outputs(state: ExtractState, out_dir: Path) -> dict[str, int]:
                 "list_price": info.list_price if info.list_price is not None else "",
                 "is_discontinued": "true" if info.is_discontinued else "false",
                 "interchange_group": interchange_group_for(pn) or "",
+                "jan_code": info.jan_code or "",
                 "official_url": "",
                 "image_url": "",
             }
@@ -1026,6 +1596,7 @@ def write_outputs(state: ExtractState, out_dir: Path) -> dict[str, int]:
                 "list_price",
                 "is_discontinued",
                 "interchange_group",
+                "jan_code",
                 "official_url",
                 "image_url",
             ],
@@ -1054,6 +1625,27 @@ def write_outputs(state: ExtractState, out_dir: Path) -> dict[str, int]:
     state.needs_review = sorted(set(state.needs_review))
     state.warnings = sorted(set(state.warnings))
 
+    # 警告内訳
+    warn_categories: dict[str, int] = defaultdict(int)
+    for w in state.warnings:
+        if "ES/EX で終わる" in w:
+            warn_categories["末尾ES/EX"] += 1
+        elif "ES が複数" in w:
+            warn_categories["ES複数"] += 1
+        elif "ページ単語に存在しない" in w:
+            warn_categories["ページ未検出"] += 1
+        elif "末尾ゆれ" in w:
+            warn_categories["末尾ゆれ"] += 1
+        elif "本体品番数の不一致" in w:
+            warn_categories["品番数不一致"] += 1
+        elif "本体品番形式が想定外" in w:
+            warn_categories["形式不正"] += 1
+        else:
+            warn_categories["その他"] += 1
+
+    changed_rows = sum(1 for r in state.review_rows if r.changed)
+    warn_rows = sum(1 for r in state.review_rows if r.warnings)
+
     report = out_dir / "extract-report.md"
     lines = [
         "# Panasonic shaver PDF 抽出レポート",
@@ -1062,12 +1654,18 @@ def write_outputs(state: ExtractState, out_dir: Path) -> dict[str, int]:
         f"- 本体: **{counts['devices']}**",
         f"- 替刃: **{counts['parts']}**",
         f"- 適合: **{counts['device_parts']}**",
-        f"- 警告: **{len(state.warnings)}**",
+        f"- 警告: **{len(state.warnings)}**（警告行 {warn_rows} / 変更行 {changed_rows}）",
         f"- 要確認: **{len(state.needs_review)}**",
         "",
-        "## ページ別",
+        "## 警告内訳",
         "",
     ]
+    if warn_categories:
+        for k, v in sorted(warn_categories.items(), key=lambda x: (-x[1], x[0])):
+            lines.append(f"- {k}: {v}")
+    else:
+        lines.append("- （なし）")
+    lines += ["", "## ページ別", ""]
     for page, stats in sorted(state.page_stats.items()):
         lines.append(f"- page {page}: {stats}")
     lines += ["", "## 警告", ""]
@@ -1080,7 +1678,12 @@ def write_outputs(state: ExtractState, out_dir: Path) -> dict[str, int]:
         lines.extend(f"- {w}" for w in state.needs_review)
     else:
         lines.append("- （なし）")
+    jan_ok_count = sum(1 for info in state.parts.values() if info.jan_code)
     lines += [
+        "",
+        "## JANコード",
+        "",
+        f"- 取得: **{jan_ok_count}** / {len(state.parts)}",
         "",
         "## 互換グループ（メーカー明記）",
         "",
@@ -1099,35 +1702,109 @@ def write_outputs(state: ExtractState, out_dir: Path) -> dict[str, int]:
     return counts
 
 
+def _fmt_list(items: list[str]) -> str:
+    return ", ".join(html.escape(d) for d in items) if items else "—"
+
+
+def _diff_block(r: ReviewRow) -> str:
+    if not r.changed:
+        return ""
+    return f"""
+    <div class="diff">
+      <p><span class="badge changed">変更あり</span></p>
+      <p><strong>変更前・本体</strong>: {_fmt_list(r.previous_devices)}</p>
+      <p><strong>変更後・本体</strong>: {_fmt_list(r.devices)}</p>
+      <p><strong>変更前・外/内/セット</strong>: {_fmt_list(r.previous_outer)} / {_fmt_list(r.previous_inner)} / {_fmt_list(r.previous_blade_set)}</p>
+      <p><strong>変更後・外/内/セット</strong>: {_fmt_list(r.outer)} / {_fmt_list(r.inner)} / {_fmt_list(r.blade_set)}</p>
+    </div>
+"""
+
+
 def write_review_html(state: ExtractState, out_dir: Path) -> None:
-    # page1 の find_tables 由来レビューは座標抽出と重複しやすいので、
-    # 同一 page+devices セットは座標側を優先
-    rows = state.review_rows
+    # 警告あり → 変更あり → その他。同グループ内は従来順を維持
+    indexed = list(enumerate(state.review_rows))
+    indexed.sort(
+        key=lambda pair: (
+            0 if pair[1].warnings else 1,
+            0 if pair[1].changed else 1,
+            pair[0],
+        )
+    )
+    rows = [r for _, r in indexed]
+    warn_count = sum(1 for r in state.review_rows if r.warnings)
+    changed_count = sum(1 for r in state.review_rows if r.changed)
+
+    part_table_rows = []
+    for pn, info in sorted(
+        state.parts.items(),
+        key=lambda kv: (kv[1].catalog_no is None, kv[1].catalog_no or 0, kv[0]),
+    ):
+        cat = info.catalog_no if info.catalog_no is not None else "—"
+        jan = html.escape(info.jan_code) if info.jan_code else '<span class="miss">未取得</span>'
+        price = (
+            f"{info.list_price:,}"
+            if info.list_price is not None
+            else "オープン"
+        )
+        interval, _months = part_intervals(info)
+        part_table_rows.append(
+            f"<tr><td>{cat}</td><td>{html.escape(pn)}</td>"
+            f"<td>{html.escape(info.part_type or '')}</td>"
+            f"<td>{jan}</td><td>{price}</td>"
+            f"<td>{html.escape(interval or '—')}</td></tr>"
+        )
+    parts_section = f"""
+<section class="parts-jan">
+  <h2>替刃一覧と JANコード（page1 左）</h2>
+  <p class="notes">バーコード画像から復号。チェックディジット不正・未取得は警告に出ます。</p>
+  <table>
+    <thead><tr><th>#</th><th>品番</th><th>種別</th><th>JAN</th><th>希望小売</th><th>交換目安</th></tr></thead>
+    <tbody>
+      {''.join(part_table_rows)}
+    </tbody>
+  </table>
+</section>
+"""
+
     blocks = []
     for r in rows:
-        devices = ", ".join(html.escape(d) for d in r.devices) or "—"
-        outer = ", ".join(html.escape(d) for d in r.outer) or "—"
-        inner = ", ".join(html.escape(d) for d in r.inner) or "—"
-        bset = ", ".join(html.escape(d) for d in r.blade_set) or "—"
         notes = ", ".join(html.escape(n) for n in r.notes) if r.notes else ""
+        warn_html = ""
+        if r.warnings:
+            items = "".join(f"<li>{html.escape(w)}</li>" for w in r.warnings)
+            warn_html = f'<ul class="warn-list">{items}</ul>'
         img = (
             f'<img src="{html.escape(r.image_rel)}" alt="{html.escape(r.row_id)}" />'
             if r.image_rel
             else "<em>画像なし</em>"
         )
+        badges = []
+        if r.warnings:
+            badges.append('<span class="badge warn">警告</span>')
+        if r.changed:
+            badges.append('<span class="badge changed">変更あり</span>')
+        badge_html = " ".join(badges)
+        fp = html.escape(row_content_fingerprint(r))
+        row_class = "row"
+        if r.warnings:
+            row_class += " has-warn"
+        if r.changed:
+            row_class += " has-changed"
         blocks.append(
             f"""
-<section class="row" id="{html.escape(r.row_id)}">
+<section class="{row_class}" id="{html.escape(r.row_id)}">
   <div class="img">{img}</div>
   <div class="meta">
-    <h2>{html.escape(r.row_id)} <small>page {r.page}</small></h2>
+    <h2>{html.escape(r.row_id)} <small>page {r.page}</small> {badge_html}</h2>
     <p><strong>シリーズ</strong>: {html.escape(r.series) or "—"}</p>
-    <p><strong>本体</strong>: {devices}</p>
-    <p><strong>外刃</strong>: {outer}</p>
-    <p><strong>内刃</strong>: {inner}</p>
-    <p><strong>セット刃</strong>: {bset}{"（一体型）" if r.is_integrated_set else ""}</p>
+    <p><strong>本体</strong>: {_fmt_list(r.devices)}</p>
+    <p><strong>外刃</strong>: {_fmt_list(r.outer)}</p>
+    <p><strong>内刃</strong>: {_fmt_list(r.inner)}</p>
+    <p><strong>セット刃</strong>: {_fmt_list(r.blade_set)}{"（一体型）" if r.is_integrated_set else ""}</p>
     <p class="notes">{notes}</p>
-    <label><input type="checkbox" data-row-id="{html.escape(r.row_id)}" /> 確認OK</label>
+    {warn_html}
+    {_diff_block(r)}
+    <label><input type="checkbox" data-row-id="{html.escape(r.row_id)}" data-fingerprint="{fp}" /> 確認OK</label>
   </div>
 </section>
 """
@@ -1140,34 +1817,99 @@ def write_review_html(state: ExtractState, out_dir: Path) -> None:
 <title>Panasonic shaver 抽出レビュー</title>
 <style>
   body {{ font-family: system-ui, sans-serif; margin: 0; background: #f6f6f4; color: #222; }}
-  header {{ padding: 16px 24px; background: #fff; border-bottom: 1px solid #ddd; position: sticky; top: 0; }}
+  header {{ padding: 16px 24px; background: #fff; border-bottom: 1px solid #ddd; position: sticky; top: 0; z-index: 2; }}
   main {{ padding: 16px 24px; }}
   .row {{ display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; background: #fff;
          border: 1px solid #ddd; margin-bottom: 16px; padding: 12px; }}
+  .row.has-warn {{ border-color: #c45c26; background: #fff6f0; }}
+  .row.has-changed {{ box-shadow: inset 3px 0 0 #2a6f97; }}
   .img img {{ max-width: 100%; height: auto; border: 1px solid #ccc; }}
   .meta h2 {{ margin: 0 0 8px; font-size: 16px; }}
   .meta p {{ margin: 4px 0; font-size: 14px; }}
   .notes {{ color: #666; font-size: 12px; }}
+  .warn-list {{ margin: 8px 0; padding-left: 1.2em; color: #8a2b0a; font-size: 13px; }}
+  .diff {{ margin-top: 8px; padding: 8px; background: #eef6fb; border: 1px solid #b5d3e7; font-size: 13px; }}
+  .badge {{ display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 6px;
+            border-radius: 3px; vertical-align: middle; }}
+  .badge.warn {{ background: #f3d2c2; color: #6b2410; }}
+  .badge.changed {{ background: #cfe3f2; color: #184862; }}
   button {{ margin-right: 8px; }}
+  .summary {{ color: #444; font-size: 13px; margin-top: 6px; }}
+  .parts-jan {{ background: #fff; border: 1px solid #ddd; padding: 12px 16px; margin-bottom: 20px; }}
+  .parts-jan table {{ width: 100%; border-collapse: collapse; font-size: 13px; }}
+  .parts-jan th, .parts-jan td {{ border-bottom: 1px solid #eee; padding: 4px 8px; text-align: left; }}
+  .parts-jan .miss {{ color: #a33; font-weight: 600; }}
   @media (max-width: 900px) {{ .row {{ grid-template-columns: 1fr; }} }}
 </style>
 </head>
 <body>
 <header>
   <strong>Panasonic シェーバー替刃 抽出レビュー</strong>
+  <div class="summary">警告行: {warn_count} / 変更行: {changed_count} / 全行: {len(state.review_rows)}</div>
   <div style="margin-top:8px">
     <button type="button" id="export">確認OKの行IDを JSON 出力</button>
     <button type="button" id="check-all">すべてチェック</button>
+    <button type="button" id="check-clear">チェック解除</button>
     <span id="status"></span>
   </div>
 </header>
 <main>
+{parts_section}
 {''.join(blocks)}
 </main>
 <script>
+const STORAGE_KEY = 'panasonic-shaver-review-checks-v1';
 const status = document.getElementById('status');
+
+function loadStore() {{
+  try {{ return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{{}}'); }}
+  catch {{ return {{}}; }}
+}}
+function saveStore(store) {{
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+}}
+function persistChecks() {{
+  const store = loadStore();
+  document.querySelectorAll('input[type=checkbox][data-row-id]').forEach(cb => {{
+    const id = cb.dataset.rowId;
+    const fp = cb.dataset.fingerprint;
+    if (cb.checked) store[id] = {{ checked: true, fingerprint: fp }};
+    else if (store[id]) delete store[id];
+  }});
+  saveStore(store);
+  status.textContent = `保存済みチェック: ${{Object.keys(store).length}} 件`;
+}}
+
+// 抽出結果が変わっていない行だけチェックを引き継ぎ、変わった行は外す
+(function restoreChecks() {{
+  const store = loadStore();
+  let kept = 0, dropped = 0;
+  document.querySelectorAll('input[type=checkbox][data-row-id]').forEach(cb => {{
+    const prev = store[cb.dataset.rowId];
+    if (!prev || !prev.checked) return;
+    if (prev.fingerprint === cb.dataset.fingerprint) {{
+      cb.checked = true;
+      kept += 1;
+    }} else {{
+      cb.checked = false;
+      dropped += 1;
+      delete store[cb.dataset.rowId];
+    }}
+  }});
+  saveStore(store);
+  status.textContent = `チェック引き継ぎ: ${{kept}} / 変更で解除: ${{dropped}}`;
+}})();
+
+document.querySelectorAll('input[type=checkbox][data-row-id]').forEach(cb => {{
+  cb.addEventListener('change', persistChecks);
+}});
 document.getElementById('check-all').onclick = () => {{
   document.querySelectorAll('input[type=checkbox][data-row-id]').forEach(cb => cb.checked = true);
+  persistChecks();
+}};
+document.getElementById('check-clear').onclick = () => {{
+  document.querySelectorAll('input[type=checkbox][data-row-id]').forEach(cb => cb.checked = false);
+  persistChecks();
 }};
 document.getElementById('export').onclick = () => {{
   const ids = [...document.querySelectorAll('input[type=checkbox][data-row-id]:checked')]
@@ -1207,14 +1949,18 @@ def main() -> int:
     image_dir = out_dir / "row-images"
     image_dir.mkdir(parents=True, exist_ok=True)
 
+    previous_rows = load_previous_review_rows(out_dir)
     state = ExtractState()
+    page_vocabs: dict[int, set[str]] = {}
     with pdfplumber.open(pdf_path) as pdf:
         if len(pdf.pages) < 3:
             state.warnings.append(f"ページ数が想定より少ない: {len(pdf.pages)}")
 
         # page 1: blade catalog + devices
         p1 = pdf.pages[0]
+        page_vocabs[1] = build_page_device_vocab(p1)
         extract_blade_catalog(state, p1)
+        extract_jan_codes(state, p1)
         extract_page1_right_coordinate(state, p1, image_dir)
         # find_tables も併用（page1 右）— レビュー重複は許容
         extract_device_tables(state, p1, 1, image_dir)
@@ -1223,9 +1969,16 @@ def main() -> int:
         for page_num in (2, 3):
             if page_num > len(pdf.pages):
                 break
-            extract_device_tables(state, pdf.pages[page_num - 1], page_num, image_dir)
+            page = pdf.pages[page_num - 1]
+            page_vocabs[page_num] = build_page_device_vocab(page)
+            extract_device_tables(state, page, page_num, image_dir)
 
-    counts = write_outputs(state, out_dir)
+    counts = write_outputs(
+        state,
+        out_dir,
+        page_vocabs=page_vocabs,
+        previous_rows=previous_rows,
+    )
     print(
         f"done: devices={counts['devices']} parts={counts['parts']} "
         f"device_parts={counts['device_parts']} "

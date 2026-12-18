@@ -4,10 +4,9 @@
     "page": 1,
     "series": "ラムダッシュ PRO 6枚刃",
     "devices": [
-      "ES-L650DES",
-      "ES-L670UES",
       "ES-L650D",
       "ES-L650U",
+      "ES-L670U",
       "ES-L690U"
     ],
     "outer": [],
@@ -25,6 +24,20 @@
     "image_rel": "row-images/p1-coord-r0.png",
     "notes": [
       "座標抽出（page1右）"
+    ],
+    "warnings": [],
+    "estimated_device_count": 4,
+    "changed": false,
+    "previous_devices": [
+      "ES-L650D",
+      "ES-L650U",
+      "ES-L670U",
+      "ES-L690U"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "ES9610"
     ]
   },
   {
@@ -32,21 +45,20 @@
     "page": 1,
     "series": "",
     "devices": [
-      "ES-LS9PES",
-      "ES-LS9P",
-      "ES-LS9AX",
-      "ES-LS5B",
       "ES-CLS5A",
-      "ES-LS9Q",
-      "ES-LS9BX",
-      "ES-LS5C",
+      "ES-LS5B",
+      "ES-LS9AX",
+      "ES-LS9P",
       "ES-CLS9AX",
-      "ES-LS9CX",
-      "ES-LS5P",
+      "ES-LS5C",
+      "ES-LS9BX",
+      "ES-LS9Q",
       "ES-CLS9N",
-      "ES-LS9N",
+      "ES-LS5P",
+      "ES-LS9CX",
+      "ES-LS5A",
       "ES-LS5Q",
-      "ES-LS5A"
+      "ES-LS9N"
     ],
     "outer": [],
     "inner": [],
@@ -63,6 +75,30 @@
     "image_rel": "row-images/p1-coord-r1.png",
     "notes": [
       "座標抽出（page1右）"
+    ],
+    "warnings": [],
+    "estimated_device_count": 14,
+    "changed": false,
+    "previous_devices": [
+      "ES-CLS5A",
+      "ES-LS5B",
+      "ES-LS9AX",
+      "ES-LS9P",
+      "ES-CLS9AX",
+      "ES-LS5C",
+      "ES-LS9BX",
+      "ES-LS9Q",
+      "ES-CLS9N",
+      "ES-LS5P",
+      "ES-LS9CX",
+      "ES-LS5A",
+      "ES-LS5Q",
+      "ES-LS9N"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "ES9600"
     ]
   },
   {
@@ -70,7 +106,6 @@
     "page": 1,
     "series": "ラムダッシュパームインPRO 6枚刃",
     "devices": [
-      "ES-P650UES",
       "ES-P650U",
       "ES-P680U",
       "ES-P690U"
@@ -90,6 +125,19 @@
     "image_rel": "row-images/p1-coord-r2.png",
     "notes": [
       "座標抽出（page1右）"
+    ],
+    "warnings": [],
+    "estimated_device_count": 3,
+    "changed": false,
+    "previous_devices": [
+      "ES-P650U",
+      "ES-P680U",
+      "ES-P690U"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "ES-9S62"
     ]
   },
   {
@@ -97,11 +145,10 @@
     "page": 1,
     "series": "ラムダッシュ PRO 5枚刃",
     "devices": [
-      "ES-NL5F2UES",
-      "ES-NL5F2U",
       "ES-L552D",
-      "ES-NL5H2U",
+      "ES-NL5F2U",
       "ES-L552U",
+      "ES-NL5H2U",
       "ES-L572D",
       "ES-L572U"
     ],
@@ -120,6 +167,22 @@
     "image_rel": "row-images/p1-coord-r3.png",
     "notes": [
       "座標抽出（page1右）"
+    ],
+    "warnings": [],
+    "estimated_device_count": 6,
+    "changed": false,
+    "previous_devices": [
+      "ES-L552D",
+      "ES-NL5F2U",
+      "ES-L552U",
+      "ES-NL5H2U",
+      "ES-L572D",
+      "ES-L572U"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "ES-9S51"
     ]
   },
   {
@@ -127,7 +190,6 @@
     "page": 1,
     "series": "",
     "devices": [
-      "ES-L550DES",
       "ES-L550D",
       "ES-L570D",
       "ES-L580U",
@@ -153,6 +215,25 @@
     "image_rel": "row-images/p1-coord-r4.png",
     "notes": [
       "座標抽出（page1右）"
+    ],
+    "warnings": [],
+    "estimated_device_count": 9,
+    "changed": false,
+    "previous_devices": [
+      "ES-L550D",
+      "ES-L570D",
+      "ES-L580U",
+      "ES-L550U",
+      "ES-L570W",
+      "ES-L551D",
+      "ES-L571D",
+      "ES-L551U",
+      "ES-L571U"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "ES9510"
     ]
   },
   {
@@ -160,7 +241,6 @@
     "page": 1,
     "series": "",
     "devices": [
-      "ES-CLV5GES",
       "ES-CLV5G",
       "ES-L512W",
       "ES-LV5U",
@@ -205,6 +285,44 @@
     "image_rel": "row-images/p1-coord-r5.png",
     "notes": [
       "座標抽出（page1右）"
+    ],
+    "warnings": [],
+    "estimated_device_count": 24,
+    "changed": false,
+    "previous_devices": [
+      "ES-CLV5G",
+      "ES-L512W",
+      "ES-LV5U",
+      "ES-LV7J",
+      "ES-LV9V",
+      "ES-CLV5U",
+      "ES-L532W",
+      "ES-LV5V",
+      "ES-LV7U",
+      "ES-LV9W",
+      "ES-CLV7G",
+      "ES-LV5G",
+      "ES-LV5W",
+      "ES-LV7V",
+      "ES-NL5B2W",
+      "ES-CLV7U",
+      "ES-LV5H",
+      "ES-LV7G",
+      "ES-LV7W",
+      "ES-NL5D2W",
+      "ES-CLV9U",
+      "ES-LV5J",
+      "ES-LV7H",
+      "ES-LV9U"
+    ],
+    "previous_outer": [
+      "ES9181"
+    ],
+    "previous_inner": [
+      "ES9170"
+    ],
+    "previous_blade_set": [
+      "ES9040"
     ]
   },
   {
@@ -212,15 +330,14 @@
     "page": 1,
     "series": "ラムダッシュパームイン 5枚刃",
     "devices": [
-      "ES-PV3AES",
-      "ES-PV3A",
       "ES-NP5D0U",
-      "ES-PV6A",
+      "ES-PV3A",
       "ES-NP5F0U",
-      "ES-PV70",
+      "ES-PV6A",
       "ES-P530U",
-      "ES-PVHF",
-      "ES-P550U"
+      "ES-PV70",
+      "ES-P550U",
+      "ES-PVHF"
     ],
     "outer": [
       "ES9181"
@@ -241,6 +358,28 @@
     "image_rel": "row-images/p1-coord-r6.png",
     "notes": [
       "座標抽出（page1右）"
+    ],
+    "warnings": [],
+    "estimated_device_count": 8,
+    "changed": false,
+    "previous_devices": [
+      "ES-NP5D0U",
+      "ES-PV3A",
+      "ES-NP5F0U",
+      "ES-PV6A",
+      "ES-P530U",
+      "ES-PV70",
+      "ES-P550U",
+      "ES-PVHF"
+    ],
+    "previous_outer": [
+      "ES9181"
+    ],
+    "previous_inner": [
+      "ES9170"
+    ],
+    "previous_blade_set": [
+      "ES9040"
     ]
   },
   {
@@ -248,7 +387,6 @@
     "page": 1,
     "series": "ラムダッシュ 5枚刃",
     "devices": [
-      "ES-CLV5EES",
       "ES-CLV5E",
       "ES-CLV7T",
       "ES-CLV9FX",
@@ -294,6 +432,45 @@
     "image_rel": "row-images/p1-coord-r7.png",
     "notes": [
       "座標抽出（page1右）"
+    ],
+    "warnings": [],
+    "estimated_device_count": 25,
+    "changed": false,
+    "previous_devices": [
+      "ES-CLV5E",
+      "ES-CLV7T",
+      "ES-CLV9FX",
+      "ES-LV5F",
+      "ES-LV9E",
+      "ES-CLV5F",
+      "ES-CLV8E",
+      "ES-CSV6S",
+      "ES-LV5T",
+      "ES-LV9EX",
+      "ES-CLV5T",
+      "ES-CLV9E",
+      "ES-ELV7E",
+      "ES-LV7E",
+      "ES-LV9F",
+      "ES-CLV7E",
+      "ES-CLV9EX",
+      "ES-ELV7T",
+      "ES-LV7F",
+      "ES-LV9FX",
+      "ES-CLV7F",
+      "ES-CLV9F",
+      "ES-LV5E",
+      "ES-LV7T",
+      "ES-TLVFE"
+    ],
+    "previous_outer": [
+      "ES9179"
+    ],
+    "previous_inner": [
+      "ES9170"
+    ],
+    "previous_blade_set": [
+      "ES9038"
     ]
   },
   {
@@ -345,7 +522,47 @@
       786.70615
     ],
     "image_rel": "row-images/p2-x42-y40-r0.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 26,
+    "changed": false,
+    "previous_devices": [
+      "ES-CLV5C",
+      "ES-CLV9CX",
+      "ES-ELV7D",
+      "ES-LV9D",
+      "ES-CLV5D",
+      "ES-CLV9D",
+      "ES-LV5C",
+      "ES-LV9DX",
+      "ES-CLV7C",
+      "ES-CLV9DX",
+      "ES-LV5D",
+      "ES-NLV5DKT",
+      "ES-CLV7D",
+      "ES-CSV6Q",
+      "ES-LV7C",
+      "ES-NLV7DKT",
+      "ES-CLV8C",
+      "ES-CSV6R",
+      "ES-LV7D",
+      "ES-XLV9C",
+      "ES-CLV8D",
+      "ES-CV70",
+      "ES-LV9C",
+      "ES-CLV9C",
+      "ES-ELV7C",
+      "ES-LV9CX"
+    ],
+    "previous_outer": [
+      "ES9177"
+    ],
+    "previous_inner": [
+      "ES9170"
+    ],
+    "previous_blade_set": [
+      "ES9036"
+    ]
   },
   {
     "row_id": "p2-x42-y40-r1",
@@ -389,7 +606,42 @@
       786.70615
     ],
     "image_rel": "row-images/p2-x42-y40-r1.png",
-    "notes": []
+    "notes": [],
+    "warnings": [
+      "本体品番数の不一致: 抽出=19 / 単語塊推定=20"
+    ],
+    "estimated_device_count": 20,
+    "changed": false,
+    "previous_devices": [
+      "ES-CLV5A",
+      "ES-ELV7AE3",
+      "ES-CLV5B",
+      "ES-LV5A",
+      "ES-CLV7A",
+      "ES-LV5B",
+      "ES-CLV7B",
+      "ES-LV7A",
+      "ES-CLV8A",
+      "ES-LV7B",
+      "ES-CLV8B",
+      "ES-LV9A",
+      "ES-CLV9A",
+      "ES-LV9B",
+      "ES-CLV9B",
+      "ES-CSV6N",
+      "ES-CSV6P",
+      "ES-ELV5B",
+      "ES-ELV7A"
+    ],
+    "previous_outer": [],
+    "previous_inner": [
+      "ES9170"
+    ],
+    "previous_blade_set": [
+      "ES9038",
+      "ES9036",
+      "ES9034"
+    ]
   },
   {
     "row_id": "p2-x42-y40-r2",
@@ -451,7 +703,58 @@
       786.70615
     ],
     "image_rel": "row-images/p2-x42-y40-r2.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 39,
+    "changed": false,
+    "previous_devices": [
+      "ES-CLV56",
+      "ES-ELV8",
+      "ES-LV56",
+      "ES-LV90",
+      "ES-LVK8",
+      "ES-CLV76",
+      "ES-ELV9",
+      "ES-LV67",
+      "ES-LV92",
+      "ES-SV61",
+      "ES-CLV86",
+      "ES-ELV76",
+      "ES-LV70",
+      "ES-LV94",
+      "ES-NLV5X",
+      "ES-CLV96",
+      "ES-ELV76E2",
+      "ES-LV72",
+      "ES-LV96",
+      "ES-NLV7X",
+      "ES-CSV67",
+      "ES-FSV6",
+      "ES-LV74",
+      "ES-LVF6",
+      "ES-NLV68",
+      "ES-ELV5",
+      "ES-LV50",
+      "ES-LV76",
+      "ES-LVFX",
+      "ES-NLV98",
+      "ES-ELV7",
+      "ES-LV52",
+      "ES-LV80",
+      "ES-LVG8",
+      "ES-YLV74",
+      "ES-ELV7E1",
+      "ES-LV54",
+      "ES-LV82",
+      "ES-LVHX"
+    ],
+    "previous_outer": [],
+    "previous_inner": [
+      "ES9170"
+    ],
+    "previous_blade_set": [
+      "ES9032"
+    ]
   },
   {
     "row_id": "p2-x42-y40-r3",
@@ -477,7 +780,22 @@
       786.70615
     ],
     "image_rel": "row-images/p2-x42-y40-r3.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 3,
+    "changed": false,
+    "previous_devices": [
+      "ES-LA10",
+      "ES-LA30",
+      "ES-LA50"
+    ],
+    "previous_outer": [],
+    "previous_inner": [
+      "ES9068"
+    ],
+    "previous_blade_set": [
+      "ES9020"
+    ]
   },
   {
     "row_id": "p2-x42-y40-r4",
@@ -506,7 +824,25 @@
       786.70615
     ],
     "image_rel": "row-images/p2-x42-y40-r4.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 6,
+    "changed": false,
+    "previous_devices": [
+      "ES-LA12",
+      "ES-SF21",
+      "ES-LF30",
+      "ES-SF23",
+      "ES-LF70",
+      "ES-KSF2D"
+    ],
+    "previous_outer": [],
+    "previous_inner": [
+      "ES9068"
+    ],
+    "previous_blade_set": [
+      "ES9027"
+    ]
   },
   {
     "row_id": "p2-x42-y40-r5",
@@ -537,7 +873,27 @@
       786.70615
     ],
     "image_rel": "row-images/p2-x42-y40-r5.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 8,
+    "changed": false,
+    "previous_devices": [
+      "ES-LA52",
+      "ES-LA74",
+      "ES-LA92",
+      "ES-LA54",
+      "ES-LA82",
+      "ES-LA94",
+      "ES-LA72",
+      "ES-LA84"
+    ],
+    "previous_outer": [],
+    "previous_inner": [
+      "ES9068"
+    ],
+    "previous_blade_set": [
+      "ES9025"
+    ]
   },
   {
     "row_id": "p2-x42-y40-r6",
@@ -562,7 +918,21 @@
       786.70615
     ],
     "image_rel": "row-images/p2-x42-y40-r6.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 2,
+    "changed": false,
+    "previous_devices": [
+      "ES-LA70",
+      "ES-LA90"
+    ],
+    "previous_outer": [],
+    "previous_inner": [
+      "ES9068"
+    ],
+    "previous_blade_set": [
+      "ES9021"
+    ]
   },
   {
     "row_id": "p2-x42-y40-r7",
@@ -592,7 +962,26 @@
       786.70615
     ],
     "image_rel": "row-images/p2-x42-y40-r7.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 7,
+    "changed": false,
+    "previous_devices": [
+      "ES-P330U",
+      "ES-L361D",
+      "ES-L362W",
+      "ES-L361W",
+      "ES-L381W",
+      "ES-L362D",
+      "ES-L382W"
+    ],
+    "previous_outer": [],
+    "previous_inner": [
+      "ES9068"
+    ],
+    "previous_blade_set": [
+      "ES9310"
+    ]
   },
   {
     "row_id": "p2-x42-y40-r8",
@@ -633,7 +1022,37 @@
       786.70615
     ],
     "image_rel": "row-images/p2-x42-y40-r8.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 18,
+    "changed": false,
+    "previous_devices": [
+      "ES-ELT4A",
+      "ES-L380W",
+      "ES-LT6P",
+      "ES-LT8C",
+      "ES-ELT4AE3",
+      "ES-LT2A",
+      "ES-LT6Q",
+      "ES-LT8P",
+      "ES-L360D",
+      "ES-LT5A",
+      "ES-LT7A",
+      "ES-LT8Q",
+      "ES-L360W",
+      "ES-LT6B",
+      "ES-LT8A",
+      "ES-L380D",
+      "ES-LT6C",
+      "ES-LT8B"
+    ],
+    "previous_outer": [],
+    "previous_inner": [
+      "ES9068"
+    ],
+    "previous_blade_set": [
+      "ES9015"
+    ]
   },
   {
     "row_id": "p2-x42-y40-r9",
@@ -696,7 +1115,59 @@
       786.70615
     ],
     "image_rel": "row-images/p2-x42-y40-r9.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 40,
+    "changed": false,
+    "previous_devices": [
+      "ES-AST2A",
+      "ES-CST6Q",
+      "ES-CT20",
+      "ES-L322W",
+      "ES-LT2B",
+      "ES-CLT2",
+      "ES-CST6R",
+      "ES-GA21",
+      "ES-L340D",
+      "ES-LT2C",
+      "ES-CLT3E1",
+      "ES-CST6S",
+      "ES-GA25",
+      "ES-L340W",
+      "ES-LT2P",
+      "ES-CLT7E1",
+      "ES-CST6T",
+      "ES-L320D",
+      "ES-L341D",
+      "ES-LT2Q",
+      "ES-CST2Q",
+      "ES-CST8Q",
+      "ES-L320W",
+      "ES-L341W",
+      "ES-LT4B",
+      "ES-CST2R",
+      "ES-CST8R",
+      "ES-L321D",
+      "ES-L342D",
+      "ES-LT4C",
+      "ES-CST2S",
+      "ES-CST8S",
+      "ES-L321W",
+      "ES-L342W",
+      "ES-LT4P",
+      "ES-CST2T",
+      "ES-CST8T",
+      "ES-L322D",
+      "ES-LC20",
+      "ES-LT4Q"
+    ],
+    "previous_outer": [],
+    "previous_inner": [
+      "ES9068"
+    ],
+    "previous_blade_set": [
+      "ES9013"
+    ]
   },
   {
     "row_id": "p2-x637-y40-r0",
@@ -757,7 +1228,57 @@
       143.43679999999998
     ],
     "image_rel": "row-images/p2-x637-y40-r0.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 36,
+    "changed": false,
+    "previous_devices": [
+      "ES-LT20",
+      "ES-MT22",
+      "ES-ST6N",
+      "ES-ST8Q",
+      "ES-ST29",
+      "ES-LT22",
+      "ES-ST2N",
+      "ES-ST6P",
+      "ES-ST8R",
+      "ES-ST37",
+      "ES-LT30",
+      "ES-ST2P",
+      "ES-ST6Q",
+      "ES-ST8S",
+      "ES-ST39",
+      "ES-LT50",
+      "ES-ST2PKT",
+      "ES-ST6R",
+      "ES-ST8T",
+      "ES-TSTFN",
+      "ES-LT52",
+      "ES-ST2Q",
+      "ES-ST6S",
+      "ES-ST21",
+      "ES-LT70",
+      "ES-ST2R",
+      "ES-ST6T",
+      "ES-ST23",
+      "ES-LT72",
+      "ES-ST2S",
+      "ES-ST8N",
+      "ES-ST25",
+      "ES-MT21",
+      "ES-ST2T",
+      "ES-ST8P",
+      "ES-ST27"
+    ],
+    "previous_outer": [
+      "ES9087"
+    ],
+    "previous_inner": [
+      "ES9068"
+    ],
+    "previous_blade_set": [
+      "ES9013"
+    ]
   },
   {
     "row_id": "p2-x637-y174-r0",
@@ -803,7 +1324,42 @@
       495.07788
     ],
     "image_rel": "row-images/p2-x637-y174-r0.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 21,
+    "changed": false,
+    "previous_devices": [
+      "ES-ERT26E2",
+      "ES-RL34",
+      "ES-RT4N",
+      "ES-RT36",
+      "ES-SL41",
+      "ES-ERT28",
+      "ES-RT1A",
+      "ES-RT17",
+      "ES-RT39",
+      "ES-RL13",
+      "ES-RT1AU",
+      "ES-RT19",
+      "ES-RT46",
+      "ES-RL15",
+      "ES-RT2N",
+      "ES-RT26",
+      "ES-RT48",
+      "ES-RL32",
+      "ES-RT4AU",
+      "ES-RT28",
+      "ES-SL21"
+    ],
+    "previous_outer": [
+      "ES9087"
+    ],
+    "previous_inner": [
+      "ES9068"
+    ],
+    "previous_blade_set": [
+      "ES9013"
+    ]
   },
   {
     "row_id": "p2-x637-y174-r1",
@@ -831,7 +1387,24 @@
       495.07788
     ],
     "image_rel": "row-images/p2-x637-y174-r1.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 3,
+    "changed": false,
+    "previous_devices": [
+      "ES-RT20",
+      "ES-RT30",
+      "ES-RT60"
+    ],
+    "previous_outer": [
+      "ES9085"
+    ],
+    "previous_inner": [
+      "ES9064"
+    ],
+    "previous_blade_set": [
+      "ES9012"
+    ]
   },
   {
     "row_id": "p2-x637-y174-r2",
@@ -855,7 +1428,20 @@
       495.07788
     ],
     "image_rel": "row-images/p2-x637-y174-r2.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 1,
+    "changed": false,
+    "previous_devices": [
+      "ES-RW30"
+    ],
+    "previous_outer": [
+      "ES9859"
+    ],
+    "previous_inner": [
+      "ES9852"
+    ],
+    "previous_blade_set": []
   },
   {
     "row_id": "p2-x637-y174-r3",
@@ -879,7 +1465,20 @@
       495.07788
     ],
     "image_rel": "row-images/p2-x637-y174-r3.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 1,
+    "changed": false,
+    "previous_devices": [
+      "ES-RP30"
+    ],
+    "previous_outer": [
+      "ES9863"
+    ],
+    "previous_inner": [
+      "ES9064"
+    ],
+    "previous_blade_set": []
   },
   {
     "row_id": "p2-x637-y174-r4",
@@ -905,7 +1504,22 @@
       495.07788
     ],
     "image_rel": "row-images/p2-x637-y174-r4.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 3,
+    "changed": false,
+    "previous_devices": [
+      "ES-RQ40",
+      "ES-RS10",
+      "ES-SA60"
+    ],
+    "previous_outer": [
+      "ES9943"
+    ],
+    "previous_inner": [
+      "ES9942"
+    ],
+    "previous_blade_set": []
   },
   {
     "row_id": "p2-x637-y174-r5",
@@ -931,7 +1545,22 @@
       495.07788
     ],
     "image_rel": "row-images/p2-x637-y174-r5.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 1,
+    "changed": false,
+    "previous_devices": [
+      "ES-LC60"
+    ],
+    "previous_outer": [
+      "ES9065"
+    ],
+    "previous_inner": [
+      "ES9068"
+    ],
+    "previous_blade_set": [
+      "ES9011"
+    ]
   },
   {
     "row_id": "p2-x637-y526-r0",
@@ -959,7 +1588,24 @@
       786.70615
     ],
     "image_rel": "row-images/p2-x637-y526-r0.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 3,
+    "changed": false,
+    "previous_devices": [
+      "ES8251",
+      "ES8255",
+      "ES8258"
+    ],
+    "previous_outer": [
+      "ES9161"
+    ],
+    "previous_inner": [
+      "ES9068"
+    ],
+    "previous_blade_set": [
+      "ES9020"
+    ]
   },
   {
     "row_id": "p2-x637-y526-r1",
@@ -985,7 +1631,22 @@
       786.70615
     ],
     "image_rel": "row-images/p2-x637-y526-r1.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 1,
+    "changed": false,
+    "previous_devices": [
+      "ES8259"
+    ],
+    "previous_outer": [
+      "ES9163"
+    ],
+    "previous_inner": [
+      "ES9068"
+    ],
+    "previous_blade_set": [
+      "ES9021"
+    ]
   },
   {
     "row_id": "p2-x637-y526-r2",
@@ -1019,7 +1680,30 @@
       786.70615
     ],
     "image_rel": "row-images/p2-x637-y526-r2.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 9,
+    "changed": false,
+    "previous_devices": [
+      "ES8092",
+      "ES8154",
+      "ES8973",
+      "ES8093",
+      "ES8155",
+      "ES8990",
+      "ES8153",
+      "ES8156",
+      "ES8991"
+    ],
+    "previous_outer": [
+      "ES9063"
+    ],
+    "previous_inner": [
+      "ES9064"
+    ],
+    "previous_blade_set": [
+      "ES9006"
+    ]
   },
   {
     "row_id": "p2-x637-y526-r3",
@@ -1052,7 +1736,29 @@
       786.70615
     ],
     "image_rel": "row-images/p2-x637-y526-r3.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 8,
+    "changed": false,
+    "previous_devices": [
+      "ES8111",
+      "ES8115P",
+      "ES8954",
+      "ES8111P",
+      "ES8119",
+      "ES8954P",
+      "ES8115",
+      "ES8119P"
+    ],
+    "previous_outer": [
+      "ES9087"
+    ],
+    "previous_inner": [
+      "ES9068"
+    ],
+    "previous_blade_set": [
+      "ES9013"
+    ]
   },
   {
     "row_id": "p2-x637-y526-r4",
@@ -1087,7 +1793,31 @@
       786.70615
     ],
     "image_rel": "row-images/p2-x637-y526-r4.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 10,
+    "changed": false,
+    "previous_devices": [
+      "ES8171",
+      "ES8191",
+      "ES8801",
+      "ES8993",
+      "ES8175",
+      "ES8195",
+      "ES8801P",
+      "ES8176",
+      "ES8196",
+      "ES8992"
+    ],
+    "previous_outer": [
+      "ES9065"
+    ],
+    "previous_inner": [
+      "ES9068"
+    ],
+    "previous_blade_set": [
+      "ES9011"
+    ]
   },
   {
     "row_id": "p3-x42-y40-r0",
@@ -1117,7 +1847,26 @@
       239.39487999999997
     ],
     "image_rel": "row-images/p3-x42-y40-r0.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 5,
+    "changed": false,
+    "previous_devices": [
+      "ES8232",
+      "ES8238",
+      "ES8232P",
+      "ES8238P",
+      "ES8237"
+    ],
+    "previous_outer": [
+      "ES9067"
+    ],
+    "previous_inner": [
+      "ES9068"
+    ],
+    "previous_blade_set": [
+      "ES9014"
+    ]
   },
   {
     "row_id": "p3-x42-y40-r1",
@@ -1140,7 +1889,19 @@
       239.39487999999997
     ],
     "image_rel": "row-images/p3-x42-y40-r1.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 2,
+    "changed": false,
+    "previous_devices": [
+      "ES8001",
+      "ES8003"
+    ],
+    "previous_outer": [
+      "ES9081"
+    ],
+    "previous_inner": [],
+    "previous_blade_set": []
   },
   {
     "row_id": "p3-x42-y40-r2",
@@ -1175,7 +1936,31 @@
       239.39487999999997
     ],
     "image_rel": "row-images/p3-x42-y40-r2.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 10,
+    "changed": false,
+    "previous_devices": [
+      "ES8045",
+      "ES8086",
+      "ES8815P",
+      "ES8961",
+      "ES8046",
+      "ES8088",
+      "ES8952",
+      "ES8085",
+      "ES8815",
+      "ES8953"
+    ],
+    "previous_outer": [
+      "ES9085"
+    ],
+    "previous_inner": [
+      "ES9064"
+    ],
+    "previous_blade_set": [
+      "ES9012"
+    ]
   },
   {
     "row_id": "p3-x637-y40-r0",
@@ -1199,7 +1984,20 @@
       127.99697999999997
     ],
     "image_rel": "row-images/p3-x637-y40-r0.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 1,
+    "changed": false,
+    "previous_devices": [
+      "ES805"
+    ],
+    "previous_outer": [
+      "ES9857"
+    ],
+    "previous_inner": [
+      "ES9852"
+    ],
+    "previous_blade_set": []
   },
   {
     "row_id": "p3-x637-y136-r0",
@@ -1233,7 +2031,30 @@
       221.85942999999997
     ],
     "image_rel": "row-images/p3-x637-y136-r0.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 11,
+    "changed": false,
+    "previous_devices": [
+      "ES721",
+      "ES727",
+      "ES732",
+      "ES754",
+      "ES722",
+      "ES729",
+      "ES733",
+      "ES755",
+      "ES725",
+      "ES731",
+      "ES734"
+    ],
+    "previous_outer": [
+      "ES9859"
+    ],
+    "previous_inner": [
+      "ES9852"
+    ],
+    "previous_blade_set": []
   },
   {
     "row_id": "p3-x637-y231-r0",
@@ -1265,7 +2086,28 @@
       318.49280000000005
     ],
     "image_rel": "row-images/p3-x637-y231-r0.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 9,
+    "changed": false,
+    "previous_devices": [
+      "ES511",
+      "ES514",
+      "ES517",
+      "ES512",
+      "ES515",
+      "ES518",
+      "ES513",
+      "ES516",
+      "ES519"
+    ],
+    "previous_outer": [
+      "ES9933"
+    ],
+    "previous_inner": [
+      "ES9932"
+    ],
+    "previous_blade_set": []
   },
   {
     "row_id": "p3-x42-y254-r0",
@@ -1303,7 +2145,34 @@
       335.9515
     ],
     "image_rel": "row-images/p3-x42-y254-r0.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 13,
+    "changed": false,
+    "previous_devices": [
+      "ES7043",
+      "ES7110P",
+      "ES7115P",
+      "ES7961",
+      "ES7045",
+      "ES7111",
+      "ES7911",
+      "ES7046",
+      "ES7111P",
+      "ES7912",
+      "ES7110",
+      "ES7115",
+      "ES7912P"
+    ],
+    "previous_outer": [
+      "ES9085"
+    ],
+    "previous_inner": [
+      "ES9064"
+    ],
+    "previous_blade_set": [
+      "ES9012"
+    ]
   },
   {
     "row_id": "p3-x637-y327-r0",
@@ -1344,7 +2213,37 @@
       470.98873999999995
     ],
     "image_rel": "row-images/p3-x637-y327-r0.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 18,
+    "changed": false,
+    "previous_devices": [
+      "ES331",
+      "ES336",
+      "ES364",
+      "ES385",
+      "ES332",
+      "ES337",
+      "ES365",
+      "ES386",
+      "ES333",
+      "ES338",
+      "ES367",
+      "ES388",
+      "ES334",
+      "ES339",
+      "ES382",
+      "ES335",
+      "ES353",
+      "ES383"
+    ],
+    "previous_outer": [
+      "ES9943"
+    ],
+    "previous_inner": [
+      "ES9942"
+    ],
+    "previous_blade_set": []
   },
   {
     "row_id": "p3-x637-y327-r1",
@@ -1367,7 +2266,19 @@
       470.98873999999995
     ],
     "image_rel": "row-images/p3-x637-y327-r1.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 2,
+    "changed": false,
+    "previous_devices": [
+      "ES380",
+      "ES381"
+    ],
+    "previous_outer": [
+      "ES9943"
+    ],
+    "previous_inner": [],
+    "previous_blade_set": []
   },
   {
     "row_id": "p3-x42-y342-r0",
@@ -1396,7 +2307,25 @@
       426.56293999999997
     ],
     "image_rel": "row-images/p3-x42-y342-r0.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 4,
+    "changed": false,
+    "previous_devices": [
+      "ES6013",
+      "ES6015P",
+      "ES6013P",
+      "ES6015"
+    ],
+    "previous_outer": [
+      "ES9085"
+    ],
+    "previous_inner": [
+      "ES9064"
+    ],
+    "previous_blade_set": [
+      "ES9012"
+    ]
   },
   {
     "row_id": "p3-x42-y433-r0",
@@ -1435,7 +2364,35 @@
       566.6076800000001
     ],
     "image_rel": "row-images/p3-x42-y433-r0.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 16,
+    "changed": false,
+    "previous_devices": [
+      "ES4001",
+      "ES4035",
+      "ES4815P",
+      "ES4910P",
+      "ES4025",
+      "ES4035P",
+      "ES4820",
+      "ES4950",
+      "ES4033",
+      "ES4501",
+      "ES4820P",
+      "ES4951",
+      "ES4033P",
+      "ES4815",
+      "ES4910",
+      "ES4951P"
+    ],
+    "previous_outer": [
+      "ES9857"
+    ],
+    "previous_inner": [
+      "ES9852"
+    ],
+    "previous_blade_set": []
   },
   {
     "row_id": "p3-x42-y433-r1",
@@ -1460,7 +2417,21 @@
       566.6076800000001
     ],
     "image_rel": "row-images/p3-x42-y433-r1.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 2,
+    "changed": false,
+    "previous_devices": [
+      "ES4853",
+      "ES4853P"
+    ],
+    "previous_outer": [
+      "ES9859"
+    ],
+    "previous_inner": [
+      "ES9852"
+    ],
+    "previous_blade_set": []
   },
   {
     "row_id": "p3-x637-y479-r0",
@@ -1486,7 +2457,22 @@
       566.6076800000001
     ],
     "image_rel": "row-images/p3-x637-y479-r0.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 1,
+    "changed": false,
+    "previous_devices": [
+      "EX7043"
+    ],
+    "previous_outer": [
+      "ES9085"
+    ],
+    "previous_inner": [
+      "ES9064"
+    ],
+    "previous_blade_set": [
+      "ES9012"
+    ]
   },
   {
     "row_id": "p3-x42-y573-r0",
@@ -1517,7 +2503,27 @@
       651.64942
     ],
     "image_rel": "row-images/p3-x42-y573-r0.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 8,
+    "changed": false,
+    "previous_devices": [
+      "ES3001",
+      "ES3830",
+      "ES3850",
+      "ES3050",
+      "ES3832",
+      "ES3920DE",
+      "ES3701",
+      "ES3832P"
+    ],
+    "previous_outer": [
+      "ES9943"
+    ],
+    "previous_inner": [
+      "ES9942"
+    ],
+    "previous_blade_set": []
   },
   {
     "row_id": "p3-x637-y576-r0",
@@ -1607,7 +2613,86 @@
       783.9407083333334
     ],
     "image_rel": "row-images/p3-x637-y576-r0.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 69,
+    "changed": false,
+    "previous_devices": [
+      "ES500",
+      "ES602",
+      "ES655",
+      "ES692",
+      "ES501",
+      "ES603",
+      "ES669",
+      "ES693",
+      "ES503",
+      "ES605",
+      "ES670",
+      "ES694",
+      "ES504",
+      "ES606",
+      "ES671",
+      "ES695",
+      "ES505",
+      "ES607",
+      "ES673",
+      "ES696",
+      "ES521",
+      "ES611",
+      "ES674",
+      "ES697",
+      "ES522",
+      "ES612",
+      "ES675",
+      "ES699",
+      "ES551",
+      "ES620",
+      "ES676",
+      "ES810",
+      "ES552",
+      "ES626",
+      "ES677",
+      "ES6500",
+      "ES553",
+      "ES627",
+      "ES678",
+      "ES6500P",
+      "ES561",
+      "ES630",
+      "ES679",
+      "ES6510",
+      "ES565",
+      "ES631",
+      "ES683",
+      "ES6510P",
+      "ES567",
+      "ES635",
+      "ES685",
+      "ES6801",
+      "ES568",
+      "ES641",
+      "ES686",
+      "ES6801P",
+      "ES569",
+      "ES643",
+      "ES688",
+      "ES-KS30",
+      "ES570",
+      "ES651",
+      "ES689",
+      "ES575",
+      "ES652",
+      "ES690",
+      "ES601",
+      "ES653",
+      "ES691"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "ES9392"
+    ]
   },
   {
     "row_id": "p3-x42-y658-r0",
@@ -1636,7 +2721,25 @@
       783.9407083333334
     ],
     "image_rel": "row-images/p3-x42-y658-r0.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 8,
+    "changed": false,
+    "previous_devices": [
+      "ES800",
+      "ES855",
+      "ES885",
+      "ES820",
+      "ES860",
+      "ES895",
+      "ES826",
+      "ES870"
+    ],
+    "previous_outer": [
+      "ES9943"
+    ],
+    "previous_inner": [],
+    "previous_blade_set": []
   },
   {
     "row_id": "p3-x42-y658-r1",
@@ -1669,6 +2772,28 @@
       783.9407083333334
     ],
     "image_rel": "row-images/p3-x42-y658-r1.png",
-    "notes": []
+    "notes": [],
+    "warnings": [],
+    "estimated_device_count": 10,
+    "changed": false,
+    "previous_devices": [
+      "ES802",
+      "ES818",
+      "ES845",
+      "ES894",
+      "ES803",
+      "ES841",
+      "ES875",
+      "ES815",
+      "ES843",
+      "ES893"
+    ],
+    "previous_outer": [
+      "ES9943"
+    ],
+    "previous_inner": [
+      "ES9942"
+    ],
+    "previous_blade_set": []
   }
 ]

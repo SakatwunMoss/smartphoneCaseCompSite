@@ -92,6 +92,15 @@ function byPriceAsc(a, b) {
   return a.price - b.price || String(a.name).localeCompare(String(b.name), "ja");
 }
 
+/** catalog / 画面に出すオファー件数（DB には全件ある） */
+const CATALOG_OFFERS_PER_PART = Number(
+  process.env.CATALOG_OFFERS_PER_PART || 10,
+);
+
+function topOffersForPart(offers) {
+  return (offers ?? []).slice().sort(byPriceAsc).slice(0, CATALOG_OFFERS_PER_PART);
+}
+
 function bySortThenName(a, b) {
   return (
     (a.sort_order ?? 0) - (b.sort_order ?? 0) ||
@@ -154,9 +163,7 @@ async function main() {
       .map((link) => {
         const part = partById.get(link.part_id);
         if (!part) return null;
-        const partOffers = (offersByPart.get(part.id) ?? [])
-          .slice()
-          .sort(byPriceAsc);
+        const partOffers = topOffersForPart(offersByPart.get(part.id));
         return {
           id: part.id,
           category_id: part.category_id,
@@ -172,6 +179,7 @@ async function main() {
           list_price: part.list_price ?? null,
           is_discontinued: Boolean(part.is_discontinued),
           interchange_group: part.interchange_group ?? null,
+          jan_code: part.jan_code ?? null,
           official_url: part.official_url,
           image_url: part.image_url,
           role: link.role,
@@ -252,6 +260,7 @@ async function main() {
       list_price: part.list_price ?? null,
       is_discontinued: Boolean(part.is_discontinued),
       interchange_group: part.interchange_group ?? null,
+      jan_code: part.jan_code ?? null,
       official_url: part.official_url,
       image_url: part.image_url,
       created_at: part.created_at,
@@ -260,7 +269,7 @@ async function main() {
         ? { id: category.id, slug: category.slug, name: category.name }
         : null,
       devices: linkedDevices,
-      offers: (offersByPart.get(part.id) ?? []).slice().sort(byPriceAsc),
+      offers: topOffersForPart(offersByPart.get(part.id)),
     };
   });
 

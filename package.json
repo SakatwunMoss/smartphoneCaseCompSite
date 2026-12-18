@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "test:normalize": "tsx src/lib/normalize-model-number.test.ts",
-    "test": "npm run test:normalize",
+    "test:matcher": "tsx scripts/sync-offers/matcher.test.ts",
+    "test:panasonic-shaver": "python3 scripts/extract/panasonic_shaver_test.py",
+    "test": "npm run test:normalize && npm run test:matcher && npm run test:panasonic-shaver",
     "fetch-images": "tsx --env-file=.env.local scripts/fetch-og-images.ts",
     "preview-images": "tsx --env-file=.env.local scripts/preview-og-images.ts",
     "apply-images": "tsx --env-file=.env.local scripts/apply-og-images.ts",
@@ -22,6 +24,7 @@
     "seed:import:dry": "tsx --env-file=.env.local scripts/seed/import-csv.ts --dry-run",
     "seed:promote": "tsx scripts/seed/promote-draft.ts",
     "extract:panasonic-shaver": "python3 scripts/extract/panasonic-shaver.py",
+    "assets:hero": "node scripts/convert-hero-assets.mjs && python3 scripts/make-og-image.py",
     "generate:favicons": "tsx scripts/generate-favicons.ts"
   },
   "dependencies": {

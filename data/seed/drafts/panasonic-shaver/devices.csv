@@ -12,10 +12,8 @@ shaver,Panasonic,ES-CLV5B,パナソニック ES-CLV5B,,,,,false,p2-x42-y40-r1
 shaver,Panasonic,ES-CLV5C,パナソニック ラムダッシュ 5枚刃 ES-CLV5C,,,,,false,p2-x42-y40-r0
 shaver,Panasonic,ES-CLV5D,パナソニック ラムダッシュ 5枚刃 ES-CLV5D,,,,,false,p2-x42-y40-r0
 shaver,Panasonic,ES-CLV5E,パナソニック ラムダッシュ 5枚刃 ES-CLV5E,,,,,false,p1-coord-r7
-shaver,Panasonic,ES-CLV5EES,パナソニック ラムダッシュ 5枚刃 ES-CLV5EES,,,,,false,p1-coord-r7
 shaver,Panasonic,ES-CLV5F,パナソニック ラムダッシュ 5枚刃 ES-CLV5F,,,,,false,p1-coord-r7
 shaver,Panasonic,ES-CLV5G,パナソニック ES-CLV5G,,,,,false,p1-coord-r5
-shaver,Panasonic,ES-CLV5GES,パナソニック ES-CLV5GES,,,,,false,p1-coord-r5
 shaver,Panasonic,ES-CLV5T,パナソニック ラムダッシュ 5枚刃 ES-CLV5T,,,,,false,p1-coord-r7
 shaver,Panasonic,ES-CLV5U,パナソニック ES-CLV5U,,,,,false,p1-coord-r5
 shaver,Panasonic,ES-CLV76,パナソニック ES-CLV76,,,,,false,p2-x42-y40-r2
@@ -114,7 +112,6 @@ shaver,Panasonic,ES-L382W,パナソニック ラムダッシュパームインLI
 shaver,Panasonic,ES-L512W,パナソニック ES-L512W,,,,,true,p1-coord-r5
 shaver,Panasonic,ES-L532W,パナソニック ES-L532W,,,,,true,p1-coord-r5
 shaver,Panasonic,ES-L550D,パナソニック ES-L550D,,,,,false,p1-coord-r4
-shaver,Panasonic,ES-L550DES,パナソニック ES-L550DES,,,,,false,p1-coord-r4
 shaver,Panasonic,ES-L550U,パナソニック ES-L550U,,,,,false,p1-coord-r4
 shaver,Panasonic,ES-L551D,パナソニック ES-L551D,,,,,false,p1-coord-r4
 shaver,Panasonic,ES-L551U,パナソニック ES-L551U,,,,,false,p1-coord-r4
@@ -128,10 +125,8 @@ shaver,Panasonic,ES-L572D,パナソニック ラムダッシュ PRO 5枚刃 ES-L
 shaver,Panasonic,ES-L572U,パナソニック ラムダッシュ PRO 5枚刃 ES-L572U,,,,,true,p1-coord-r3
 shaver,Panasonic,ES-L580U,パナソニック ES-L580U,,,,,false,p1-coord-r4
 shaver,Panasonic,ES-L650D,パナソニック ラムダッシュ PRO 6枚刃 ES-L650D,,,,,false,p1-coord-r0
-shaver,Panasonic,ES-L650DES,パナソニック ラムダッシュ PRO 6枚刃 ES-L650DES,,,,,false,p1-coord-r0
 shaver,Panasonic,ES-L650U,パナソニック ラムダッシュ PRO 6枚刃 ES-L650U,,,,,false,p1-coord-r0
-shaver,Panasonic,ES-L670U,パナソニック ラムダッシュ PRO 6枚刃 ES-L670U,,,,,false,p1-x637-y294-r0
-shaver,Panasonic,ES-L670UES,パナソニック ラムダッシュ PRO 6枚刃 ES-L670UES,,,,,false,p1-coord-r0
+shaver,Panasonic,ES-L670U,パナソニック ラムダッシュ PRO 6枚刃 ES-L670U,,,,,false,p1-coord-r0
 shaver,Panasonic,ES-L690U,パナソニック ラムダッシュ PRO 6枚刃 ES-L690U,,,,,false,p1-coord-r0
 shaver,Panasonic,ES-LA10,パナソニック ラムダッシュ 4枚刃 ES-LA10,,,,,false,p2-x42-y40-r3
 shaver,Panasonic,ES-LA12,パナソニック ES-LA12,,,,,false,p2-x42-y40-r4
@@ -161,7 +156,6 @@ shaver,Panasonic,ES-LS9BX,パナソニック ラムダッシュ PRO 6枚刃 ES-L
 shaver,Panasonic,ES-LS9CX,パナソニック ラムダッシュ PRO 6枚刃 ES-LS9CX,,,,,false,p1-coord-r1|p1-x637-y294-r0
 shaver,Panasonic,ES-LS9N,パナソニック ラムダッシュ PRO 6枚刃 ES-LS9N,,,,,false,p1-coord-r1|p1-x637-y294-r0
 shaver,Panasonic,ES-LS9P,パナソニック ラムダッシュ PRO 6枚刃 ES-LS9P,,,,,false,p1-coord-r1|p1-x637-y294-r0
-shaver,Panasonic,ES-LS9PES,パナソニック ES-LS9PES,,,,,false,p1-coord-r1
 shaver,Panasonic,ES-LS9Q,パナソニック ラムダッシュ PRO 6枚刃 ES-LS9Q,,,,,false,p1-coord-r1|p1-x637-y294-r0
 shaver,Panasonic,ES-LT20,パナソニック ラムダッシュ 3枚刃 ES-LT20,,,,,false,p2-x637-y40-r0
 shaver,Panasonic,ES-LT22,パナソニック ラムダッシュ 3枚刃 ES-LT22,,,,,false,p2-x637-y40-r0
@@ -254,7 +248,6 @@ shaver,Panasonic,ES-MT22,パナソニック ラムダッシュ 3枚刃 ES-MT22,,
 shaver,Panasonic,ES-NL5B2W,パナソニック ES-NL5B2W,,,,,true,p1-coord-r5
 shaver,Panasonic,ES-NL5D2W,パナソニック ES-NL5D2W,,,,,true,p1-coord-r5
 shaver,Panasonic,ES-NL5F2U,パナソニック ラムダッシュ PRO 5枚刃 ES-NL5F2U,,,,,true,p1-coord-r3
-shaver,Panasonic,ES-NL5F2UES,パナソニック ラムダッシュ PRO 5枚刃 ES-NL5F2UES,,,,,false,p1-coord-r3
 shaver,Panasonic,ES-NL5H2U,パナソニック ラムダッシュ PRO 5枚刃 ES-NL5H2U,,,,,true,p1-coord-r3
 shaver,Panasonic,ES-NLV5DKT,パナソニック ラムダッシュ 5枚刃 ES-NLV5DKT,,,,,false,p2-x42-y40-r0
 shaver,Panasonic,ES-NLV5X,パナソニック ES-NLV5X,,,,,false,p2-x42-y40-r2
@@ -268,11 +261,9 @@ shaver,Panasonic,ES-P330U,パナソニック ラムダッシュパームインLI
 shaver,Panasonic,ES-P530U,パナソニック ラムダッシュパームイン 5枚刃 ES-P530U,,,,,true,p1-coord-r6
 shaver,Panasonic,ES-P550U,パナソニック ラムダッシュパームイン 5枚刃 ES-P550U,,,,,true,p1-coord-r6
 shaver,Panasonic,ES-P650U,パナソニック ラムダッシュパームインPRO 6枚刃 ES-P650U,,,,,true,p1-coord-r2
-shaver,Panasonic,ES-P650UES,パナソニック ラムダッシュパームインPRO 6枚刃 ES-P650UES,,,,,false,p1-coord-r2
 shaver,Panasonic,ES-P680U,パナソニック ラムダッシュパームインPRO 6枚刃 ES-P680U,,,,,true,p1-coord-r2
 shaver,Panasonic,ES-P690U,パナソニック ラムダッシュパームインPRO 6枚刃 ES-P690U,,,,,true,p1-coord-r2
 shaver,Panasonic,ES-PV3A,パナソニック ラムダッシュパームイン 5枚刃 ES-PV3A,,,,,false,p1-coord-r6
-shaver,Panasonic,ES-PV3AES,パナソニック ラムダッシュパームイン 5枚刃 ES-PV3AES,,,,,false,p1-coord-r6
 shaver,Panasonic,ES-PV6A,パナソニック ラムダッシュパームイン 5枚刃 ES-PV6A,,,,,false,p1-coord-r6
 shaver,Panasonic,ES-PV70,パナソニック ラムダッシュパームイン 5枚刃 ES-PV70,,,,,false,p1-coord-r6
 shaver,Panasonic,ES-PVHF,パナソニック ラムダッシュパームイン 5枚刃 ES-PVHF,,,,,false,p1-coord-r6

@@ -72,6 +72,8 @@ export type Part = {
   is_discontinued: boolean;
   /** メーカーが互換性ありとしているグループ名 */
   interchange_group: string | null;
+  /** JANコード（13桁）。未取得は null */
+  jan_code: string | null;
   official_url: string | null;
   image_url: string | null;
   created_at: string;
@@ -106,6 +108,8 @@ export type PartOffer = {
   image_url: string | null;
   review_count: number | null;
   review_rate: number | null;
+  /** 送料無料（または送料込み）。不明は null */
+  is_shipping_free: boolean | null;
   fetched_at: string;
 };
 

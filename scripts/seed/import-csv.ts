@@ -81,6 +81,7 @@ type PartRow = {
   list_price: number | null;
   is_discontinued: boolean;
   interchange_group: string | null;
+  jan_code: string | null;
   official_url: string | null;
   image_url: string | null;
 };
@@ -301,6 +302,15 @@ function validateAndNormalize(raw: {
     }
     partKeys.add(key);
 
+    const jan_code = emptyToNull(row.jan_code);
+    if (jan_code && !/^\d{13}$/.test(jan_code)) {
+      errors.push({
+        file: "parts.csv",
+        row: rowNum,
+        message: `jan_code は13桁数字である必要があります: ${jan_code}`,
+      });
+    }
+
     parts.push({
       category_slug,
       brand,
@@ -315,6 +325,7 @@ function validateAndNormalize(raw: {
       list_price: parseOptionalInt(row.list_price),
       is_discontinued: parseBool(row.is_discontinued, false),
       interchange_group: emptyToNull(row.interchange_group),
+      jan_code,
       official_url: emptyToNull(row.official_url),
       image_url: emptyToNull(row.image_url),
     });
@@ -736,6 +747,7 @@ async function main() {
       list_price: part.list_price,
       is_discontinued: part.is_discontinued,
       interchange_group: part.interchange_group,
+      jan_code: part.jan_code,
       official_url: part.official_url,
       image_url: part.image_url,
       updated_at: new Date().toISOString(),

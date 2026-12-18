@@ -34,6 +34,8 @@ export type CatalogOffer = {
   image_url: string | null;
   review_count: number | null;
   review_rate: number | null;
+  /** export 前の旧 catalog では欠けることがある */
+  is_shipping_free?: boolean | null;
   fetched_at: string;
 };
 
@@ -52,6 +54,8 @@ export type CatalogDevicePart = {
   list_price: number | null;
   is_discontinued: boolean;
   interchange_group: string | null;
+  /** export 前の旧 catalog では欠けることがある */
+  jan_code?: string | null;
   official_url: string | null;
   image_url: string | null;
   role: DevicePartRole;
@@ -115,6 +119,8 @@ export type CatalogPart = {
   list_price: number | null;
   is_discontinued: boolean;
   interchange_group: string | null;
+  /** export 前の旧 catalog では欠けることがある */
+  jan_code?: string | null;
   official_url: string | null;
   image_url: string | null;
   created_at: string;
