@@ -255,36 +255,52 @@ function filterOffers(
       continue;
     }
 
-    // 採用後の誤マッチ疑い（dry-run 報告用）
-    if (options.brand && !nameContainsBrand(offer.name, options.brand)) {
-      suspicious.push({
+    const hasBrand =
+      !options.brand || nameContainsBrand(offer.name, options.brand);
+    // JAN検索パス（楽天はレスポンスJANが欠けることが多いので検索モードで判定）
+    const isJanSearch = !options.requirePartNumber;
+
+    // JANヒットでもブランド名がない商品は除外（誤マッチ防止）
+    if (isJanSearch && options.brand && !hasBrand) {
+      excluded.push({
         offer,
-        note: `商品名にブランド「${options.brand}」なし`,
+        reason: { type: "brand_required" },
       });
+      continue;
     }
-    const lower = offer.name.toLocaleLowerCase("en-US");
-    for (const marker of OTHER_BRAND_MARKERS) {
-      if (!lower.includes(marker.toLocaleLowerCase("en-US"))) continue;
-      // 自ブランドの別名は除外（通常 OTHER に含めないが安全側）
-      if (options.brand && nameContainsBrand(marker, options.brand)) continue;
-      suspicious.push({
-        offer,
-        note: `他メーカー表記「${marker}」`,
-      });
-      break;
-    }
-    const core = corePartNumber(partNumber);
-    if (
-      /^f\/c/i.test(partNumber.trim()) &&
-      core.length > 0 &&
-      core.length <= 4 &&
-      !/f\s*\/\s*c/i.test(offer.name) &&
-      nameContainsPartNumber(offer.name, core)
-    ) {
-      suspicious.push({
-        offer,
-        note: `短いコア品番のみ一致（F/Cなし: ${core}）`,
-      });
+
+    // 誤マッチ疑い: JAN検索ヒットかつブランド表記ありは対象外
+    if (!(isJanSearch && hasBrand)) {
+      if (options.brand && !hasBrand) {
+        suspicious.push({
+          offer,
+          note: `商品名にブランド「${options.brand}」なし`,
+        });
+      }
+      const lower = offer.name.toLocaleLowerCase("en-US");
+      for (const marker of OTHER_BRAND_MARKERS) {
+        if (!lower.includes(marker.toLocaleLowerCase("en-US"))) continue;
+        // 自ブランドの別名は除外（通常 OTHER に含めないが安全側）
+        if (options.brand && nameContainsBrand(marker, options.brand)) continue;
+        suspicious.push({
+          offer,
+          note: `他メーカー表記「${marker}」`,
+        });
+        break;
+      }
+      const core = corePartNumber(partNumber);
+      if (
+        /^f\/c/i.test(partNumber.trim()) &&
+        core.length > 0 &&
+        core.length <= 4 &&
+        !/f\s*\/\s*c/i.test(offer.name) &&
+        nameContainsPartNumber(offer.name, core)
+      ) {
+        suspicious.push({
+          offer,
+          note: `短いコア品番のみ一致（F/Cなし: ${core}）`,
+        });
+      }
     }
 
     kept.push(offer);
@@ -748,6 +764,7 @@ async function main() {
       const kw = ex.reason.match(/^除外語「(.+)」$/);
       if (kw) key = `除外語「${kw[1]}」`;
       else if (ex.reason.startsWith("価格異常")) key = "価格異常";
+      else if (ex.reason.includes("ブランド名")) key = "ブランド名なし";
       else if (ex.reason.includes("品番")) key = "品番不一致";
       reasonTotals.set(key, (reasonTotals.get(key) ?? 0) + 1);
     }
