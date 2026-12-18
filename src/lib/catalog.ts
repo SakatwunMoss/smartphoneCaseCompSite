@@ -1,42 +1,165 @@
 import catalogData from "@/data/catalog.json";
-import type { CaseSearchItem } from "@/lib/case-search-filters";
-import { normalizeSearchText } from "@/lib/normalize-search";
-import type { PhoneFilters } from "@/lib/phone-filters";
+import searchIndexData from "@/data/search-index.json";
+import {
+  normalizeModelNumber,
+  normalizePartNumber,
+} from "@/lib/normalize-model-number";
 import type {
-  Case,
-  MarketplaceOffer,
-  MarketplaceSource,
-  Phone,
-} from "@/types/database";
+  AliasType,
+  Category,
+  DevicePartRole,
+  PartAuthenticity,
+  PartOffer,
+  PartOfferSource,
+} from "@/types/parts-db";
 
-export type CatalogPhone = Phone & {
-  cases: Case[];
-  marketplace_offers: MarketplaceOffer[];
+export type CatalogCategory = Pick<Category, "id" | "slug" | "name" | "sort_order">;
+
+export type CatalogAlias = {
+  id: string;
+  alias: string;
+  normalized_alias: string;
+  alias_type: AliasType;
+};
+
+export type CatalogOffer = {
+  id: string;
+  part_id: string;
+  source: PartOfferSource;
+  item_code: string;
+  name: string;
+  brand: string | null;
+  price: number;
+  url: string;
+  image_url: string | null;
+  review_count: number | null;
+  review_rate: number | null;
+  fetched_at: string;
+};
+
+export type CatalogDevicePart = {
+  id: string;
+  category_id: string;
+  brand: string;
+  part_number: string;
+  normalized_part_number: string;
+  slug: string;
+  name: string;
+  part_type: DevicePartRole;
+  authenticity: PartAuthenticity;
+  replacement_interval_text: string | null;
+  replacement_interval_months: number | null;
+  official_url: string | null;
+  image_url: string | null;
+  role: DevicePartRole;
+  source_url: string;
+  verified: boolean;
+  /** device_parts.updated_at（スキーマに verified_at が無いため） */
+  verified_at: string | null;
+  note: string | null;
+  sort_order: number;
+  offers: CatalogOffer[];
+};
+
+export type CatalogDevice = {
+  id: string;
+  category_id: string;
+  brand: string;
+  model_number: string;
+  normalized_model_number: string;
+  slug: string;
+  name: string;
+  release_year: number | null;
+  image_url: string | null;
+  official_url: string | null;
+  description: string | null;
+  created_at: string;
+  updated_at: string;
+  category: Pick<Category, "id" | "slug" | "name"> | null;
+  aliases: CatalogAlias[];
+  parts: CatalogDevicePart[];
+};
+
+export type CatalogPartDevice = {
+  id: string;
+  slug: string;
+  brand: string;
+  model_number: string;
+  name: string;
+  category_id: string;
+  role: DevicePartRole;
+  source_url: string;
+  verified: boolean;
+  verified_at: string | null;
+  note: string | null;
+  sort_order: number;
+};
+
+export type CatalogPart = {
+  id: string;
+  category_id: string;
+  brand: string;
+  part_number: string;
+  normalized_part_number: string;
+  slug: string;
+  name: string;
+  part_type: DevicePartRole;
+  authenticity: PartAuthenticity;
+  replacement_interval_text: string | null;
+  replacement_interval_months: number | null;
+  official_url: string | null;
+  image_url: string | null;
+  created_at: string;
+  updated_at: string;
+  category: Pick<Category, "id" | "slug" | "name"> | null;
+  devices: CatalogPartDevice[];
+  offers: CatalogOffer[];
 };
 
 export type Catalog = {
   generated_at: string;
   count: {
-    phones: number;
-    cases: number;
-    marketplace_offers: number;
+    categories: number;
+    devices: number;
+    parts: number;
+    device_parts: number;
+    part_offers: number;
   };
-  phones: CatalogPhone[];
+  categories: CatalogCategory[];
+  devices: CatalogDevice[];
+  parts: CatalogPart[];
 };
 
+export type SearchIndex = {
+  generated_at: string;
+  alias_to_device_id: Record<string, string>;
+  part_number_to_part_id: Record<string, string>;
+};
+
+export type SearchMatchKind = "exact" | "prefix" | "partial";
+
+export type DeviceSearchHit = {
+  kind: "device";
+  match: SearchMatchKind;
+  device: CatalogDevice;
+};
+
+export type PartSearchHit = {
+  kind: "part";
+  match: SearchMatchKind;
+  part: CatalogPart;
+};
+
+export type SearchHit = DeviceSearchHit | PartSearchHit;
+
 const catalog = catalogData as Catalog;
+const searchIndex = searchIndexData as SearchIndex;
 
-export { normalizeSearchText };
-
-function matchesNormalizedField(
-  field: string | null | undefined,
-  needle: string,
-): boolean {
-  if (field == null || field === "") {
-    return false;
-  }
-  return normalizeSearchText(field).includes(needle);
-}
+const devicesById = new Map(catalog.devices.map((d) => [d.id, d]));
+const devicesBySlug = new Map(catalog.devices.map((d) => [d.slug, d]));
+const partsById = new Map(catalog.parts.map((p) => [p.id, p]));
+const partsBySlug = new Map(catalog.parts.map((p) => [p.slug, p]));
+const categoriesBySlug = new Map(catalog.categories.map((c) => [c.slug, c]));
 
 export function getCatalogGeneratedAt(): string {
   return catalog.generated_at;
@@ -46,162 +169,183 @@ export function getCatalogCounts(): Catalog["count"] {
   return catalog.count;
 }
 
-export function getAllCatalogPhones(): CatalogPhone[] {
-  return catalog.phones;
-}
-
-function toPhone(row: CatalogPhone): Phone {
-  const { cases: _cases, marketplace_offers: _offers, ...phone } = row;
-  return phone;
-}
-
-export function getPhoneFilterOptions(): {
-  makers: string[];
-  years: number[];
-} {
-  const makers = [
-    ...new Set(catalog.phones.map((phone) => phone.maker)),
-  ].sort((a, b) => a.localeCompare(b, "ja"));
-  const years = [
-    ...new Set(catalog.phones.map((phone) => phone.released_year)),
-  ].sort((a, b) => b - a);
-
-  return { makers, years };
-}
-
-export function getPhones(filters: PhoneFilters): {
-  phones: Phone[];
-  error: string | null;
-} {
-  let phones = catalog.phones.map(toPhone);
-
-  if (filters.makers.length > 0) {
-    const makerSet = new Set(filters.makers);
-    phones = phones.filter((phone) => makerSet.has(phone.maker));
-  }
-
-  if (filters.year) {
-    const year = Number(filters.year);
-    phones = phones.filter((phone) => phone.released_year === year);
-  }
-
-  if (filters.foldableOnly) {
-    phones = phones.filter((phone) => phone.is_foldable === true);
-  }
-
-  switch (filters.sort) {
-    case "year_asc":
-      phones = [...phones].sort(
-        (a, b) =>
-          a.released_year - b.released_year ||
-          a.name.localeCompare(b.name, "ja"),
-      );
-      break;
-    case "name_asc":
-      phones = [...phones].sort((a, b) => a.name.localeCompare(b.name, "ja"));
-      break;
-    default:
-      phones = [...phones].sort(
-        (a, b) =>
-          b.released_year - a.released_year ||
-          a.name.localeCompare(b.name, "ja"),
-      );
-  }
-
-  return { phones, error: null };
-}
-
-export function getPhone(id: string): CatalogPhone | null {
-  return catalog.phones.find((phone) => phone.id === id) ?? null;
-}
-
-export function getOtherCases(phoneId: string): Case[] {
-  const phone = getPhone(phoneId);
-  if (!phone) {
-    return [];
-  }
-  return [...phone.cases].sort(
-    (a, b) => a.price - b.price || a.name.localeCompare(b.name, "ja"),
+export function getAllCategories(): CatalogCategory[] {
+  return [...catalog.categories].sort(
+    (a, b) =>
+      a.sort_order - b.sort_order || a.name.localeCompare(b.name, "ja"),
   );
 }
 
-export function getMarketplaceOffers(
-  phoneId: string,
-  source: MarketplaceSource,
-): MarketplaceOffer[] {
-  const phone = getPhone(phoneId);
-  if (!phone) {
-    return [];
-  }
-  return phone.marketplace_offers
-    .filter((offer) => offer.source === source)
-    .sort((a, b) => a.price - b.price || a.name.localeCompare(b.name, "ja"));
+export function getCategory(slug: string): CatalogCategory | null {
+  return categoriesBySlug.get(slug) ?? null;
 }
 
-export function getStaticPhoneParams(): { id: string }[] {
-  return catalog.phones.map((phone) => ({ id: phone.id }));
+export function getAllDevices(): CatalogDevice[] {
+  return catalog.devices;
 }
 
-export function searchPhones(keyword: string): Phone[] {
-  const needle = normalizeSearchText(keyword.trim());
-  if (!needle) {
-    return [];
-  }
-
-  return catalog.phones
-    .filter((phone) => matchesNormalizedField(phone.name, needle))
-    .map(toPhone);
+export function getDevice(slug: string): CatalogDevice | null {
+  return devicesBySlug.get(slug) ?? null;
 }
 
-export function searchCases(keyword: string): CaseSearchItem[] {
-  const needle = normalizeSearchText(keyword.trim());
-  if (!needle) {
-    return [];
+export function getDeviceById(id: string): CatalogDevice | null {
+  return devicesById.get(id) ?? null;
+}
+
+export function getAllParts(): CatalogPart[] {
+  return catalog.parts;
+}
+
+export function getPart(slug: string): CatalogPart | null {
+  return partsBySlug.get(slug) ?? null;
+}
+
+export function getPartById(id: string): CatalogPart | null {
+  return partsById.get(id) ?? null;
+}
+
+export function getDevicesByCategory(categorySlug: string): CatalogDevice[] {
+  return catalog.devices
+    .filter((d) => d.category?.slug === categorySlug)
+    .sort(
+      (a, b) =>
+        a.brand.localeCompare(b.brand, "ja") ||
+        a.model_number.localeCompare(b.model_number, "ja"),
+    );
+}
+
+export function getBrands(categorySlug?: string): string[] {
+  const devices = categorySlug
+    ? getDevicesByCategory(categorySlug)
+    : catalog.devices;
+  return [...new Set(devices.map((d) => d.brand))].sort((a, b) =>
+    a.localeCompare(b, "ja"),
+  );
+}
+
+export function getDevicesByBrand(brand: string): CatalogDevice[] {
+  return catalog.devices
+    .filter((d) => d.brand === brand)
+    .sort((a, b) => a.model_number.localeCompare(b.model_number, "ja"));
+}
+
+export function getStaticDeviceParams(): { slug: string }[] {
+  return catalog.devices.map((d) => ({ slug: d.slug }));
+}
+
+export function getStaticPartParams(): { slug: string }[] {
+  return catalog.parts.map((p) => ({ slug: p.slug }));
+}
+
+export function getStaticCategoryParams(): { slug: string }[] {
+  return catalog.categories.map((c) => ({ slug: c.slug }));
+}
+
+/** 最安価格。オファーが無い場合は null */
+export function getLowestOfferPrice(
+  offers: Pick<PartOffer, "price">[],
+): number | null {
+  if (offers.length === 0) return null;
+  let min = offers[0].price;
+  for (let i = 1; i < offers.length; i++) {
+    if (offers[i].price < min) min = offers[i].price;
+  }
+  return min;
+}
+
+/**
+ * 1か月あたりコスト = 最安価格 ÷ replacement_interval_months。
+ * どちらか欠ける場合は null。
+ */
+export function getMonthlyCost(
+  offers: Pick<PartOffer, "price">[],
+  replacementIntervalMonths: number | null | undefined,
+): number | null {
+  if (
+    replacementIntervalMonths == null ||
+    replacementIntervalMonths <= 0
+  ) {
+    return null;
+  }
+  const lowest = getLowestOfferPrice(offers);
+  if (lowest == null) return null;
+  return lowest / replacementIntervalMonths;
+}
+
+type RankedId = { id: string; match: SearchMatchKind };
+
+function rankNormalizedKeys(
+  needle: string,
+  keyToId: Record<string, string>,
+): RankedId[] {
+  if (!needle) return [];
+
+  const exact: RankedId[] = [];
+  const prefix: RankedId[] = [];
+  const partial: RankedId[] = [];
+  const seen = new Set<string>();
+
+  const exactId = keyToId[needle];
+  if (exactId) {
+    exact.push({ id: exactId, match: "exact" });
+    seen.add(exactId);
   }
 
-  const results: CaseSearchItem[] = [];
-
-  for (const phone of catalog.phones) {
-    for (const row of phone.cases) {
-      if (
-        matchesNormalizedField(row.name, needle) ||
-        matchesNormalizedField(row.brand, needle)
-      ) {
-        results.push({
-          id: row.id,
-          name: row.name,
-          brand: row.brand,
-          price: row.price,
-          phone_id: row.phone_id,
-          phone_name: phone.name,
-          source: "other",
-          url: row.url?.trim() || null,
-          image_url: row.image_url?.trim() || null,
-          review_rate: null,
-        });
-      }
+  for (const [key, id] of Object.entries(keyToId)) {
+    if (seen.has(id)) continue;
+    if (key.startsWith(needle)) {
+      prefix.push({ id, match: "prefix" });
+      seen.add(id);
     }
+  }
 
-    for (const row of phone.marketplace_offers) {
-      if (
-        matchesNormalizedField(row.name, needle) ||
-        matchesNormalizedField(row.brand, needle)
-      ) {
-        results.push({
-          id: row.id,
-          name: row.name,
-          brand: row.brand,
-          price: row.price,
-          phone_id: row.phone_id,
-          phone_name: phone.name,
-          source: row.source,
-          url: row.url?.trim() || null,
-          image_url: row.image_url?.trim() || null,
-          review_rate: row.review_rate,
-        });
-      }
+  for (const [key, id] of Object.entries(keyToId)) {
+    if (seen.has(id)) continue;
+    if (key.includes(needle)) {
+      partial.push({ id, match: "partial" });
+      seen.add(id);
     }
   }
 
-  return results;
+  return [...exact, ...prefix, ...partial];
+}
+
+/**
+ * 型番検索。完全一致 → 前方一致 → 部分一致の順。
+ * 本体エイリアスで 0 件なら部品品番でも同様に検索する。
+ */
+export function searchByModelNumber(query: string): SearchHit[] {
+  const trimmed = query.trim();
+  if (!trimmed) return [];
+
+  const deviceNeedle = normalizeModelNumber(trimmed);
+  const partNeedle = normalizePartNumber(trimmed);
+
+  const deviceHits: DeviceSearchHit[] = [];
+  for (const ranked of rankNormalizedKeys(
+    deviceNeedle,
+    searchIndex.alias_to_device_id,
+  )) {
+    const device = devicesById.get(ranked.id);
+    if (device) {
+      deviceHits.push({ kind: "device", match: ranked.match, device });
+    }
+  }
+
+  if (deviceHits.length > 0) {
+    return deviceHits;
+  }
+
+  const partHits: PartSearchHit[] = [];
+  for (const ranked of rankNormalizedKeys(
+    partNeedle,
+    searchIndex.part_number_to_part_id,
+  )) {
+    const part = partsById.get(ranked.id);
+    if (part) {
+      partHits.push({ kind: "part", match: ranked.match, part });
+    }
+  }
+
+  return partHits;
 }

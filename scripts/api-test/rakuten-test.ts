@@ -1,6 +1,8 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
+import { SITE_URL_AS_REFERER } from "../../src/lib/site";
+
 /** 機種名を変えるときはここを編集 */
 const KEYWORD = "iPhone 17 ケース";
 
@@ -9,7 +11,7 @@ const ENDPOINT =
   "https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260701";
 
 /** 楽天アプリの「許可されたWebサイト」と一致させる（未設定時のデフォルト） */
-const DEFAULT_REFERER = "https://smartphone-case-comp-site.vercel.app/";
+const DEFAULT_REFERER = SITE_URL_AS_REFERER;
 
 const OUTPUT_DIR = path.join(import.meta.dirname, "output");
 const OUTPUT_FILE = path.join(OUTPUT_DIR, "rakuten-response.json");

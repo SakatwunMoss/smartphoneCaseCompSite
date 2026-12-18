@@ -7,7 +7,7 @@ import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "コラム",
-  description: "スマホケース選びに関するコラム記事一覧",
+  description: "交換部品の選び方・型番の確認方法などに関するコラム記事一覧",
   path: "/columns",
 });
 
@@ -26,26 +26,37 @@ export default function ColumnsPage() {
           コラム
         </h1>
         <p className="mb-8 text-sm text-gray-600">
-          スマホケース選びに役立つ記事をまとめています。
+          交換部品の選び方や型番の確認に役立つ記事をまとめています。
         </p>
 
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {columns.map((column) => (
-            <li key={column.slug}>
-              <Link
-                href={`/columns/${column.slug}`}
-                className="block h-full rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:border-orange-300 hover:shadow-md"
-              >
-                <h2 className="mb-2 text-lg font-medium tracking-tight text-gray-900">
-                  {column.title}
-                </h2>
-                <p className="text-sm leading-relaxed text-gray-600">
-                  {column.excerpt}
-                </p>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {columns.length === 0 ? (
+          <div className="rounded-xl border border-dashed border-gray-300 bg-gray-50 px-5 py-12 text-center">
+            <p className="text-sm font-medium text-gray-800">
+              記事はまだありません
+            </p>
+            <p className="mt-2 text-sm text-gray-500">
+              公開準備ができ次第、ここに一覧が表示されます。
+            </p>
+          </div>
+        ) : (
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {columns.map((column) => (
+              <li key={column.slug}>
+                <Link
+                  href={`/columns/${column.slug}`}
+                  className="block h-full rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:border-orange-300 hover:shadow-md"
+                >
+                  <h2 className="mb-2 text-lg font-medium tracking-tight text-gray-900">
+                    {column.title}
+                  </h2>
+                  <p className="text-sm leading-relaxed text-gray-600">
+                    {column.excerpt}
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </main>
     </div>
   );

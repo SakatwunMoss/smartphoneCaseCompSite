@@ -1,0 +1,149 @@
+/**
+ * 家電消耗品・交換部品逆引き用の新スキーマ型。
+ * 旧 phones / cases / marketplace_offers 型（database.ts）は切り替え完了まで残す。
+ */
+
+export type AliasType =
+  | "model_number"
+  | "color_variant"
+  | "retailer_sku"
+  | "other";
+
+export type PartAuthenticity = "genuine" | "oem_compatible" | "third_party";
+
+export type DevicePartRole =
+  | "outer_blade"
+  | "inner_blade"
+  | "blade_set"
+  | "brush_head"
+  | "nozzle"
+  | "other";
+
+export type PartOfferSource = "rakuten" | "yahoo" | "amazon" | "other";
+
+export type Category = {
+  id: string;
+  slug: string;
+  name: string;
+  sort_order: number;
+};
+
+export type Device = {
+  id: string;
+  category_id: string;
+  brand: string;
+  model_number: string;
+  normalized_model_number: string;
+  slug: string;
+  name: string;
+  release_year: number | null;
+  image_url: string | null;
+  official_url: string | null;
+  description: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type DeviceAlias = {
+  id: string;
+  device_id: string;
+  alias: string;
+  normalized_alias: string;
+  alias_type: AliasType;
+};
+
+export type Part = {
+  id: string;
+  category_id: string;
+  brand: string;
+  part_number: string;
+  normalized_part_number: string;
+  slug: string;
+  name: string;
+  part_type: DevicePartRole;
+  authenticity: PartAuthenticity;
+  replacement_interval_text: string | null;
+  replacement_interval_months: number | null;
+  official_url: string | null;
+  image_url: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type DevicePart = {
+  id: string;
+  device_id: string;
+  part_id: string;
+  role: DevicePartRole;
+  /** メーカー公式の適合出典 URL（必須） */
+  source_url: string;
+  verified: boolean;
+  note: string | null;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+};
+
+export type PartOffer = {
+  id: string;
+  part_id: string;
+  source: PartOfferSource;
+  item_code: string;
+  name: string;
+  brand: string | null;
+  price: number;
+  url: string;
+  image_url: string | null;
+  review_count: number | null;
+  review_rate: number | null;
+  fetched_at: string;
+};
+
+export type PartsDatabase = {
+  public: {
+    Tables: {
+      categories: {
+        Row: Category;
+        Insert: Omit<Category, "id"> & { id?: string };
+        Update: Partial<Omit<Category, "id">>;
+      };
+      devices: {
+        Row: Device;
+        Insert: Omit<Device, "id" | "created_at" | "updated_at"> & {
+          id?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: Partial<Omit<Device, "id">>;
+      };
+      device_aliases: {
+        Row: DeviceAlias;
+        Insert: Omit<DeviceAlias, "id"> & { id?: string };
+        Update: Partial<Omit<DeviceAlias, "id">>;
+      };
+      parts: {
+        Row: Part;
+        Insert: Omit<Part, "id" | "created_at" | "updated_at"> & {
+          id?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: Partial<Omit<Part, "id">>;
+      };
+      device_parts: {
+        Row: DevicePart;
+        Insert: Omit<DevicePart, "id" | "created_at" | "updated_at"> & {
+          id?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: Partial<Omit<DevicePart, "id">>;
+      };
+      part_offers: {
+        Row: PartOffer;
+        Insert: Omit<PartOffer, "id"> & { id?: string };
+        Update: Partial<Omit<PartOffer, "id">>;
+      };
+    };
+  };
+};

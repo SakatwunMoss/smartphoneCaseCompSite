@@ -1,6 +1,6 @@
+import type { CatalogDevice, CatalogOffer, CatalogPart } from "@/lib/catalog";
 import type { Column } from "@/lib/columns";
-import { SITE_NAME, SITE_URL } from "@/lib/metadata";
-import type { Case, MarketplaceOffer, Phone } from "@/types/database";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export type JsonLd = Record<string, unknown>;
 
@@ -13,7 +13,7 @@ type BreadcrumbLdItem = {
   href?: string;
 };
 
-/** BreadcrumbList（ホーム > 端末名 など） */
+/** BreadcrumbList */
 export function buildBreadcrumbListJsonLd(items: BreadcrumbLdItem[]): JsonLd {
   return {
     "@context": "https://schema.org",
@@ -32,39 +32,32 @@ export function buildBreadcrumbListJsonLd(items: BreadcrumbLdItem[]): JsonLd {
   };
 }
 
-type OfferInput = {
-  price: number;
-  url: string;
-};
-
-function buildOffer(offer: OfferInput): JsonLd {
-  return {
+function buildOffersJsonLd(offers: CatalogOffer[]): JsonLd | JsonLd[] | null {
+  if (offers.length === 0) return null;
+  const mapped = offers.map((offer) => ({
     "@type": "Offer",
     price: offer.price,
     priceCurrency: "JPY",
     url: offer.url,
-  };
+  }));
+  return mapped.length === 1 ? mapped[0] : mapped;
 }
 
-function normalizeProductKey(name: string): string {
-  return name.trim().toLowerCase().replace(/\s+/g, " ");
-}
-
-function buildProductJsonLd(input: {
+/** 部品・本体ページ用 Product */
+export function buildProductJsonLd(input: {
   name: string;
   brand: string | null;
   image?: string | null;
-  offers: OfferInput[];
-}): JsonLd | null {
-  if (!input.name.trim() || input.offers.length === 0) {
-    return null;
-  }
-
-  const offers = input.offers.map(buildOffer);
+  description?: string | null;
+  sku?: string | null;
+  url: string;
+  offers: CatalogOffer[];
+}): JsonLd {
   const jsonLd: JsonLd = {
+    "@context": "https://schema.org",
     "@type": "Product",
     name: input.name.trim(),
-    offers: offers.length === 1 ? offers[0] : offers,
+    url: absoluteUrl(input.url),
   };
 
   if (input.brand?.trim()) {
@@ -73,123 +66,46 @@ function buildProductJsonLd(input: {
       name: input.brand.trim(),
     };
   }
-
   if (input.image?.trim()) {
     jsonLd.image = input.image.trim();
+  }
+  if (input.description?.trim()) {
+    jsonLd.description = input.description.trim();
+  }
+  if (input.sku?.trim()) {
+    jsonLd.sku = input.sku.trim();
+  }
+
+  const offers = buildOffersJsonLd(input.offers);
+  if (offers) {
+    jsonLd.offers = offers;
   }
 
   return jsonLd;
 }
 
-/**
- * 端末詳細用 ItemList。
- * cases を Product 要素とし、同名・同ブランドの marketplace_offers
- * （楽天・Yahoo!）があれば同一 Product の offers 配列にマージする。
- * 紐づかない marketplace_offers は別 Product として追加する。
- */
-export function buildPhoneCasesItemListJsonLd(
-  phone: Pick<Phone, "id" | "name">,
-  cases: Case[],
-  marketplaceOffers: MarketplaceOffer[],
-): JsonLd {
-  const remainingOffers = new Map<string, MarketplaceOffer[]>();
-
-  for (const offer of marketplaceOffers) {
-    const key = normalizeProductKey(offer.name);
-    const group = remainingOffers.get(key) ?? [];
-    group.push(offer);
-    remainingOffers.set(key, group);
-  }
-
-  const products: JsonLd[] = [];
-
-  for (const caseItem of cases) {
-    const key = normalizeProductKey(caseItem.name);
-    const matched = remainingOffers.get(key) ?? [];
-    remainingOffers.delete(key);
-
-    const offers: OfferInput[] = [
-      { price: caseItem.price, url: caseItem.url },
-      ...matched.map((offer) => ({ price: offer.price, url: offer.url })),
-    ];
-
-    const product = buildProductJsonLd({
-      name: caseItem.name,
-      brand: caseItem.brand,
-      image: caseItem.image_url ?? matched.find((o) => o.image_url)?.image_url,
-      offers,
-    });
-    if (product) {
-      products.push(product);
-    }
-  }
-
-  for (const group of remainingOffers.values()) {
-    const primary = group[0];
-    const product = buildProductJsonLd({
-      name: primary.name,
-      brand: primary.brand,
-      image: group.find((o) => o.image_url)?.image_url,
-      offers: group.map((offer) => ({ price: offer.price, url: offer.url })),
-    });
-    if (product) {
-      products.push(product);
-    }
-  }
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: `${phone.name}対応ケース一覧`,
-    url: absoluteUrl(`/phones/${phone.id}`),
-    numberOfItems: products.length,
-    itemListElement: products.map((product, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: product,
-    })),
-  };
+export function buildDeviceProductJsonLd(device: CatalogDevice): JsonLd {
+  const offers = device.parts.flatMap((p) => p.offers);
+  return buildProductJsonLd({
+    name: device.name,
+    brand: device.brand,
+    image: device.image_url,
+    description: device.description,
+    sku: device.model_number,
+    url: `/models/${device.slug}`,
+    offers,
+  });
 }
 
-/** ホームページ用 ItemList（端末名と URL） */
-export function buildPhonesItemListJsonLd(
-  phones: Pick<Phone, "id" | "name">[],
-): JsonLd {
-  return {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "スマホ端末一覧",
-    url: absoluteUrl("/"),
-    numberOfItems: phones.length,
-    itemListElement: phones.map((phone, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: phone.name,
-      url: absoluteUrl(`/phones/${phone.id}`),
-    })),
-  };
-}
-
-/** 機種ページ用 FAQPage */
-export function buildFaqPageJsonLd(
-  faqs: { question: string; answer: string }[],
-): JsonLd | null {
-  if (faqs.length === 0) {
-    return null;
-  }
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  };
+export function buildPartProductJsonLd(part: CatalogPart): JsonLd {
+  return buildProductJsonLd({
+    name: part.name,
+    brand: part.brand,
+    image: part.image_url,
+    sku: part.part_number,
+    url: `/parts/${part.slug}`,
+    offers: part.offers,
+  });
 }
 
 /** コラム詳細用 BlogPosting（Article） */

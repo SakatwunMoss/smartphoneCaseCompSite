@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
-export const SITE_NAME = "Phone Case Compare";
-export const SITE_URL = "https://smartphone-case-comp-site.vercel.app";
+import { SITE_CATCH, SITE_NAME, SITE_URL } from "@/lib/site";
+
+export { SITE_CATCH, SITE_NAME, SITE_URL };
 
 /** トップページ用（title.template を使わない絶対タイトル） */
-export const HOME_TITLE =
-  "スマホケース比較｜機種別に楽天・Yahoo!の対応ケースを探せる | Phone Case Compare";
+export const HOME_TITLE = `${SITE_CATCH} | ${SITE_NAME}`;
 
 export const HOME_DESCRIPTION =
-  "iPhone 17/18、Pixel、Galaxy、AQUOSなど対応機種別に、楽天市場・Yahoo!ショッピングのスマホケースを価格比較。好み診断であなたに合うケースも探せます。";
+  "シェーバーの替刃・電動歯ブラシの替えブラシを、本体型番から素早く検索。純正部品の適合情報とショップ別の価格を一覧で確認できます。";
 
 export function buildPageMetadata({
   title,
@@ -24,9 +24,7 @@ export function buildPageMetadata({
   absoluteTitle?: boolean;
 }): Metadata {
   const url = path ? `${SITE_URL}${path}` : undefined;
-  const displayTitle = absoluteTitle
-    ? title
-    : `${title} | ${SITE_NAME}`;
+  const displayTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
 
   return {
     title: absoluteTitle ? { absolute: title } : title,

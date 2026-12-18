@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { buildPageMetadata } from "@/lib/metadata";
+import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "プライバシーポリシー",
-  description: "Phone Case Compareのプライバシーポリシー",
+  description: `${SITE_NAME}のプライバシーポリシー`,
   path: "/privacy-policy",
 });
 
@@ -30,8 +31,7 @@ export default function PrivacyPolicyPage() {
               サイトについて
             </h2>
             <p>
-              当サイト「Phone Case
-              Compare」は、スマートフォンケースの比較情報を提供する個人運営のウェブサイトです。
+              当サイト「{SITE_NAME}」は、家電の交換部品（替刃・替えブラシ等）を型番から検索できる個人運営のウェブサイトです。
             </p>
           </section>
 
@@ -65,7 +65,7 @@ export default function PrivacyPolicyPage() {
               掲載情報について
             </h2>
             <p>
-              当サイトに掲載している商品名・価格・画像等の情報は変更される場合があり、その正確性を保証するものではありません。商品の購入を検討される際は、必ず各販売元の最新情報をご確認ください。
+              当サイトに掲載している適合情報・商品名・価格・画像等の情報は変更される場合があり、その正確性を保証するものではありません。商品の購入を検討される際は、必ず各販売元およびメーカー公式の最新情報をご確認ください。
             </p>
           </section>
 
@@ -77,8 +77,6 @@ export default function PrivacyPolicyPage() {
               本ポリシーの内容は、予告なく変更される場合があります。変更後のプライバシーポリシーは、当サイトに掲載した時点から効力を生じるものとします。
             </p>
           </section>
-
-          <p className="pt-4 text-gray-500">制定日: 2026年8月23日</p>
         </div>
       </main>
     </div>

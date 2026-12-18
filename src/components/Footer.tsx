@@ -1,11 +1,13 @@
 import Link from "next/link";
 
+import { SITE_CATCH, SITE_NAME } from "@/lib/site";
+
 const FOOTER_LINKS = [
   { href: "/", label: "ホーム" },
+  { href: "/guide", label: "型番の探し方" },
   { href: "/columns", label: "コラム" },
   { href: "/about", label: "サイトについて" },
   { href: "/privacy-policy", label: "プライバシーポリシー" },
-  { href: "/tokushoho", label: "特定商取引法に基づく表記" },
   { href: "/contact", label: "お問い合わせ" },
 ] as const;
 
@@ -16,10 +18,10 @@ export function Footer() {
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-sm">
             <p className="text-sm font-semibold tracking-tight text-gray-900">
-              Phone Case Compare
+              {SITE_NAME}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-gray-500">
-              スマホケースを比較するサイト
+              {SITE_CATCH}
             </p>
           </div>
 
@@ -43,7 +45,7 @@ export function Footer() {
           <p className="text-xs text-gray-500">
             本サイトはアフィリエイト広告を利用しています
           </p>
-          <p className="text-xs text-gray-500">© 2026 Phone Case Compare</p>
+          <p className="text-xs text-gray-500">© 2026 {SITE_NAME}</p>
           {/* Begin Yahoo! JAPAN Web Services Attribution Snippet */}
           <span style={{ margin: "15px 15px 15px 15px" }}>
             <a

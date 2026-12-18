@@ -1,0 +1,6 @@
+device_brand,device_model_number,part_brand,part_number,role,source_url,verified,note,sort_order
+Panasonic,ES-LV9N,Panasonic,ES9087,outer_blade,https://example.com/要確認-dummy-source/es-lv9n-es9087,false,サンプル適合（出典はダミー）,1
+Panasonic,ES-LV9N,Panasonic,ES9068,inner_blade,https://example.com/要確認-dummy-source/es-lv9n-es9068,false,サンプル適合（出典はダミー）,2
+Panasonic,ES-LV9N,Panasonic,ES9013,blade_set,https://example.com/要確認-dummy-source/es-lv9n-es9013,false,サンプル適合（出典はダミー）,3
+Braun,Series9-9395cc,Braun,F/C94M,blade_set,https://example.com/要確認-dummy-source/series9-fc94m,false,サンプル適合（出典はダミー）,1
+Panasonic,EW-DL23,Panasonic,WEW0972-W,brush_head,https://example.com/要確認-dummy-source/ew-dl23-wew0972,false,サンプル適合（出典はダミー）,1

@@ -1,12 +1,14 @@
 /** 楽天市場商品検索APIからスマホケース商品を取得する */
 
+import { SITE_URL_AS_REFERER } from "../../src/lib/site";
+
 const ENDPOINT =
   "https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260701";
 
 /** スマホケースのジャンルID */
 const GENRE_ID = "560271";
 
-const DEFAULT_REFERER = "https://smartphone-case-comp-site.vercel.app/";
+const DEFAULT_REFERER = SITE_URL_AS_REFERER;
 
 const EXCLUDE_KEYWORDS = ["本体", "SIMフリー", "白ロム", "ジャンク"] as const;
 

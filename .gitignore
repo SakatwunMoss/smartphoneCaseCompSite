@@ -24,6 +24,9 @@
 .DS_Store
 *.pem
 
+# Manufacturer source PDFs (do not commit; keep local under data/sources/)
+data/sources/**/*.pdf
+
 # debug
 npm-debug.log*
 yarn-debug.log*

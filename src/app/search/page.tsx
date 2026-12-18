@@ -1,144 +1,170 @@
 import Link from "next/link";
-import { Suspense } from "react";
 import type { Metadata } from "next";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { CaseSearchResults } from "@/components/CaseSearchResults";
-import { searchCases, searchPhones } from "@/lib/catalog";
+import { ModelSearchForm } from "@/components/ModelSearchForm";
+import { searchByModelNumber, type SearchHit } from "@/lib/catalog";
+import { roleLabel } from "@/lib/part-labels";
 import { buildPageMetadata } from "@/lib/metadata";
 
-type PageProps = {
-  searchParams: Promise<{ q?: string | string[] }>;
+type SearchPageProps = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
+
+function firstParam(
+  value: string | string[] | undefined,
+): string {
+  if (Array.isArray(value)) return value[0] ?? "";
+  return value ?? "";
+}
 
 export async function generateMetadata({
   searchParams,
-}: PageProps): Promise<Metadata> {
-  const keyword = getQuery((await searchParams).q);
-
-  // title/description はキーワードで変えるが、canonical は常にクエリなし
-  if (!keyword) {
-    return buildPageMetadata({
-      title: "検索",
-      description: "端末名・ケース名でスマホケースを検索",
-      path: "/search",
-    });
-  }
+}: SearchPageProps): Promise<Metadata> {
+  const params = await searchParams;
+  const q = firstParam(params.q).trim();
+  const title = q ? `「${q}」の検索結果` : "型番検索";
+  const description = q
+    ? `「${q}」に一致する本体・交換部品の検索結果です。`
+    : "本体型番・部品品番から交換部品を検索します。";
 
   return buildPageMetadata({
-    title: `「${keyword}」の検索結果`,
-    description: `「${keyword}」に一致する端末・ケースの検索結果`,
-    path: "/search",
+    title,
+    description,
+    path: q ? `/search?q=${encodeURIComponent(q)}` : "/search",
   });
 }
 
-function getQuery(q: string | string[] | undefined): string {
-  if (Array.isArray(q)) {
-    return q[0]?.trim() ?? "";
-  }
-  return q?.trim() ?? "";
+function DeviceResultCard({ hit }: { hit: Extract<SearchHit, { kind: "device" }> }) {
+  const { device } = hit;
+  return (
+    <Link
+      href={`/models/${device.slug}`}
+      className="block rounded-xl border border-gray-200 bg-white p-5 transition-colors hover:border-orange-300 hover:bg-orange-50/30"
+    >
+      <p className="mb-1 text-xs font-medium text-orange-600">本体</p>
+      <h2 className="text-lg font-medium text-gray-900">{device.name}</h2>
+      <dl className="mt-3 grid grid-cols-1 gap-1 text-sm text-gray-600 sm:grid-cols-3">
+        <div>
+          <dt className="inline text-gray-400">メーカー: </dt>
+          <dd className="inline">{device.brand}</dd>
+        </div>
+        <div>
+          <dt className="inline text-gray-400">カテゴリ: </dt>
+          <dd className="inline">{device.category?.name ?? "—"}</dd>
+        </div>
+        <div>
+          <dt className="inline text-gray-400">型番: </dt>
+          <dd className="inline">{device.model_number}</dd>
+        </div>
+      </dl>
+    </Link>
+  );
 }
 
-function caseCardClassName(): string {
-  return "block rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition-all hover:border-orange-300 hover:shadow-md";
+function PartResultCard({ hit }: { hit: Extract<SearchHit, { kind: "part" }> }) {
+  const { part } = hit;
+  return (
+    <Link
+      href={`/parts/${part.slug}`}
+      className="block rounded-xl border border-gray-200 bg-white p-5 transition-colors hover:border-orange-300 hover:bg-orange-50/30"
+    >
+      <p className="mb-1 text-xs font-medium text-orange-600">
+        部品 · {roleLabel(part.part_type)}
+      </p>
+      <h2 className="text-lg font-medium text-gray-900">{part.name}</h2>
+      <dl className="mt-3 grid grid-cols-1 gap-1 text-sm text-gray-600 sm:grid-cols-3">
+        <div>
+          <dt className="inline text-gray-400">メーカー: </dt>
+          <dd className="inline">{part.brand}</dd>
+        </div>
+        <div>
+          <dt className="inline text-gray-400">カテゴリ: </dt>
+          <dd className="inline">{part.category?.name ?? "—"}</dd>
+        </div>
+        <div>
+          <dt className="inline text-gray-400">品番: </dt>
+          <dd className="inline">{part.part_number}</dd>
+        </div>
+      </dl>
+    </Link>
+  );
 }
 
-export default async function SearchPage({ searchParams }: PageProps) {
-  const keyword = getQuery((await searchParams).q);
-
-  if (!keyword) {
-    return (
-      <div className="flex flex-1 flex-col px-6 py-10">
-        <main className="mx-auto w-full max-w-6xl">
-          <Breadcrumbs
-            items={[
-              { label: "ホーム", href: "/" },
-              { label: "検索", href: "/search" },
-            ]}
-          />
-          <h1 className="mb-8 text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
-            検索
-          </h1>
-          <p className="rounded-xl border border-gray-200 bg-gray-50 px-4 py-8 text-center text-gray-600">
-            検索キーワードを入力してください
-          </p>
-        </main>
-      </div>
-    );
-  }
-
-  const phones = searchPhones(keyword);
-  const cases = searchCases(keyword);
-  const hasResults = phones.length > 0 || cases.length > 0;
+export default async function SearchPage({ searchParams }: SearchPageProps) {
+  const params = await searchParams;
+  const q = firstParam(params.q).trim();
+  const hits = q ? searchByModelNumber(q) : [];
 
   return (
     <div className="flex flex-1 flex-col px-6 py-10">
-      <main className="mx-auto w-full max-w-6xl">
+      <main className="mx-auto w-full max-w-3xl">
         <Breadcrumbs
           items={[
             { label: "ホーム", href: "/" },
             { label: "検索", href: "/search" },
           ]}
         />
-        <h1 className="mb-8 text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
-          「{keyword}」の検索結果
+
+        <h1 className="mb-2 text-3xl font-semibold tracking-tight text-gray-900">
+          型番検索
         </h1>
+        <p className="mb-6 text-sm text-gray-600">
+          本体型番、または部品の品番で検索できます。複数候補がある場合はメーカー・カテゴリ・名称を確認して選んでください。
+        </p>
 
-        {!hasResults ? (
-          <p className="rounded-xl border border-gray-200 bg-gray-50 px-4 py-8 text-center text-gray-600">
-            一致する結果が見つかりませんでした
+        <ModelSearchForm defaultQuery={q} size="compact" className="mb-8" />
+
+        {!q ? (
+          <p className="rounded-xl border border-dashed border-gray-300 bg-gray-50 px-5 py-8 text-center text-sm text-gray-500">
+            型番を入力して検索してください。
           </p>
-        ) : (
-          <div className="space-y-10">
-            {phones.length > 0 && (
-              <section aria-labelledby="phones-heading">
-                <h2
-                  id="phones-heading"
-                  className="mb-4 text-xl font-medium text-gray-900"
-                >
-                  対応機種
-                </h2>
-                <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                  {phones.map((phone) => (
-                    <li key={phone.id}>
-                      <Link
-                        href={`/phones/${phone.id}`}
-                        className={caseCardClassName()}
-                      >
-                        <h3 className="mb-2 text-lg font-medium tracking-tight text-gray-900">
-                          {phone.name}
-                        </h3>
-                        <dl className="space-y-1 text-sm text-gray-600">
-                          <div className="flex gap-2">
-                            <dt className="font-medium text-gray-500">
-                              メーカー
-                            </dt>
-                            <dd>{phone.maker}</dd>
-                          </div>
-                          <div className="flex gap-2">
-                            <dt className="font-medium text-gray-500">発売年</dt>
-                            <dd className="font-medium tracking-tight">
-                              {phone.released_year}年
-                            </dd>
-                          </div>
-                        </dl>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-
-            {cases.length > 0 && (
-              <Suspense
-                fallback={
-                  <div className="h-40 animate-pulse rounded-xl border border-gray-200 bg-gray-50" />
-                }
+        ) : hits.length === 0 ? (
+          <div className="rounded-xl border border-dashed border-gray-300 bg-gray-50 px-5 py-8 text-center">
+            <p className="text-sm font-medium text-gray-800">
+              「{q}」に一致する結果はありません
+            </p>
+            <p className="mt-2 text-sm text-gray-500">
+              表記ゆれがある場合はハイフンや空白を除いて再度お試しください。
+              型番の場所は{" "}
+              <Link
+                href="/guide"
+                className="text-orange-600 underline-offset-2 hover:underline"
               >
-                <CaseSearchResults keyword={keyword} cases={cases} />
-              </Suspense>
-            )}
+                型番の探し方
+              </Link>
+              をご覧ください。
+            </p>
           </div>
+        ) : (
+          <section aria-labelledby="results-heading">
+            <h2 id="results-heading" className="sr-only">
+              検索結果
+            </h2>
+            <p className="mb-4 text-sm text-gray-600">
+              {hits.length}件の候補が見つかりました
+              {hits.length > 1
+                ? "。正しい本体・部品を選んでください。"
+                : "。"}
+            </p>
+            <ul className="space-y-3">
+              {hits.map((hit) => (
+                <li
+                  key={
+                    hit.kind === "device"
+                      ? `device-${hit.device.id}`
+                      : `part-${hit.part.id}`
+                  }
+                >
+                  {hit.kind === "device" ? (
+                    <DeviceResultCard hit={hit} />
+                  ) : (
+                    <PartResultCard hit={hit} />
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
       </main>
     </div>

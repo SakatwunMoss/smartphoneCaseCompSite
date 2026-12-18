@@ -4,11 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
-import { DiagnoseCta, DIAGNOSE_PATH } from "@/components/DiagnoseCta";
 import { SearchBox } from "@/components/SearchBox";
+import { SITE_NAME } from "@/lib/site";
 
 const NAV_LINKS = [
   { href: "/", label: "ホーム" },
+  { href: "/guide", label: "型番の探し方" },
   { href: "/columns", label: "コラム" },
   { href: "/about", label: "サイトについて" },
 ] as const;
@@ -23,7 +24,6 @@ function isActivePath(pathname: string, href: string) {
 export function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const diagnoseActive = isActivePath(pathname, DIAGNOSE_PATH);
 
   function closeMenu() {
     setMenuOpen(false);
@@ -37,7 +37,7 @@ export function Header() {
           onClick={closeMenu}
           className="shrink-0 text-sm font-semibold tracking-tight text-gray-900 transition-colors hover:text-orange-600 sm:text-base"
         >
-          Phone Case Compare
+          {SITE_NAME}
         </Link>
 
         <nav
@@ -61,13 +61,6 @@ export function Header() {
               </Link>
             );
           })}
-          <DiagnoseCta
-            variant="nav"
-            className={
-              diagnoseActive ? "ring-2 ring-orange-300 ring-offset-1" : ""
-            }
-            aria-current={diagnoseActive ? "page" : undefined}
-          />
         </nav>
 
         <div className="ml-auto hidden min-w-0 w-full max-w-md md:block">
@@ -121,14 +114,6 @@ export function Header() {
           className="border-t border-amber-100/80 px-6 py-3 md:hidden"
         >
           <ul className="flex flex-col gap-1">
-            <li className="mb-1">
-              <DiagnoseCta
-                variant="nav"
-                className="w-full min-h-11 rounded-full text-center"
-                onClick={closeMenu}
-                aria-current={diagnoseActive ? "page" : undefined}
-              />
-            </li>
             {NAV_LINKS.map(({ href, label }) => {
               const active = isActivePath(pathname, href);
               return (
