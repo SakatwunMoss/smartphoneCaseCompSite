@@ -4,10 +4,12 @@ import type { Metadata } from "next";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ModelSearchForm } from "@/components/ModelSearchForm";
+import { buildHomeBrandSeries } from "@/lib/brand-series";
 import {
   getAllCategories,
   getAllDevices,
   getBrands,
+  getDevicesByBrand,
   getDevicesByCategory,
 } from "@/lib/catalog";
 import {
@@ -75,7 +77,10 @@ function HeroPicture() {
 
 export default function Home() {
   const categories = getAllCategories();
+  /** データのあるカテゴリが2つ以上のときだけセクションを出す（1以下は自動非表示） */
+  const showCategories = categories.length > 1;
   const brands = getBrands();
+  const homeBrandSeries = buildHomeBrandSeries(brands, getDevicesByBrand);
   const deviceCount = getAllDevices().length;
   const isEmpty = deviceCount === 0;
 
@@ -132,44 +137,6 @@ export default function Home() {
             </div>
           ) : null}
 
-          <section aria-labelledby="categories-heading">
-            <h2
-              id="categories-heading"
-              className="mb-2 text-xl font-semibold tracking-tight text-gray-900"
-            >
-              カテゴリから探す
-            </h2>
-            <p className="mb-5 text-sm text-gray-600">
-              商品カテゴリを選んで、対応する本体を一覧できます。
-            </p>
-            {categories.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-gray-300 bg-gray-50 px-5 py-8 text-center text-sm text-gray-500">
-                カテゴリはまだ登録されていません。
-              </p>
-            ) : (
-              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {categories.map((category) => {
-                  const count = getDevicesByCategory(category.slug).length;
-                  return (
-                    <li key={category.id}>
-                      <Link
-                        href={`/categories/${category.slug}`}
-                        className="flex items-center justify-between rounded-xl border border-gray-200 bg-white px-5 py-4 transition-colors hover:border-orange-300 hover:bg-orange-50/40"
-                      >
-                        <span className="font-medium text-gray-900">
-                          {category.name}
-                        </span>
-                        <span className="text-sm text-gray-500">
-                          {count}機種
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </section>
-
           <section aria-labelledby="brands-heading">
             <h2
               id="brands-heading"
@@ -199,6 +166,88 @@ export default function Home() {
               </ul>
             )}
           </section>
+
+          {showCategories ? (
+            <section aria-labelledby="categories-heading">
+              <h2
+                id="categories-heading"
+                className="mb-2 text-xl font-semibold tracking-tight text-gray-900"
+              >
+                カテゴリから探す
+              </h2>
+              <p className="mb-5 text-sm text-gray-600">
+                商品カテゴリを選んで、対応する本体を一覧できます。
+              </p>
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {categories.map((category) => {
+                  const count = getDevicesByCategory(category.slug).length;
+                  return (
+                    <li key={category.id}>
+                      <Link
+                        href={`/categories/${category.slug}`}
+                        className="flex items-center justify-between rounded-xl border border-gray-200 bg-white px-5 py-4 transition-colors hover:border-orange-300 hover:bg-orange-50/40"
+                      >
+                        <span className="font-medium text-gray-900">
+                          {category.name}
+                        </span>
+                        <span className="text-sm text-gray-500">
+                          {count}機種
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ) : null}
+
+          {!isEmpty && homeBrandSeries.length > 0 ? (
+            <section aria-labelledby="series-heading">
+              <h2
+                id="series-heading"
+                className="mb-2 text-xl font-semibold tracking-tight text-gray-900"
+              >
+                シリーズから探す
+              </h2>
+              <p className="mb-6 text-sm text-gray-600">
+                お使いのシェーバーのシリーズ名から、対応する替刃を探せます。
+              </p>
+              <div className="space-y-8">
+                {homeBrandSeries.map((entry) => (
+                  <div key={entry.brand}>
+                    <h3 className="mb-3 text-sm font-medium text-gray-800">
+                      {entry.brand}
+                    </h3>
+                    <ul className="flex flex-wrap gap-2">
+                      {entry.series.map((series) => (
+                        <li key={series.id}>
+                          <Link
+                            href={`/brands/${entry.brandSlug}#${series.id}`}
+                            className="inline-flex items-baseline gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-800 transition-colors hover:border-orange-300 hover:bg-orange-50/50 hover:text-orange-800"
+                          >
+                            <span>{series.label}</span>
+                            <span className="text-xs text-gray-400">
+                              {series.deviceCount}機種
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                    {entry.hasMore ? (
+                      <p className="mt-3">
+                        <Link
+                          href={`/brands/${entry.brandSlug}`}
+                          className="text-sm font-medium text-orange-700 underline-offset-2 hover:underline"
+                        >
+                          すべてのシリーズを見る
+                        </Link>
+                      </p>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : null}
         </div>
       </div>
     </div>

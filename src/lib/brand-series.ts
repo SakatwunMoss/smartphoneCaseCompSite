@@ -1,15 +1,38 @@
 import type { CatalogDevice } from "@/lib/catalog";
+import { buildBrandSlug } from "@/lib/normalize-model-number";
+import { getSeriesDisplayLabel } from "@/lib/series-labels";
 
 /** シリーズ名の由来 */
 export type SeriesSource = "name" | "model_prefix";
 
 export type BrandSeriesGroup = {
-  /** 表示名 */
+  /** グループ化キー兼アンカー元（表示上書き前） */
   label: string;
+  /** 画面表示用（series-labels の上書きを反映） */
+  displayLabel: string;
   /** アンカー用 ID（URL フラグメント） */
   id: string;
   source: SeriesSource;
   devices: CatalogDevice[];
+};
+
+/** ホーム「シリーズから探す」1メーカーあたりの表示上限 */
+export const HOME_SERIES_PER_BRAND = 6;
+
+export type HomeSeriesChip = {
+  /** 表示名 */
+  label: string;
+  /** アンカー用 ID（メーカーページの見出しと同一） */
+  id: string;
+  deviceCount: number;
+};
+
+export type HomeBrandSeries = {
+  brand: string;
+  brandSlug: string;
+  series: HomeSeriesChip[];
+  /** 表示上限を超えるシリーズがあるか */
+  hasMore: boolean;
 };
 
 const BRAND_NAME_PREFIXES: Record<string, string[]> = {
@@ -99,13 +122,17 @@ export function groupDevicesBySeries(
     }
   }
 
-  const groups: BrandSeriesGroup[] = [...map.values()].map((group) => ({
-    ...group,
-    id: buildSeriesAnchorId(group.label),
-    devices: [...group.devices].sort((a, b) =>
-      a.model_number.localeCompare(b.model_number, "ja"),
-    ),
-  }));
+  const groups: BrandSeriesGroup[] = [...map.values()].map((group) => {
+    const brand = group.devices[0]?.brand ?? "";
+    return {
+      ...group,
+      displayLabel: getSeriesDisplayLabel(brand, group.label),
+      id: buildSeriesAnchorId(group.label),
+      devices: [...group.devices].sort((a, b) =>
+        a.model_number.localeCompare(b.model_number, "ja"),
+      ),
+    };
+  });
 
   groups.sort((a, b) => {
     const ka = seriesSortKey(a.label, a.source);
@@ -117,4 +144,37 @@ export function groupDevicesBySeries(
   });
 
   return groups;
+}
+
+/**
+ * ホーム用: メーカーごとに機種数の多いシリーズを最大 HOME_SERIES_PER_BRAND 件返す。
+ * アンカー ID はメーカーページのシリーズ見出しと同一。
+ */
+export function buildHomeBrandSeries(
+  brands: string[],
+  devicesByBrand: (brand: string) => CatalogDevice[],
+  limit: number = HOME_SERIES_PER_BRAND,
+): HomeBrandSeries[] {
+  return brands
+    .map((brand) => {
+      const groups = groupDevicesBySeries(devicesByBrand(brand));
+      const ranked = [...groups].sort((a, b) => {
+        if (b.devices.length !== a.devices.length) {
+          return b.devices.length - a.devices.length;
+        }
+        return a.displayLabel.localeCompare(b.displayLabel, "ja");
+      });
+      const top = ranked.slice(0, Math.max(0, limit));
+      return {
+        brand,
+        brandSlug: buildBrandSlug(brand),
+        series: top.map((group) => ({
+          label: group.displayLabel,
+          id: group.id,
+          deviceCount: group.devices.length,
+        })),
+        hasMore: ranked.length > top.length,
+      };
+    })
+    .filter((entry) => entry.series.length > 0);
 }

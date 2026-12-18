@@ -14,6 +14,7 @@ export type BrandDeviceListItem = {
   part_numbers: string[];
 };
 
+/** label は表示名（series-labels 反映後）。id はアンカー用（元ラベル由来） */
 export type BrandSeriesListItem = {
   id: string;
   label: string;
