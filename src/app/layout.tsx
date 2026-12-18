@@ -8,7 +8,7 @@ import { Footer } from "@/components/Footer";
 import { GoogleAnalyticsPageView } from "@/components/GoogleAnalytics";
 import { Header } from "@/components/Header";
 import { HOME_DESCRIPTION, HOME_TITLE } from "@/lib/metadata";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_CATCH, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -38,10 +38,10 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     images: [
       {
-        url: "/images/og-image.png",
+        url: "/images/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: SITE_NAME,
+        alt: `${SITE_NAME} — ${SITE_CATCH}`,
       },
     ],
     locale: "ja_JP",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    images: ["/images/og-image.png"],
+    images: ["/images/og-image.jpg"],
   },
   icons: {
     icon: [

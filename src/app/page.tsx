@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -25,6 +26,47 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
+const HERO_ALT = `${SITE_NAME} — ${SITE_CATCH}`;
+
+/** data/sources/hero_new.tiff から生成（npm run assets:hero） */
+const HERO_DESKTOP_WEBP = "/images/hero-desktop.webp";
+const HERO_MOBILE_WEBP = "/images/hero-mobile.webp";
+
+function HeroPicture() {
+  return (
+    <picture className="absolute inset-0 block h-full w-full">
+      <source
+        media="(max-width: 767px)"
+        srcSet="/images/hero-mobile.avif"
+        type="image/avif"
+      />
+      <source
+        media="(max-width: 767px)"
+        srcSet={HERO_MOBILE_WEBP}
+        type="image/webp"
+      />
+      <source
+        media="(min-width: 768px)"
+        srcSet="/images/hero-desktop.avif"
+        type="image/avif"
+      />
+      <source
+        media="(min-width: 768px)"
+        srcSet={HERO_DESKTOP_WEBP}
+        type="image/webp"
+      />
+      <Image
+        src={HERO_DESKTOP_WEBP}
+        alt={HERO_ALT}
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-center"
+      />
+    </picture>
+  );
+}
+
 export default function Home() {
   const categories = getAllCategories();
   const brands = getBrands();
@@ -35,35 +77,38 @@ export default function Home() {
     <div className="flex flex-1 flex-col">
       <section
         aria-labelledby="hero-heading"
-        className="relative overflow-hidden bg-gradient-to-b from-orange-50 via-amber-50/80 to-white"
+        className="relative isolate overflow-hidden bg-stone-900"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-40"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 20% 20%, rgba(249,115,22,0.18), transparent 45%), radial-gradient(circle at 80% 0%, rgba(251,191,36,0.22), transparent 40%)",
-          }}
-        />
-        <div className="relative mx-auto w-full max-w-3xl px-6 py-14 text-center sm:py-20">
-          <p className="mb-3 text-sm font-semibold tracking-wide text-orange-600 sm:text-base">
+        <div className="absolute inset-0">
+          <HeroPicture />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/10"
+          />
+        </div>
+
+        <div className="relative mx-auto flex min-h-[min(72vw,440px)] w-full max-w-3xl flex-col justify-end px-6 pb-10 pt-24 text-center sm:min-h-[480px] sm:pb-14 sm:pt-28">
+          <p className="mb-2 text-sm font-semibold tracking-wide text-orange-200 sm:text-base">
             {SITE_NAME}
           </p>
           <h1
             id="hero-heading"
-            className="mb-4 text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl"
+            className="mb-3 text-3xl font-semibold tracking-tight text-white drop-shadow sm:text-4xl"
           >
             {SITE_CATCH}
           </h1>
-          <p className="mx-auto mb-8 max-w-xl text-sm leading-relaxed text-gray-600 sm:text-base">
+          <p className="mx-auto mb-6 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
             本体の型番を入れるだけで、純正の替刃・替えブラシとショップ別の価格を確認できます。
           </p>
-          <ModelSearchForm autoFocus className="mx-auto max-w-xl" />
-          <p className="mt-4 text-sm text-gray-500">
+          <ModelSearchForm
+            autoFocus
+            className="mx-auto w-full max-w-xl rounded-xl bg-white/95 p-3 shadow-lg backdrop-blur"
+          />
+          <p className="mt-4 text-sm text-white/75">
             型番の場所がわからない方は{" "}
             <Link
               href="/guide"
-              className="font-medium text-orange-600 underline-offset-2 hover:underline"
+              className="font-medium text-orange-200 underline-offset-2 hover:underline"
             >
               型番の探し方
             </Link>

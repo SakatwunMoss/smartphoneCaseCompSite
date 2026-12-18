@@ -39,10 +39,10 @@ export function buildPageMetadata({
       type: "website",
       images: [
         {
-          url: "/images/og-image.png",
+          url: "/images/og-image.jpg",
           width: 1200,
           height: 630,
-          alt: SITE_NAME,
+          alt: `${SITE_NAME} — ${SITE_CATCH}`,
         },
       ],
     },
@@ -50,7 +50,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title: displayTitle,
       description,
-      images: ["/images/og-image.png"],
+      images: ["/images/og-image.jpg"],
     },
   };
 }
