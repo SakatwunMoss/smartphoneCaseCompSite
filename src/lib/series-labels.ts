@@ -28,30 +28,30 @@ export const SERIES_DISPLAY_LABELS: Record<string, Record<string, string>> = {
  */
 export const SERIES_BRAND_ORDER: Record<string, string[]> = {
   Braun: [
+    "NEVO",
     "シリーズ9",
     "シリーズ8",
     "シリーズ7",
     "シリーズ6",
     "シリーズ5",
     "シリーズ3",
-    "NEVO",
-    "BRAUN mini",
     "Body & Face Groomer PRO X",
+    "BRAUN mini",
     "BS型番の旧モデル",
   ],
   Panasonic: [
     "ラムダッシュ PRO 6枚刃",
     "ラムダッシュ PRO 5枚刃",
     "ラムダッシュ パームイン PRO 6枚刃",
+    "ラムダッシュ パームイン 5枚刃",
     "ラムダッシュ 5枚刃",
     "ラムダッシュ 4枚刃",
     "ラムダッシュ 3枚刃",
-    "ラムダッシュ パームイン 5枚刃",
     "ラムダッシュ パームイン LITE・ラムダッシュ 3枚刃",
     "メンズシェーバー 3枚刃",
     "メンズシェーバー 2枚刃",
     "メンズシェーバー 1枚刃",
-    "スピンネット",
+    // 以降（スピンネット等）は機種数の多い順
   ],
 };
 
@@ -61,19 +61,19 @@ export const SERIES_BRAND_ORDER: Record<string, string[]> = {
  */
 export const SERIES_HOME_ORDER: Record<string, string[]> = {
   Braun: [
+    "NEVO",
     "シリーズ9",
     "シリーズ8",
     "シリーズ7",
-    "シリーズ6",
     "シリーズ5",
     "シリーズ3",
   ],
   Panasonic: [
     "ラムダッシュ PRO 6枚刃",
+    "ラムダッシュ PRO 5枚刃",
     "ラムダッシュ 5枚刃",
     "ラムダッシュ 3枚刃",
     "メンズシェーバー 3枚刃",
-    "メンズシェーバー 1枚刃",
     "スピンネット",
   ],
 };
