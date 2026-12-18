@@ -19,13 +19,30 @@ import { existsSync, readFileSync } from "fs";
 import { resolve } from "path";
 import { BETWEEN_API_GAP_MS, PART_GAP_MS, PRICE_FLOOR_RATIO } from "./config";
 import {
+  corePartNumber,
   formatExcludeReason,
   matchPartOffer,
+  nameContainsBrand,
   nameContainsPartNumber,
   resolvePriceFloor,
   type ExcludeMode,
   type ExcludeReason,
 } from "./matcher";
+
+const OTHER_BRAND_MARKERS = [
+  "パナソニック",
+  "panasonic",
+  "フィリップス",
+  "philips",
+  "日立",
+  "hitachi",
+  "シャープ",
+  "sharp",
+  "ソニー",
+  "sony",
+  "小泉",
+  "コイズミ",
+] as const;
 import { fetchRakutenOffers, type PartMarketplaceOffer as RakutenOffer } from "./rakuten";
 import { fetchYahooOffers, type PartMarketplaceOffer as YahooOffer } from "./yahoo";
 
@@ -33,6 +50,7 @@ import { fetchYahooOffers, type PartMarketplaceOffer as YahooOffer } from "./yah
 function loadJanFromSeedCsv(): Map<string, string> {
   const map = new Map<string, string>();
   const candidates = [
+    resolve(process.cwd(), "data/seed/drafts/braun-shaver/parts.csv"),
     resolve(process.cwd(), "data/seed/drafts/panasonic-shaver/parts.csv"),
     resolve(process.cwd(), "data/seed/parts.csv"),
   ];
@@ -120,10 +138,12 @@ function parseArgs(argv: string[]): {
   dryRun: boolean;
   limit: number | null;
   partFilter: string | null;
+  brandFilter: string | null;
 } {
   let dryRun = false;
   let limit: number | null = null;
   let partFilter: string | null = null;
+  let brandFilter: string | null = null;
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -145,6 +165,14 @@ function parseArgs(argv: string[]): {
     }
     if (arg === "--part" && argv[i + 1]) {
       partFilter = argv[++i].replace(/^["']|["']$/g, "");
+      continue;
+    }
+    if (arg.startsWith("--brand=")) {
+      brandFilter = arg.slice("--brand=".length).replace(/^["']|["']$/g, "");
+      continue;
+    }
+    if (arg === "--brand" && argv[i + 1]) {
+      brandFilter = argv[++i].replace(/^["']|["']$/g, "");
     }
   }
 
@@ -153,7 +181,7 @@ function parseArgs(argv: string[]): {
     process.exit(1);
   }
 
-  return { dryRun, limit, partFilter };
+  return { dryRun, limit, partFilter, brandFilter };
 }
 
 function filterOffers(
@@ -164,6 +192,7 @@ function filterOffers(
     requirePartNumber: boolean;
     expectedJan?: string | null;
     excludeMode: ExcludeMode;
+    brand?: string;
   },
 ): {
   kept: AnyOffer[];
@@ -178,6 +207,7 @@ function filterOffers(
     const excludeOnly = matchPartOffer(offer.name, partNumber, {
       requirePartNumber: false,
       excludeMode: options.excludeMode,
+      brand: options.brand,
     });
     if (!excludeOnly.ok) {
       excluded.push({ offer, reason: excludeOnly.reason });
@@ -207,11 +237,13 @@ function filterOffers(
     }
 
     if (options.requirePartNumber) {
-      if (!nameMatches) {
-        excluded.push({
-          offer,
-          reason: { type: "part_number_missing" },
-        });
+      const full = matchPartOffer(offer.name, partNumber, {
+        requirePartNumber: true,
+        excludeMode: options.excludeMode,
+        brand: options.brand,
+      });
+      if (!full.ok) {
+        excluded.push({ offer, reason: full.reason });
         continue;
       }
     } else if (!janMatches && !nameMatches) {
@@ -221,6 +253,38 @@ function filterOffers(
         reason: { type: "part_number_missing" },
       });
       continue;
+    }
+
+    // 採用後の誤マッチ疑い（dry-run 報告用）
+    if (options.brand && !nameContainsBrand(offer.name, options.brand)) {
+      suspicious.push({
+        offer,
+        note: `商品名にブランド「${options.brand}」なし`,
+      });
+    }
+    const lower = offer.name.toLocaleLowerCase("en-US");
+    for (const marker of OTHER_BRAND_MARKERS) {
+      if (!lower.includes(marker.toLocaleLowerCase("en-US"))) continue;
+      // 自ブランドの別名は除外（通常 OTHER に含めないが安全側）
+      if (options.brand && nameContainsBrand(marker, options.brand)) continue;
+      suspicious.push({
+        offer,
+        note: `他メーカー表記「${marker}」`,
+      });
+      break;
+    }
+    const core = corePartNumber(partNumber);
+    if (
+      /^f\/c/i.test(partNumber.trim()) &&
+      core.length > 0 &&
+      core.length <= 4 &&
+      !/f\s*\/\s*c/i.test(offer.name) &&
+      nameContainsPartNumber(offer.name, core)
+    ) {
+      suspicious.push({
+        offer,
+        note: `短いコア品番のみ一致（F/Cなし: ${core}）`,
+      });
     }
 
     kept.push(offer);
@@ -295,6 +359,7 @@ async function searchSource(
       requirePartNumber: false,
       expectedJan: part.jan_code,
       excludeMode: "jan",
+      brand: part.brand,
     });
     excluded.push(...filtered.excluded);
     suspicious.push(...filtered.suspicious);
@@ -320,6 +385,7 @@ async function searchSource(
   const filtered = filterOffers(raw, part.part_number, {
     requirePartNumber: true,
     excludeMode: "keyword",
+    brand: part.brand,
   });
   excluded.push(...filtered.excluded);
   suspicious.push(...filtered.suspicious);
@@ -344,7 +410,9 @@ async function main() {
   requireEnv("VC_SID");
   requireEnv("VC_PID");
 
-  const { dryRun, limit, partFilter } = parseArgs(process.argv.slice(2));
+  const { dryRun, limit, partFilter, brandFilter } = parseArgs(
+    process.argv.slice(2),
+  );
   const supabase = createClient(supabaseUrl, serviceRoleKey);
 
   let query = supabase
@@ -353,6 +421,10 @@ async function main() {
     .eq("authenticity", "genuine")
     .order("part_number");
 
+  if (brandFilter) {
+    query = query.ilike("brand", brandFilter);
+    console.log(`ブランドフィルタ: "${brandFilter}"`);
+  }
   if (partFilter) {
     query = query.ilike("part_number", `%${partFilter}%`);
     console.log(`品番フィルタ: "${partFilter}"`);
@@ -368,6 +440,9 @@ async function main() {
       .select("id, brand, part_number, name, list_price")
       .eq("authenticity", "genuine")
       .order("part_number");
+    if (brandFilter) {
+      fallback = fallback.ilike("brand", brandFilter);
+    }
     if (partFilter) {
       fallback = fallback.ilike("part_number", `%${partFilter}%`);
     }

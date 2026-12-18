@@ -133,15 +133,25 @@ async function main() {
   console.log("Exporting catalog →", CATALOG_PATH);
   console.log("Exporting search-index →", SEARCH_INDEX_PATH);
 
-  const [categories, devices, aliases, parts, deviceParts, offers] =
-    await Promise.all([
-      fetchAll("categories", [{ column: "sort_order", ascending: true }]),
-      fetchAll("devices", [{ column: "brand", ascending: true }]),
-      fetchAll("device_aliases"),
-      fetchAll("parts", [{ column: "brand", ascending: true }]),
-      fetchAll("device_parts", [{ column: "sort_order", ascending: true }]),
-      fetchAll("part_offers", [{ column: "price", ascending: true }]),
-    ]);
+  const [
+    categories,
+    devices,
+    aliases,
+    parts,
+    deviceParts,
+    offers,
+    typeNumbers,
+    successors,
+  ] = await Promise.all([
+    fetchAll("categories", [{ column: "sort_order", ascending: true }]),
+    fetchAll("devices", [{ column: "brand", ascending: true }]),
+    fetchAll("device_aliases"),
+    fetchAll("parts", [{ column: "brand", ascending: true }]),
+    fetchAll("device_parts", [{ column: "sort_order", ascending: true }]),
+    fetchAll("part_offers", [{ column: "price", ascending: true }]),
+    fetchAll("device_type_numbers").catch(() => []),
+    fetchAll("part_successors").catch(() => []),
+  ]);
 
   const categoryById = new Map(categories.map((c) => [c.id, c]));
 
@@ -155,6 +165,13 @@ async function main() {
       alias_type: alias.alias_type,
     });
     aliasesByDevice.set(alias.device_id, list);
+  }
+
+  const typeNumbersByDevice = new Map();
+  for (const row of typeNumbers) {
+    const list = typeNumbersByDevice.get(row.device_id) ?? [];
+    if (!list.includes(row.type_number)) list.push(row.type_number);
+    typeNumbersByDevice.set(row.device_id, list);
   }
 
   const offersByPart = new Map();
@@ -241,6 +258,8 @@ async function main() {
       official_url: device.official_url,
       description: device.description,
       is_new_model: Boolean(device.is_new_model),
+      has_variants: Boolean(device.has_variants),
+      type_numbers: (typeNumbersByDevice.get(device.id) ?? []).slice().sort(),
       created_at: device.created_at,
       updated_at: device.updated_at,
       category: category
@@ -282,10 +301,33 @@ async function main() {
     partNumberToPartId[part.normalized_part_number] = part.id;
   }
 
+  const typeNumberToDeviceIds = {};
+  for (const row of typeNumbers) {
+    const key = String(row.type_number).trim();
+    if (!key) continue;
+    const list = typeNumberToDeviceIds[key] ?? [];
+    if (!list.includes(row.device_id)) list.push(row.device_id);
+    typeNumberToDeviceIds[key] = list;
+  }
+
+  const successorPartNumberToPartIds = {};
+  for (const row of successors) {
+    const key = String(row.old_part_number || "")
+      .normalize("NFKC")
+      .toLocaleLowerCase("en-US")
+      .replace(/[\s\-_・･·]+/g, "");
+    if (!key) continue;
+    const list = successorPartNumberToPartIds[key] ?? [];
+    if (!list.includes(row.successor_part_id)) list.push(row.successor_part_id);
+    successorPartNumberToPartIds[key] = list;
+  }
+
   const searchIndex = {
     generated_at: generatedAt,
     alias_to_device_id: aliasToDeviceId,
     part_number_to_part_id: partNumberToPartId,
+    type_number_to_device_ids: typeNumberToDeviceIds,
+    successor_part_number_to_part_ids: successorPartNumberToPartIds,
   };
 
   mkdirSync(dirname(CATALOG_PATH), { recursive: true });

@@ -213,6 +213,14 @@ export default async function ModelPage({ params }: PageProps) {
             {device.brand} · 型番 {device.model_number}
             {device.release_year ? ` · ${device.release_year}年` : null}
           </p>
+          {device.type_numbers && device.type_numbers.length > 0 ? (
+            <p className="mt-2 text-sm text-gray-600">
+              タイプ番号: {device.type_numbers.join(", ")}
+            </p>
+          ) : null}
+          {device.has_variants ? (
+            <p className="mt-2 text-sm text-gray-500">各種派生型番を含む</p>
+          ) : null}
           {device.is_new_model ? (
             <p className="mt-3 inline-block rounded border border-sky-300 bg-sky-50 px-2.5 py-1 text-xs font-medium text-sky-900">
               新商品

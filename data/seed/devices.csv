@@ -1,548 +1,1009 @@
-category_slug,brand,model_number,name,release_year,image_url,official_url,description,is_new_model
-shaver,Panasonic,ES-AST2A,パナソニック ES-AST2A,,,,,false
-shaver,Panasonic,ES-CLS5A,パナソニック ラムダッシュ PRO 6枚刃 ES-CLS5A,,,,,false
-shaver,Panasonic,ES-CLS9AX,パナソニック ラムダッシュ PRO 6枚刃 ES-CLS9AX,,,,,false
-shaver,Panasonic,ES-CLS9N,パナソニック ラムダッシュ PRO 6枚刃 ES-CLS9N,,,,,false
-shaver,Panasonic,ES-CLT2,パナソニック ES-CLT2,,,,,false
-shaver,Panasonic,ES-CLT3E1,パナソニック ES-CLT3E1,,,,,false
-shaver,Panasonic,ES-CLT7E1,パナソニック ES-CLT7E1,,,,,false
-shaver,Panasonic,ES-CLV56,パナソニック ES-CLV56,,,,,false
-shaver,Panasonic,ES-CLV5A,パナソニック ES-CLV5A,,,,,false
-shaver,Panasonic,ES-CLV5B,パナソニック ES-CLV5B,,,,,false
-shaver,Panasonic,ES-CLV5C,パナソニック ラムダッシュ 5枚刃 ES-CLV5C,,,,,false
-shaver,Panasonic,ES-CLV5D,パナソニック ラムダッシュ 5枚刃 ES-CLV5D,,,,,false
-shaver,Panasonic,ES-CLV5E,パナソニック ラムダッシュ 5枚刃 ES-CLV5E,,,,,false
-shaver,Panasonic,ES-CLV5F,パナソニック ラムダッシュ 5枚刃 ES-CLV5F,,,,,false
-shaver,Panasonic,ES-CLV5G,パナソニック ES-CLV5G,,,,,false
-shaver,Panasonic,ES-CLV5T,パナソニック ラムダッシュ 5枚刃 ES-CLV5T,,,,,false
-shaver,Panasonic,ES-CLV5U,パナソニック ES-CLV5U,,,,,false
-shaver,Panasonic,ES-CLV76,パナソニック ES-CLV76,,,,,false
-shaver,Panasonic,ES-CLV7A,パナソニック ES-CLV7A,,,,,false
-shaver,Panasonic,ES-CLV7B,パナソニック ES-CLV7B,,,,,false
-shaver,Panasonic,ES-CLV7C,パナソニック ラムダッシュ 5枚刃 ES-CLV7C,,,,,false
-shaver,Panasonic,ES-CLV7D,パナソニック ラムダッシュ 5枚刃 ES-CLV7D,,,,,false
-shaver,Panasonic,ES-CLV7E,パナソニック ラムダッシュ 5枚刃 ES-CLV7E,,,,,false
-shaver,Panasonic,ES-CLV7F,パナソニック ラムダッシュ 5枚刃 ES-CLV7F,,,,,false
-shaver,Panasonic,ES-CLV7G,パナソニック ES-CLV7G,,,,,false
-shaver,Panasonic,ES-CLV7T,パナソニック ラムダッシュ 5枚刃 ES-CLV7T,,,,,false
-shaver,Panasonic,ES-CLV7U,パナソニック ES-CLV7U,,,,,false
-shaver,Panasonic,ES-CLV86,パナソニック ES-CLV86,,,,,false
-shaver,Panasonic,ES-CLV8A,パナソニック ES-CLV8A,,,,,false
-shaver,Panasonic,ES-CLV8B,パナソニック ES-CLV8B,,,,,false
-shaver,Panasonic,ES-CLV8C,パナソニック ラムダッシュ 5枚刃 ES-CLV8C,,,,,false
-shaver,Panasonic,ES-CLV8D,パナソニック ラムダッシュ 5枚刃 ES-CLV8D,,,,,false
-shaver,Panasonic,ES-CLV8E,パナソニック ラムダッシュ 5枚刃 ES-CLV8E,,,,,false
-shaver,Panasonic,ES-CLV96,パナソニック ES-CLV96,,,,,false
-shaver,Panasonic,ES-CLV9A,パナソニック ES-CLV9A,,,,,false
-shaver,Panasonic,ES-CLV9B,パナソニック ES-CLV9B,,,,,false
-shaver,Panasonic,ES-CLV9C,パナソニック ラムダッシュ 5枚刃 ES-CLV9C,,,,,false
-shaver,Panasonic,ES-CLV9CX,パナソニック ラムダッシュ 5枚刃 ES-CLV9CX,,,,,false
-shaver,Panasonic,ES-CLV9D,パナソニック ラムダッシュ 5枚刃 ES-CLV9D,,,,,false
-shaver,Panasonic,ES-CLV9DX,パナソニック ラムダッシュ 5枚刃 ES-CLV9DX,,,,,false
-shaver,Panasonic,ES-CLV9E,パナソニック ラムダッシュ 5枚刃 ES-CLV9E,,,,,false
-shaver,Panasonic,ES-CLV9EX,パナソニック ラムダッシュ 5枚刃 ES-CLV9EX,,,,,false
-shaver,Panasonic,ES-CLV9F,パナソニック ラムダッシュ 5枚刃 ES-CLV9F,,,,,false
-shaver,Panasonic,ES-CLV9FX,パナソニック ラムダッシュ 5枚刃 ES-CLV9FX,,,,,false
-shaver,Panasonic,ES-CLV9U,パナソニック ES-CLV9U,,,,,false
-shaver,Panasonic,ES-CST2Q,パナソニック ES-CST2Q,,,,,false
-shaver,Panasonic,ES-CST2R,パナソニック ES-CST2R,,,,,false
-shaver,Panasonic,ES-CST2S,パナソニック ES-CST2S,,,,,false
-shaver,Panasonic,ES-CST2T,パナソニック ES-CST2T,,,,,false
-shaver,Panasonic,ES-CST6Q,パナソニック ES-CST6Q,,,,,false
-shaver,Panasonic,ES-CST6R,パナソニック ES-CST6R,,,,,false
-shaver,Panasonic,ES-CST6S,パナソニック ES-CST6S,,,,,false
-shaver,Panasonic,ES-CST6T,パナソニック ES-CST6T,,,,,false
-shaver,Panasonic,ES-CST8Q,パナソニック ES-CST8Q,,,,,false
-shaver,Panasonic,ES-CST8R,パナソニック ES-CST8R,,,,,false
-shaver,Panasonic,ES-CST8S,パナソニック ES-CST8S,,,,,false
-shaver,Panasonic,ES-CST8T,パナソニック ES-CST8T,,,,,false
-shaver,Panasonic,ES-CSV67,パナソニック ES-CSV67,,,,,false
-shaver,Panasonic,ES-CSV6N,パナソニック ES-CSV6N,,,,,false
-shaver,Panasonic,ES-CSV6P,パナソニック ES-CSV6P,,,,,false
-shaver,Panasonic,ES-CSV6Q,パナソニック ラムダッシュ 5枚刃 ES-CSV6Q,,,,,false
-shaver,Panasonic,ES-CSV6R,パナソニック ラムダッシュ 5枚刃 ES-CSV6R,,,,,false
-shaver,Panasonic,ES-CSV6S,パナソニック ラムダッシュ 5枚刃 ES-CSV6S,,,,,false
-shaver,Panasonic,ES-CT20,パナソニック ES-CT20,,,,,false
-shaver,Panasonic,ES-CV70,パナソニック ラムダッシュ 5枚刃 ES-CV70,,,,,false
-shaver,Panasonic,ES-ELT4A,パナソニック ラムダッシュ 3枚刃 ES-ELT4A,,,,,false
-shaver,Panasonic,ES-ELT4AE3,パナソニック ラムダッシュ 3枚刃 ES-ELT4AE3,,,,,false
-shaver,Panasonic,ES-ELV5,パナソニック ES-ELV5,,,,,false
-shaver,Panasonic,ES-ELV5B,パナソニック ES-ELV5B,,,,,false
-shaver,Panasonic,ES-ELV7,パナソニック ES-ELV7,,,,,false
-shaver,Panasonic,ES-ELV76,パナソニック ES-ELV76,,,,,false
-shaver,Panasonic,ES-ELV76E2,パナソニック ES-ELV76E2,,,,,false
-shaver,Panasonic,ES-ELV7A,パナソニック ES-ELV7A,,,,,false
-shaver,Panasonic,ES-ELV7AE3,パナソニック ES-ELV7AE3,,,,,false
-shaver,Panasonic,ES-ELV7C,パナソニック ラムダッシュ 5枚刃 ES-ELV7C,,,,,false
-shaver,Panasonic,ES-ELV7D,パナソニック ラムダッシュ 5枚刃 ES-ELV7D,,,,,false
-shaver,Panasonic,ES-ELV7E,パナソニック ラムダッシュ 5枚刃 ES-ELV7E,,,,,false
-shaver,Panasonic,ES-ELV7E1,パナソニック ES-ELV7E1,,,,,false
-shaver,Panasonic,ES-ELV7T,パナソニック ラムダッシュ 5枚刃 ES-ELV7T,,,,,false
-shaver,Panasonic,ES-ELV8,パナソニック ES-ELV8,,,,,false
-shaver,Panasonic,ES-ELV9,パナソニック ES-ELV9,,,,,false
-shaver,Panasonic,ES-ERT26E2,パナソニック メンズシェーバー 3枚刃 ES-ERT26E2,,,,,false
-shaver,Panasonic,ES-ERT28,パナソニック メンズシェーバー 3枚刃 ES-ERT28,,,,,false
-shaver,Panasonic,ES-FSV6,パナソニック ES-FSV6,,,,,false
-shaver,Panasonic,ES-GA21,パナソニック ES-GA21,,,,,false
-shaver,Panasonic,ES-GA25,パナソニック ES-GA25,,,,,false
-shaver,Panasonic,ES-KS30,パナソニック スピンネット ES-KS30,,,,,false
-shaver,Panasonic,ES-KSF2D,パナソニック ES-KSF2D,,,,,false
-shaver,Panasonic,ES-L320D,パナソニック ES-L320D,,,,,false
-shaver,Panasonic,ES-L320W,パナソニック ES-L320W,,,,,false
-shaver,Panasonic,ES-L321D,パナソニック ES-L321D,,,,,false
-shaver,Panasonic,ES-L321W,パナソニック ES-L321W,,,,,false
-shaver,Panasonic,ES-L322D,パナソニック ES-L322D,,,,,true
-shaver,Panasonic,ES-L322W,パナソニック ES-L322W,,,,,true
-shaver,Panasonic,ES-L340D,パナソニック ES-L340D,,,,,false
-shaver,Panasonic,ES-L340W,パナソニック ES-L340W,,,,,false
-shaver,Panasonic,ES-L341D,パナソニック ES-L341D,,,,,false
-shaver,Panasonic,ES-L341W,パナソニック ES-L341W,,,,,false
-shaver,Panasonic,ES-L342D,パナソニック ES-L342D,,,,,true
-shaver,Panasonic,ES-L342W,パナソニック ES-L342W,,,,,true
-shaver,Panasonic,ES-L360D,パナソニック ラムダッシュ 3枚刃 ES-L360D,,,,,false
-shaver,Panasonic,ES-L360W,パナソニック ラムダッシュ 3枚刃 ES-L360W,,,,,false
-shaver,Panasonic,ES-L361D,パナソニック ラムダッシュパームインLITEラムダッシュ 3枚刃 ES-L361D,,,,,false
-shaver,Panasonic,ES-L361W,パナソニック ラムダッシュパームインLITEラムダッシュ 3枚刃 ES-L361W,,,,,false
-shaver,Panasonic,ES-L362D,パナソニック ラムダッシュパームインLITEラムダッシュ 3枚刃 ES-L362D,,,,,true
-shaver,Panasonic,ES-L362W,パナソニック ラムダッシュパームインLITEラムダッシュ 3枚刃 ES-L362W,,,,,true
-shaver,Panasonic,ES-L380D,パナソニック ラムダッシュ 3枚刃 ES-L380D,,,,,false
-shaver,Panasonic,ES-L380W,パナソニック ラムダッシュ 3枚刃 ES-L380W,,,,,false
-shaver,Panasonic,ES-L381W,パナソニック ラムダッシュパームインLITEラムダッシュ 3枚刃 ES-L381W,,,,,false
-shaver,Panasonic,ES-L382W,パナソニック ラムダッシュパームインLITEラムダッシュ 3枚刃 ES-L382W,,,,,true
-shaver,Panasonic,ES-L512W,パナソニック ES-L512W,,,,,true
-shaver,Panasonic,ES-L532W,パナソニック ES-L532W,,,,,true
-shaver,Panasonic,ES-L550D,パナソニック ES-L550D,,,,,false
-shaver,Panasonic,ES-L550U,パナソニック ES-L550U,,,,,false
-shaver,Panasonic,ES-L551D,パナソニック ES-L551D,,,,,false
-shaver,Panasonic,ES-L551U,パナソニック ES-L551U,,,,,false
-shaver,Panasonic,ES-L552D,パナソニック ラムダッシュ PRO 5枚刃 ES-L552D,,,,,true
-shaver,Panasonic,ES-L552U,パナソニック ラムダッシュ PRO 5枚刃 ES-L552U,,,,,true
-shaver,Panasonic,ES-L570D,パナソニック ES-L570D,,,,,false
-shaver,Panasonic,ES-L570W,パナソニック ES-L570W,,,,,false
-shaver,Panasonic,ES-L571D,パナソニック ES-L571D,,,,,false
-shaver,Panasonic,ES-L571U,パナソニック ES-L571U,,,,,false
-shaver,Panasonic,ES-L572D,パナソニック ラムダッシュ PRO 5枚刃 ES-L572D,,,,,true
-shaver,Panasonic,ES-L572U,パナソニック ラムダッシュ PRO 5枚刃 ES-L572U,,,,,true
-shaver,Panasonic,ES-L580U,パナソニック ES-L580U,,,,,false
-shaver,Panasonic,ES-L650D,パナソニック ラムダッシュ PRO 6枚刃 ES-L650D,,,,,false
-shaver,Panasonic,ES-L650U,パナソニック ラムダッシュ PRO 6枚刃 ES-L650U,,,,,false
-shaver,Panasonic,ES-L670U,パナソニック ラムダッシュ PRO 6枚刃 ES-L670U,,,,,false
-shaver,Panasonic,ES-L690U,パナソニック ラムダッシュ PRO 6枚刃 ES-L690U,,,,,false
-shaver,Panasonic,ES-LA10,パナソニック ラムダッシュ 4枚刃 ES-LA10,,,,,false
-shaver,Panasonic,ES-LA12,パナソニック ES-LA12,,,,,false
-shaver,Panasonic,ES-LA30,パナソニック ラムダッシュ 4枚刃 ES-LA30,,,,,false
-shaver,Panasonic,ES-LA50,パナソニック ラムダッシュ 4枚刃 ES-LA50,,,,,false
-shaver,Panasonic,ES-LA52,パナソニック ES-LA52,,,,,false
-shaver,Panasonic,ES-LA54,パナソニック ES-LA54,,,,,false
-shaver,Panasonic,ES-LA70,パナソニック ES-LA70,,,,,false
-shaver,Panasonic,ES-LA72,パナソニック ES-LA72,,,,,false
-shaver,Panasonic,ES-LA74,パナソニック ES-LA74,,,,,false
-shaver,Panasonic,ES-LA82,パナソニック ES-LA82,,,,,false
-shaver,Panasonic,ES-LA84,パナソニック ES-LA84,,,,,false
-shaver,Panasonic,ES-LA90,パナソニック ES-LA90,,,,,false
-shaver,Panasonic,ES-LA92,パナソニック ES-LA92,,,,,false
-shaver,Panasonic,ES-LA94,パナソニック ES-LA94,,,,,false
-shaver,Panasonic,ES-LC20,パナソニック ES-LC20,,,,,false
-shaver,Panasonic,ES-LC60,パナソニック ラムダッシュ 3枚刃 ES-LC60,,,,,false
-shaver,Panasonic,ES-LF30,パナソニック ES-LF30,,,,,false
-shaver,Panasonic,ES-LF70,パナソニック ES-LF70,,,,,false
-shaver,Panasonic,ES-LS5A,パナソニック ラムダッシュ PRO 6枚刃 ES-LS5A,,,,,false
-shaver,Panasonic,ES-LS5B,パナソニック ラムダッシュ PRO 6枚刃 ES-LS5B,,,,,false
-shaver,Panasonic,ES-LS5C,パナソニック ラムダッシュ PRO 6枚刃 ES-LS5C,,,,,false
-shaver,Panasonic,ES-LS5P,パナソニック ラムダッシュ PRO 6枚刃 ES-LS5P,,,,,false
-shaver,Panasonic,ES-LS5Q,パナソニック ラムダッシュ PRO 6枚刃 ES-LS5Q,,,,,false
-shaver,Panasonic,ES-LS9AX,パナソニック ラムダッシュ PRO 6枚刃 ES-LS9AX,,,,,false
-shaver,Panasonic,ES-LS9BX,パナソニック ラムダッシュ PRO 6枚刃 ES-LS9BX,,,,,false
-shaver,Panasonic,ES-LS9CX,パナソニック ラムダッシュ PRO 6枚刃 ES-LS9CX,,,,,false
-shaver,Panasonic,ES-LS9N,パナソニック ラムダッシュ PRO 6枚刃 ES-LS9N,,,,,false
-shaver,Panasonic,ES-LS9P,パナソニック ラムダッシュ PRO 6枚刃 ES-LS9P,,,,,false
-shaver,Panasonic,ES-LS9Q,パナソニック ラムダッシュ PRO 6枚刃 ES-LS9Q,,,,,false
-shaver,Panasonic,ES-LT20,パナソニック ラムダッシュ 3枚刃 ES-LT20,,,,,false
-shaver,Panasonic,ES-LT22,パナソニック ラムダッシュ 3枚刃 ES-LT22,,,,,false
-shaver,Panasonic,ES-LT2A,パナソニック ラムダッシュ 3枚刃 ES-LT2A,,,,,false
-shaver,Panasonic,ES-LT2B,パナソニック ES-LT2B,,,,,false
-shaver,Panasonic,ES-LT2C,パナソニック ES-LT2C,,,,,false
-shaver,Panasonic,ES-LT2P,パナソニック ES-LT2P,,,,,false
-shaver,Panasonic,ES-LT2Q,パナソニック ES-LT2Q,,,,,false
-shaver,Panasonic,ES-LT30,パナソニック ラムダッシュ 3枚刃 ES-LT30,,,,,false
-shaver,Panasonic,ES-LT4B,パナソニック ES-LT4B,,,,,false
-shaver,Panasonic,ES-LT4C,パナソニック ES-LT4C,,,,,false
-shaver,Panasonic,ES-LT4P,パナソニック ES-LT4P,,,,,false
-shaver,Panasonic,ES-LT4Q,パナソニック ES-LT4Q,,,,,false
-shaver,Panasonic,ES-LT50,パナソニック ラムダッシュ 3枚刃 ES-LT50,,,,,false
-shaver,Panasonic,ES-LT52,パナソニック ラムダッシュ 3枚刃 ES-LT52,,,,,false
-shaver,Panasonic,ES-LT5A,パナソニック ラムダッシュ 3枚刃 ES-LT5A,,,,,false
-shaver,Panasonic,ES-LT6B,パナソニック ラムダッシュ 3枚刃 ES-LT6B,,,,,false
-shaver,Panasonic,ES-LT6C,パナソニック ラムダッシュ 3枚刃 ES-LT6C,,,,,false
-shaver,Panasonic,ES-LT6P,パナソニック ラムダッシュ 3枚刃 ES-LT6P,,,,,false
-shaver,Panasonic,ES-LT6Q,パナソニック ラムダッシュ 3枚刃 ES-LT6Q,,,,,false
-shaver,Panasonic,ES-LT70,パナソニック ラムダッシュ 3枚刃 ES-LT70,,,,,false
-shaver,Panasonic,ES-LT72,パナソニック ラムダッシュ 3枚刃 ES-LT72,,,,,false
-shaver,Panasonic,ES-LT7A,パナソニック ラムダッシュ 3枚刃 ES-LT7A,,,,,false
-shaver,Panasonic,ES-LT8A,パナソニック ラムダッシュ 3枚刃 ES-LT8A,,,,,false
-shaver,Panasonic,ES-LT8B,パナソニック ラムダッシュ 3枚刃 ES-LT8B,,,,,false
-shaver,Panasonic,ES-LT8C,パナソニック ラムダッシュ 3枚刃 ES-LT8C,,,,,false
-shaver,Panasonic,ES-LT8P,パナソニック ラムダッシュ 3枚刃 ES-LT8P,,,,,false
-shaver,Panasonic,ES-LT8Q,パナソニック ラムダッシュ 3枚刃 ES-LT8Q,,,,,false
-shaver,Panasonic,ES-LV50,パナソニック ES-LV50,,,,,false
-shaver,Panasonic,ES-LV52,パナソニック ES-LV52,,,,,false
-shaver,Panasonic,ES-LV54,パナソニック ES-LV54,,,,,false
-shaver,Panasonic,ES-LV56,パナソニック ES-LV56,,,,,false
-shaver,Panasonic,ES-LV5A,パナソニック ES-LV5A,,,,,false
-shaver,Panasonic,ES-LV5B,パナソニック ES-LV5B,,,,,false
-shaver,Panasonic,ES-LV5C,パナソニック ラムダッシュ 5枚刃 ES-LV5C,,,,,false
-shaver,Panasonic,ES-LV5D,パナソニック ラムダッシュ 5枚刃 ES-LV5D,,,,,false
-shaver,Panasonic,ES-LV5E,パナソニック ラムダッシュ 5枚刃 ES-LV5E,,,,,false
-shaver,Panasonic,ES-LV5F,パナソニック ラムダッシュ 5枚刃 ES-LV5F,,,,,false
-shaver,Panasonic,ES-LV5G,パナソニック ES-LV5G,,,,,false
-shaver,Panasonic,ES-LV5H,パナソニック ES-LV5H,,,,,false
-shaver,Panasonic,ES-LV5J,パナソニック ES-LV5J,,,,,false
-shaver,Panasonic,ES-LV5T,パナソニック ラムダッシュ 5枚刃 ES-LV5T,,,,,false
-shaver,Panasonic,ES-LV5U,パナソニック ES-LV5U,,,,,false
-shaver,Panasonic,ES-LV5V,パナソニック ES-LV5V,,,,,false
-shaver,Panasonic,ES-LV5W,パナソニック ES-LV5W,,,,,false
-shaver,Panasonic,ES-LV67,パナソニック ES-LV67,,,,,false
-shaver,Panasonic,ES-LV70,パナソニック ES-LV70,,,,,false
-shaver,Panasonic,ES-LV72,パナソニック ES-LV72,,,,,false
-shaver,Panasonic,ES-LV74,パナソニック ES-LV74,,,,,false
-shaver,Panasonic,ES-LV76,パナソニック ES-LV76,,,,,false
-shaver,Panasonic,ES-LV7A,パナソニック ES-LV7A,,,,,false
-shaver,Panasonic,ES-LV7B,パナソニック ES-LV7B,,,,,false
-shaver,Panasonic,ES-LV7C,パナソニック ラムダッシュ 5枚刃 ES-LV7C,,,,,false
-shaver,Panasonic,ES-LV7D,パナソニック ラムダッシュ 5枚刃 ES-LV7D,,,,,false
-shaver,Panasonic,ES-LV7E,パナソニック ラムダッシュ 5枚刃 ES-LV7E,,,,,false
-shaver,Panasonic,ES-LV7F,パナソニック ラムダッシュ 5枚刃 ES-LV7F,,,,,false
-shaver,Panasonic,ES-LV7G,パナソニック ES-LV7G,,,,,false
-shaver,Panasonic,ES-LV7H,パナソニック ES-LV7H,,,,,false
-shaver,Panasonic,ES-LV7J,パナソニック ES-LV7J,,,,,false
-shaver,Panasonic,ES-LV7T,パナソニック ラムダッシュ 5枚刃 ES-LV7T,,,,,false
-shaver,Panasonic,ES-LV7U,パナソニック ES-LV7U,,,,,false
-shaver,Panasonic,ES-LV7V,パナソニック ES-LV7V,,,,,false
-shaver,Panasonic,ES-LV7W,パナソニック ES-LV7W,,,,,false
-shaver,Panasonic,ES-LV80,パナソニック ES-LV80,,,,,false
-shaver,Panasonic,ES-LV82,パナソニック ES-LV82,,,,,false
-shaver,Panasonic,ES-LV90,パナソニック ES-LV90,,,,,false
-shaver,Panasonic,ES-LV92,パナソニック ES-LV92,,,,,false
-shaver,Panasonic,ES-LV94,パナソニック ES-LV94,,,,,false
-shaver,Panasonic,ES-LV96,パナソニック ES-LV96,,,,,false
-shaver,Panasonic,ES-LV9A,パナソニック ES-LV9A,,,,,false
-shaver,Panasonic,ES-LV9B,パナソニック ES-LV9B,,,,,false
-shaver,Panasonic,ES-LV9C,パナソニック ラムダッシュ 5枚刃 ES-LV9C,,,,,false
-shaver,Panasonic,ES-LV9CX,パナソニック ラムダッシュ 5枚刃 ES-LV9CX,,,,,false
-shaver,Panasonic,ES-LV9D,パナソニック ラムダッシュ 5枚刃 ES-LV9D,,,,,false
-shaver,Panasonic,ES-LV9DX,パナソニック ラムダッシュ 5枚刃 ES-LV9DX,,,,,false
-shaver,Panasonic,ES-LV9E,パナソニック ラムダッシュ 5枚刃 ES-LV9E,,,,,false
-shaver,Panasonic,ES-LV9EX,パナソニック ラムダッシュ 5枚刃 ES-LV9EX,,,,,false
-shaver,Panasonic,ES-LV9F,パナソニック ラムダッシュ 5枚刃 ES-LV9F,,,,,false
-shaver,Panasonic,ES-LV9FX,パナソニック ラムダッシュ 5枚刃 ES-LV9FX,,,,,false
-shaver,Panasonic,ES-LV9U,パナソニック ES-LV9U,,,,,false
-shaver,Panasonic,ES-LV9V,パナソニック ES-LV9V,,,,,false
-shaver,Panasonic,ES-LV9W,パナソニック ES-LV9W,,,,,false
-shaver,Panasonic,ES-LVF6,パナソニック ES-LVF6,,,,,false
-shaver,Panasonic,ES-LVFX,パナソニック ES-LVFX,,,,,false
-shaver,Panasonic,ES-LVG8,パナソニック ES-LVG8,,,,,false
-shaver,Panasonic,ES-LVHX,パナソニック ES-LVHX,,,,,false
-shaver,Panasonic,ES-LVK8,パナソニック ES-LVK8,,,,,false
-shaver,Panasonic,ES-MT21,パナソニック ラムダッシュ 3枚刃 ES-MT21,,,,,false
-shaver,Panasonic,ES-MT22,パナソニック ラムダッシュ 3枚刃 ES-MT22,,,,,false
-shaver,Panasonic,ES-NL5B2W,パナソニック ES-NL5B2W,,,,,true
-shaver,Panasonic,ES-NL5D2W,パナソニック ES-NL5D2W,,,,,true
-shaver,Panasonic,ES-NL5F2U,パナソニック ラムダッシュ PRO 5枚刃 ES-NL5F2U,,,,,true
-shaver,Panasonic,ES-NL5H2U,パナソニック ラムダッシュ PRO 5枚刃 ES-NL5H2U,,,,,true
-shaver,Panasonic,ES-NLV5DKT,パナソニック ラムダッシュ 5枚刃 ES-NLV5DKT,,,,,false
-shaver,Panasonic,ES-NLV5X,パナソニック ES-NLV5X,,,,,false
-shaver,Panasonic,ES-NLV68,パナソニック ES-NLV68,,,,,false
-shaver,Panasonic,ES-NLV7DKT,パナソニック ラムダッシュ 5枚刃 ES-NLV7DKT,,,,,false
-shaver,Panasonic,ES-NLV7X,パナソニック ES-NLV7X,,,,,false
-shaver,Panasonic,ES-NLV98,パナソニック ES-NLV98,,,,,false
-shaver,Panasonic,ES-NP5D0U,パナソニック ラムダッシュパームイン 5枚刃 ES-NP5D0U,,,,,true
-shaver,Panasonic,ES-NP5F0U,パナソニック ラムダッシュパームイン 5枚刃 ES-NP5F0U,,,,,true
-shaver,Panasonic,ES-P330U,パナソニック ラムダッシュパームインLITEラムダッシュ 3枚刃 ES-P330U,,,,,false
-shaver,Panasonic,ES-P530U,パナソニック ラムダッシュパームイン 5枚刃 ES-P530U,,,,,true
-shaver,Panasonic,ES-P550U,パナソニック ラムダッシュパームイン 5枚刃 ES-P550U,,,,,true
-shaver,Panasonic,ES-P650U,パナソニック ラムダッシュパームインPRO 6枚刃 ES-P650U,,,,,true
-shaver,Panasonic,ES-P680U,パナソニック ラムダッシュパームインPRO 6枚刃 ES-P680U,,,,,true
-shaver,Panasonic,ES-P690U,パナソニック ラムダッシュパームインPRO 6枚刃 ES-P690U,,,,,true
-shaver,Panasonic,ES-PV3A,パナソニック ラムダッシュパームイン 5枚刃 ES-PV3A,,,,,false
-shaver,Panasonic,ES-PV6A,パナソニック ラムダッシュパームイン 5枚刃 ES-PV6A,,,,,false
-shaver,Panasonic,ES-PV70,パナソニック ラムダッシュパームイン 5枚刃 ES-PV70,,,,,false
-shaver,Panasonic,ES-PVHF,パナソニック ラムダッシュパームイン 5枚刃 ES-PVHF,,,,,false
-shaver,Panasonic,ES-RL13,パナソニック メンズシェーバー 3枚刃 ES-RL13,,,,,false
-shaver,Panasonic,ES-RL15,パナソニック メンズシェーバー 3枚刃 ES-RL15,,,,,false
-shaver,Panasonic,ES-RL32,パナソニック メンズシェーバー 3枚刃 ES-RL32,,,,,false
-shaver,Panasonic,ES-RL34,パナソニック メンズシェーバー 3枚刃 ES-RL34,,,,,false
-shaver,Panasonic,ES-RP30,パナソニック ES-RP30,,,,,false
-shaver,Panasonic,ES-RQ40,パナソニック メンズシェーバー 1枚刃 ES-RQ40,,,,,false
-shaver,Panasonic,ES-RS10,パナソニック メンズシェーバー 1枚刃 ES-RS10,,,,,false
-shaver,Panasonic,ES-RT17,パナソニック メンズシェーバー 3枚刃 ES-RT17,,,,,false
-shaver,Panasonic,ES-RT19,パナソニック メンズシェーバー 3枚刃 ES-RT19,,,,,false
-shaver,Panasonic,ES-RT1A,パナソニック メンズシェーバー 3枚刃 ES-RT1A,,,,,false
-shaver,Panasonic,ES-RT1AU,パナソニック メンズシェーバー 3枚刃 ES-RT1AU,,,,,false
-shaver,Panasonic,ES-RT20,パナソニック ES-RT20,,,,,false
-shaver,Panasonic,ES-RT26,パナソニック メンズシェーバー 3枚刃 ES-RT26,,,,,false
-shaver,Panasonic,ES-RT28,パナソニック メンズシェーバー 3枚刃 ES-RT28,,,,,false
-shaver,Panasonic,ES-RT2N,パナソニック メンズシェーバー 3枚刃 ES-RT2N,,,,,false
-shaver,Panasonic,ES-RT30,パナソニック ES-RT30,,,,,false
-shaver,Panasonic,ES-RT36,パナソニック メンズシェーバー 3枚刃 ES-RT36,,,,,false
-shaver,Panasonic,ES-RT39,パナソニック メンズシェーバー 3枚刃 ES-RT39,,,,,false
-shaver,Panasonic,ES-RT46,パナソニック メンズシェーバー 3枚刃 ES-RT46,,,,,false
-shaver,Panasonic,ES-RT48,パナソニック メンズシェーバー 3枚刃 ES-RT48,,,,,false
-shaver,Panasonic,ES-RT4AU,パナソニック メンズシェーバー 3枚刃 ES-RT4AU,,,,,false
-shaver,Panasonic,ES-RT4N,パナソニック メンズシェーバー 3枚刃 ES-RT4N,,,,,false
-shaver,Panasonic,ES-RT60,パナソニック ES-RT60,,,,,false
-shaver,Panasonic,ES-RW30,パナソニック メンズシェーバー 2枚刃 ES-RW30,,,,,false
-shaver,Panasonic,ES-SA60,パナソニック メンズシェーバー 1枚刃 ES-SA60,,,,,false
-shaver,Panasonic,ES-SF21,パナソニック ES-SF21,,,,,false
-shaver,Panasonic,ES-SF23,パナソニック ES-SF23,,,,,false
-shaver,Panasonic,ES-SL21,パナソニック メンズシェーバー 3枚刃 ES-SL21,,,,,false
-shaver,Panasonic,ES-SL41,パナソニック メンズシェーバー 3枚刃 ES-SL41,,,,,false
-shaver,Panasonic,ES-ST21,パナソニック ラムダッシュ 3枚刃 ES-ST21,,,,,false
-shaver,Panasonic,ES-ST23,パナソニック ラムダッシュ 3枚刃 ES-ST23,,,,,false
-shaver,Panasonic,ES-ST25,パナソニック ラムダッシュ 3枚刃 ES-ST25,,,,,false
-shaver,Panasonic,ES-ST27,パナソニック ラムダッシュ 3枚刃 ES-ST27,,,,,false
-shaver,Panasonic,ES-ST29,パナソニック ラムダッシュ 3枚刃 ES-ST29,,,,,false
-shaver,Panasonic,ES-ST2N,パナソニック ラムダッシュ 3枚刃 ES-ST2N,,,,,false
-shaver,Panasonic,ES-ST2P,パナソニック ラムダッシュ 3枚刃 ES-ST2P,,,,,false
-shaver,Panasonic,ES-ST2PKT,パナソニック ラムダッシュ 3枚刃 ES-ST2PKT,,,,,false
-shaver,Panasonic,ES-ST2Q,パナソニック ラムダッシュ 3枚刃 ES-ST2Q,,,,,false
-shaver,Panasonic,ES-ST2R,パナソニック ラムダッシュ 3枚刃 ES-ST2R,,,,,false
-shaver,Panasonic,ES-ST2S,パナソニック ラムダッシュ 3枚刃 ES-ST2S,,,,,false
-shaver,Panasonic,ES-ST2T,パナソニック ラムダッシュ 3枚刃 ES-ST2T,,,,,false
-shaver,Panasonic,ES-ST37,パナソニック ラムダッシュ 3枚刃 ES-ST37,,,,,false
-shaver,Panasonic,ES-ST39,パナソニック ラムダッシュ 3枚刃 ES-ST39,,,,,false
-shaver,Panasonic,ES-ST6N,パナソニック ラムダッシュ 3枚刃 ES-ST6N,,,,,false
-shaver,Panasonic,ES-ST6P,パナソニック ラムダッシュ 3枚刃 ES-ST6P,,,,,false
-shaver,Panasonic,ES-ST6Q,パナソニック ラムダッシュ 3枚刃 ES-ST6Q,,,,,false
-shaver,Panasonic,ES-ST6R,パナソニック ラムダッシュ 3枚刃 ES-ST6R,,,,,false
-shaver,Panasonic,ES-ST6S,パナソニック ラムダッシュ 3枚刃 ES-ST6S,,,,,false
-shaver,Panasonic,ES-ST6T,パナソニック ラムダッシュ 3枚刃 ES-ST6T,,,,,false
-shaver,Panasonic,ES-ST8N,パナソニック ラムダッシュ 3枚刃 ES-ST8N,,,,,false
-shaver,Panasonic,ES-ST8P,パナソニック ラムダッシュ 3枚刃 ES-ST8P,,,,,false
-shaver,Panasonic,ES-ST8Q,パナソニック ラムダッシュ 3枚刃 ES-ST8Q,,,,,false
-shaver,Panasonic,ES-ST8R,パナソニック ラムダッシュ 3枚刃 ES-ST8R,,,,,false
-shaver,Panasonic,ES-ST8S,パナソニック ラムダッシュ 3枚刃 ES-ST8S,,,,,false
-shaver,Panasonic,ES-ST8T,パナソニック ラムダッシュ 3枚刃 ES-ST8T,,,,,false
-shaver,Panasonic,ES-SV61,パナソニック ES-SV61,,,,,false
-shaver,Panasonic,ES-TLVFE,パナソニック ラムダッシュ 5枚刃 ES-TLVFE,,,,,false
-shaver,Panasonic,ES-TSTFN,パナソニック ラムダッシュ 3枚刃 ES-TSTFN,,,,,false
-shaver,Panasonic,ES-XLV9C,パナソニック ラムダッシュ 5枚刃 ES-XLV9C,,,,,false
-shaver,Panasonic,ES-YLV74,パナソニック ES-YLV74,,,,,false
-shaver,Panasonic,ES3001,パナソニック スーパーレザー ES3001,,,,,false
-shaver,Panasonic,ES3050,パナソニック スーパーレザー ES3050,,,,,false
-shaver,Panasonic,ES331,パナソニック メンズシェーバー 1枚刃 ES331,,,,,false
-shaver,Panasonic,ES332,パナソニック メンズシェーバー 1枚刃 ES332,,,,,false
-shaver,Panasonic,ES333,パナソニック メンズシェーバー 1枚刃 ES333,,,,,false
-shaver,Panasonic,ES334,パナソニック メンズシェーバー 1枚刃 ES334,,,,,false
-shaver,Panasonic,ES335,パナソニック メンズシェーバー 1枚刃 ES335,,,,,false
-shaver,Panasonic,ES336,パナソニック メンズシェーバー 1枚刃 ES336,,,,,false
-shaver,Panasonic,ES337,パナソニック メンズシェーバー 1枚刃 ES337,,,,,false
-shaver,Panasonic,ES338,パナソニック メンズシェーバー 1枚刃 ES338,,,,,false
-shaver,Panasonic,ES339,パナソニック メンズシェーバー 1枚刃 ES339,,,,,false
-shaver,Panasonic,ES353,パナソニック メンズシェーバー 1枚刃 ES353,,,,,false
-shaver,Panasonic,ES364,パナソニック メンズシェーバー 1枚刃 ES364,,,,,false
-shaver,Panasonic,ES365,パナソニック メンズシェーバー 1枚刃 ES365,,,,,false
-shaver,Panasonic,ES367,パナソニック メンズシェーバー 1枚刃 ES367,,,,,false
-shaver,Panasonic,ES3701,パナソニック スーパーレザー ES3701,,,,,false
-shaver,Panasonic,ES380,パナソニック ES380,,,,,false
-shaver,Panasonic,ES381,パナソニック ES381,,,,,false
-shaver,Panasonic,ES382,パナソニック メンズシェーバー 1枚刃 ES382,,,,,false
-shaver,Panasonic,ES383,パナソニック メンズシェーバー 1枚刃 ES383,,,,,false
-shaver,Panasonic,ES3830,パナソニック スーパーレザー ES3830,,,,,false
-shaver,Panasonic,ES3832,パナソニック スーパーレザー ES3832,,,,,false
-shaver,Panasonic,ES3832P,パナソニック スーパーレザー ES3832P,,,,,false
-shaver,Panasonic,ES385,パナソニック メンズシェーバー 1枚刃 ES385,,,,,false
-shaver,Panasonic,ES3850,パナソニック スーパーレザー ES3850,,,,,false
-shaver,Panasonic,ES386,パナソニック メンズシェーバー 1枚刃 ES386,,,,,false
-shaver,Panasonic,ES388,パナソニック メンズシェーバー 1枚刃 ES388,,,,,false
-shaver,Panasonic,ES3920DE,パナソニック スーパーレザー ES3920DE,,,,,false
-shaver,Panasonic,ES4001,パナソニック ツインエクスマイルドツイン ES4001,,,,,false
-shaver,Panasonic,ES4025,パナソニック ツインエクスマイルドツイン ES4025,,,,,false
-shaver,Panasonic,ES4033,パナソニック ツインエクスマイルドツイン ES4033,,,,,false
-shaver,Panasonic,ES4033P,パナソニック ツインエクスマイルドツイン ES4033P,,,,,false
-shaver,Panasonic,ES4035,パナソニック ツインエクスマイルドツイン ES4035,,,,,false
-shaver,Panasonic,ES4035P,パナソニック ツインエクスマイルドツイン ES4035P,,,,,false
-shaver,Panasonic,ES4501,パナソニック ツインエクスマイルドツイン ES4501,,,,,false
-shaver,Panasonic,ES4815,パナソニック ツインエクスマイルドツイン ES4815,,,,,false
-shaver,Panasonic,ES4815P,パナソニック ツインエクスマイルドツイン ES4815P,,,,,false
-shaver,Panasonic,ES4820,パナソニック ツインエクスマイルドツイン ES4820,,,,,false
-shaver,Panasonic,ES4820P,パナソニック ツインエクスマイルドツイン ES4820P,,,,,false
-shaver,Panasonic,ES4853,パナソニック ツインエクスコンパクト ES4853,,,,,false
-shaver,Panasonic,ES4853P,パナソニック ツインエクスコンパクト ES4853P,,,,,false
-shaver,Panasonic,ES4910,パナソニック ツインエクスマイルドツイン ES4910,,,,,false
-shaver,Panasonic,ES4910P,パナソニック ツインエクスマイルドツイン ES4910P,,,,,false
-shaver,Panasonic,ES4950,パナソニック ツインエクスマイルドツイン ES4950,,,,,false
-shaver,Panasonic,ES4951,パナソニック ツインエクスマイルドツイン ES4951,,,,,false
-shaver,Panasonic,ES4951P,パナソニック ツインエクスマイルドツイン ES4951P,,,,,false
-shaver,Panasonic,ES500,パナソニック スピンネット ES500,,,,,false
-shaver,Panasonic,ES501,パナソニック スピンネット ES501,,,,,false
-shaver,Panasonic,ES503,パナソニック スピンネット ES503,,,,,false
-shaver,Panasonic,ES504,パナソニック スピンネット ES504,,,,,false
-shaver,Panasonic,ES505,パナソニック スピンネット ES505,,,,,false
-shaver,Panasonic,ES511,パナソニック カードシェーバー ES511,,,,,false
-shaver,Panasonic,ES512,パナソニック カードシェーバー ES512,,,,,false
-shaver,Panasonic,ES513,パナソニック カードシェーバー ES513,,,,,false
-shaver,Panasonic,ES514,パナソニック カードシェーバー ES514,,,,,false
-shaver,Panasonic,ES515,パナソニック カードシェーバー ES515,,,,,false
-shaver,Panasonic,ES516,パナソニック カードシェーバー ES516,,,,,false
-shaver,Panasonic,ES517,パナソニック カードシェーバー ES517,,,,,false
-shaver,Panasonic,ES518,パナソニック カードシェーバー ES518,,,,,false
-shaver,Panasonic,ES519,パナソニック カードシェーバー ES519,,,,,false
-shaver,Panasonic,ES521,パナソニック スピンネット ES521,,,,,false
-shaver,Panasonic,ES522,パナソニック スピンネット ES522,,,,,false
-shaver,Panasonic,ES551,パナソニック スピンネット ES551,,,,,false
-shaver,Panasonic,ES552,パナソニック スピンネット ES552,,,,,false
-shaver,Panasonic,ES553,パナソニック スピンネット ES553,,,,,false
-shaver,Panasonic,ES561,パナソニック スピンネット ES561,,,,,false
-shaver,Panasonic,ES565,パナソニック スピンネット ES565,,,,,false
-shaver,Panasonic,ES567,パナソニック スピンネット ES567,,,,,false
-shaver,Panasonic,ES568,パナソニック スピンネット ES568,,,,,false
-shaver,Panasonic,ES569,パナソニック スピンネット ES569,,,,,false
-shaver,Panasonic,ES570,パナソニック スピンネット ES570,,,,,false
-shaver,Panasonic,ES575,パナソニック スピンネット ES575,,,,,false
-shaver,Panasonic,ES601,パナソニック スピンネット ES601,,,,,false
-shaver,Panasonic,ES6013,パナソニック システムスムーサーライト ES6013,,,,,false
-shaver,Panasonic,ES6013P,パナソニック システムスムーサーライト ES6013P,,,,,false
-shaver,Panasonic,ES6015,パナソニック システムスムーサーライト ES6015,,,,,false
-shaver,Panasonic,ES6015P,パナソニック システムスムーサーライト ES6015P,,,,,false
-shaver,Panasonic,ES602,パナソニック スピンネット ES602,,,,,false
-shaver,Panasonic,ES603,パナソニック スピンネット ES603,,,,,false
-shaver,Panasonic,ES605,パナソニック スピンネット ES605,,,,,false
-shaver,Panasonic,ES606,パナソニック スピンネット ES606,,,,,false
-shaver,Panasonic,ES607,パナソニック スピンネット ES607,,,,,false
-shaver,Panasonic,ES611,パナソニック スピンネット ES611,,,,,false
-shaver,Panasonic,ES612,パナソニック スピンネット ES612,,,,,false
-shaver,Panasonic,ES620,パナソニック スピンネット ES620,,,,,false
-shaver,Panasonic,ES626,パナソニック スピンネット ES626,,,,,false
-shaver,Panasonic,ES627,パナソニック スピンネット ES627,,,,,false
-shaver,Panasonic,ES630,パナソニック スピンネット ES630,,,,,false
-shaver,Panasonic,ES631,パナソニック スピンネット ES631,,,,,false
-shaver,Panasonic,ES635,パナソニック スピンネット ES635,,,,,false
-shaver,Panasonic,ES641,パナソニック スピンネット ES641,,,,,false
-shaver,Panasonic,ES643,パナソニック スピンネット ES643,,,,,false
-shaver,Panasonic,ES6500,パナソニック スピンネット ES6500,,,,,false
-shaver,Panasonic,ES6500P,パナソニック スピンネット ES6500P,,,,,false
-shaver,Panasonic,ES651,パナソニック スピンネット ES651,,,,,false
-shaver,Panasonic,ES6510,パナソニック スピンネット ES6510,,,,,false
-shaver,Panasonic,ES6510P,パナソニック スピンネット ES6510P,,,,,false
-shaver,Panasonic,ES652,パナソニック スピンネット ES652,,,,,false
-shaver,Panasonic,ES653,パナソニック スピンネット ES653,,,,,false
-shaver,Panasonic,ES655,パナソニック スピンネット ES655,,,,,false
-shaver,Panasonic,ES669,パナソニック スピンネット ES669,,,,,false
-shaver,Panasonic,ES670,パナソニック スピンネット ES670,,,,,false
-shaver,Panasonic,ES671,パナソニック スピンネット ES671,,,,,false
-shaver,Panasonic,ES673,パナソニック スピンネット ES673,,,,,false
-shaver,Panasonic,ES674,パナソニック スピンネット ES674,,,,,false
-shaver,Panasonic,ES675,パナソニック スピンネット ES675,,,,,false
-shaver,Panasonic,ES676,パナソニック スピンネット ES676,,,,,false
-shaver,Panasonic,ES677,パナソニック スピンネット ES677,,,,,false
-shaver,Panasonic,ES678,パナソニック スピンネット ES678,,,,,false
-shaver,Panasonic,ES679,パナソニック スピンネット ES679,,,,,false
-shaver,Panasonic,ES6801,パナソニック スピンネット ES6801,,,,,false
-shaver,Panasonic,ES6801P,パナソニック スピンネット ES6801P,,,,,false
-shaver,Panasonic,ES683,パナソニック スピンネット ES683,,,,,false
-shaver,Panasonic,ES685,パナソニック スピンネット ES685,,,,,false
-shaver,Panasonic,ES686,パナソニック スピンネット ES686,,,,,false
-shaver,Panasonic,ES688,パナソニック スピンネット ES688,,,,,false
-shaver,Panasonic,ES689,パナソニック スピンネット ES689,,,,,false
-shaver,Panasonic,ES690,パナソニック スピンネット ES690,,,,,false
-shaver,Panasonic,ES691,パナソニック スピンネット ES691,,,,,false
-shaver,Panasonic,ES692,パナソニック スピンネット ES692,,,,,false
-shaver,Panasonic,ES693,パナソニック スピンネット ES693,,,,,false
-shaver,Panasonic,ES694,パナソニック スピンネット ES694,,,,,false
-shaver,Panasonic,ES695,パナソニック スピンネット ES695,,,,,false
-shaver,Panasonic,ES696,パナソニック スピンネット ES696,,,,,false
-shaver,Panasonic,ES697,パナソニック スピンネット ES697,,,,,false
-shaver,Panasonic,ES699,パナソニック スピンネット ES699,,,,,false
-shaver,Panasonic,ES7043,パナソニック システムスムーサー ES7043,,,,,false
-shaver,Panasonic,ES7045,パナソニック システムスムーサー ES7045,,,,,false
-shaver,Panasonic,ES7046,パナソニック システムスムーサー ES7046,,,,,false
-shaver,Panasonic,ES7110,パナソニック システムスムーサー ES7110,,,,,false
-shaver,Panasonic,ES7110P,パナソニック システムスムーサー ES7110P,,,,,false
-shaver,Panasonic,ES7111,パナソニック システムスムーサー ES7111,,,,,false
-shaver,Panasonic,ES7111P,パナソニック システムスムーサー ES7111P,,,,,false
-shaver,Panasonic,ES7115,パナソニック システムスムーサー ES7115,,,,,false
-shaver,Panasonic,ES7115P,パナソニック システムスムーサー ES7115P,,,,,false
-shaver,Panasonic,ES721,パナソニック ツインエクスツイントラベルツインダム ES721,,,,,false
-shaver,Panasonic,ES722,パナソニック ツインエクスツイントラベルツインダム ES722,,,,,false
-shaver,Panasonic,ES725,パナソニック ツインエクスツイントラベルツインダム ES725,,,,,false
-shaver,Panasonic,ES727,パナソニック ツインエクスツイントラベルツインダム ES727,,,,,false
-shaver,Panasonic,ES729,パナソニック ツインエクスツイントラベルツインダム ES729,,,,,false
-shaver,Panasonic,ES731,パナソニック ツインエクスツイントラベルツインダム ES731,,,,,false
-shaver,Panasonic,ES732,パナソニック ツインエクスツイントラベルツインダム ES732,,,,,false
-shaver,Panasonic,ES733,パナソニック ツインエクスツイントラベルツインダム ES733,,,,,false
-shaver,Panasonic,ES734,パナソニック ツインエクスツイントラベルツインダム ES734,,,,,false
-shaver,Panasonic,ES754,パナソニック ツインエクスツイントラベルツインダム ES754,,,,,false
-shaver,Panasonic,ES755,パナソニック ツインエクスツイントラベルツインダム ES755,,,,,false
-shaver,Panasonic,ES7911,パナソニック システムスムーサー ES7911,,,,,false
-shaver,Panasonic,ES7912,パナソニック システムスムーサー ES7912,,,,,false
-shaver,Panasonic,ES7912P,パナソニック システムスムーサー ES7912P,,,,,false
-shaver,Panasonic,ES7961,パナソニック システムスムーサー ES7961,,,,,false
-shaver,Panasonic,ES800,パナソニック スーパーレザー ES800,,,,,false
-shaver,Panasonic,ES8001,パナソニック リニアスムーサー3Dリニアスムーサー ES8001,,,,,false
-shaver,Panasonic,ES8003,パナソニック リニアスムーサー3Dリニアスムーサー ES8003,,,,,false
-shaver,Panasonic,ES802,パナソニック ES802,,,,,false
-shaver,Panasonic,ES803,パナソニック ES803,,,,,false
-shaver,Panasonic,ES8045,パナソニック ES8045,,,,,false
-shaver,Panasonic,ES8046,パナソニック ES8046,,,,,false
-shaver,Panasonic,ES805,パナソニック ツインエクストラベル ES805,,,,,false
-shaver,Panasonic,ES8085,パナソニック ES8085,,,,,false
-shaver,Panasonic,ES8086,パナソニック ES8086,,,,,false
-shaver,Panasonic,ES8088,パナソニック ES8088,,,,,false
-shaver,Panasonic,ES8092,パナソニック ラムダッシュ 3枚刃 ES8092,,,,,false
-shaver,Panasonic,ES8093,パナソニック ラムダッシュ 3枚刃 ES8093,,,,,false
-shaver,Panasonic,ES810,パナソニック スピンネット ES810,,,,,false
-shaver,Panasonic,ES8111,パナソニック ES8111,,,,,false
-shaver,Panasonic,ES8111P,パナソニック ES8111P,,,,,false
-shaver,Panasonic,ES8115,パナソニック ES8115,,,,,false
-shaver,Panasonic,ES8115P,パナソニック ES8115P,,,,,false
-shaver,Panasonic,ES8119,パナソニック ES8119,,,,,false
-shaver,Panasonic,ES8119P,パナソニック ES8119P,,,,,false
-shaver,Panasonic,ES815,パナソニック ES815,,,,,false
-shaver,Panasonic,ES8153,パナソニック ラムダッシュ 3枚刃 ES8153,,,,,false
-shaver,Panasonic,ES8154,パナソニック ラムダッシュ 3枚刃 ES8154,,,,,false
-shaver,Panasonic,ES8155,パナソニック ラムダッシュ 3枚刃 ES8155,,,,,false
-shaver,Panasonic,ES8156,パナソニック ラムダッシュ 3枚刃 ES8156,,,,,false
-shaver,Panasonic,ES8171,パナソニック ES8171,,,,,false
-shaver,Panasonic,ES8175,パナソニック ES8175,,,,,false
-shaver,Panasonic,ES8176,パナソニック ES8176,,,,,false
-shaver,Panasonic,ES818,パナソニック ES818,,,,,false
-shaver,Panasonic,ES8191,パナソニック ES8191,,,,,false
-shaver,Panasonic,ES8195,パナソニック ES8195,,,,,false
-shaver,Panasonic,ES8196,パナソニック ES8196,,,,,false
-shaver,Panasonic,ES820,パナソニック スーパーレザー ES820,,,,,false
-shaver,Panasonic,ES8232,パナソニック ラムダッシュ 3枚刃 ES8232,,,,,false
-shaver,Panasonic,ES8232P,パナソニック ラムダッシュ 3枚刃 ES8232P,,,,,false
-shaver,Panasonic,ES8237,パナソニック ラムダッシュ 3枚刃 ES8237,,,,,false
-shaver,Panasonic,ES8238,パナソニック ラムダッシュ 3枚刃 ES8238,,,,,false
-shaver,Panasonic,ES8238P,パナソニック ラムダッシュ 3枚刃 ES8238P,,,,,false
-shaver,Panasonic,ES8251,パナソニック ラムダッシュ 4枚刃 ES8251,,,,,false
-shaver,Panasonic,ES8255,パナソニック ラムダッシュ 4枚刃 ES8255,,,,,false
-shaver,Panasonic,ES8258,パナソニック ラムダッシュ 4枚刃 ES8258,,,,,false
-shaver,Panasonic,ES8259,パナソニック ES8259,,,,,false
-shaver,Panasonic,ES826,パナソニック スーパーレザー ES826,,,,,false
-shaver,Panasonic,ES841,パナソニック ES841,,,,,false
-shaver,Panasonic,ES843,パナソニック ES843,,,,,false
-shaver,Panasonic,ES845,パナソニック ES845,,,,,false
-shaver,Panasonic,ES855,パナソニック スーパーレザー ES855,,,,,false
-shaver,Panasonic,ES860,パナソニック スーパーレザー ES860,,,,,false
-shaver,Panasonic,ES870,パナソニック スーパーレザー ES870,,,,,false
-shaver,Panasonic,ES875,パナソニック ES875,,,,,false
-shaver,Panasonic,ES8801,パナソニック ES8801,,,,,false
-shaver,Panasonic,ES8801P,パナソニック ES8801P,,,,,false
-shaver,Panasonic,ES8815,パナソニック ES8815,,,,,false
-shaver,Panasonic,ES8815P,パナソニック ES8815P,,,,,false
-shaver,Panasonic,ES885,パナソニック スーパーレザー ES885,,,,,false
-shaver,Panasonic,ES893,パナソニック ES893,,,,,false
-shaver,Panasonic,ES894,パナソニック ES894,,,,,false
-shaver,Panasonic,ES895,パナソニック スーパーレザー ES895,,,,,false
-shaver,Panasonic,ES8952,パナソニック ES8952,,,,,false
-shaver,Panasonic,ES8953,パナソニック ES8953,,,,,false
-shaver,Panasonic,ES8954,パナソニック ES8954,,,,,false
-shaver,Panasonic,ES8954P,パナソニック ES8954P,,,,,false
-shaver,Panasonic,ES8961,パナソニック ES8961,,,,,false
-shaver,Panasonic,ES8973,パナソニック ラムダッシュ 3枚刃 ES8973,,,,,false
-shaver,Panasonic,ES8990,パナソニック ラムダッシュ 3枚刃 ES8990,,,,,false
-shaver,Panasonic,ES8991,パナソニック ラムダッシュ 3枚刃 ES8991,,,,,false
-shaver,Panasonic,ES8992,パナソニック ES8992,,,,,false
-shaver,Panasonic,ES8993,パナソニック ES8993,,,,,false
-shaver,Panasonic,EX7043,パナソニック システムスムーサー EX7043,,,,,false
+category_slug,brand,model_number,name,release_year,image_url,official_url,description,is_new_model,has_variants
+shaver,Panasonic,ES-AST2A,パナソニック ES-AST2A,,,,,false,
+shaver,Panasonic,ES-CLS5A,パナソニック ラムダッシュ PRO 6枚刃 ES-CLS5A,,,,,false,
+shaver,Panasonic,ES-CLS9AX,パナソニック ラムダッシュ PRO 6枚刃 ES-CLS9AX,,,,,false,
+shaver,Panasonic,ES-CLS9N,パナソニック ラムダッシュ PRO 6枚刃 ES-CLS9N,,,,,false,
+shaver,Panasonic,ES-CLT2,パナソニック ES-CLT2,,,,,false,
+shaver,Panasonic,ES-CLT3E1,パナソニック ES-CLT3E1,,,,,false,
+shaver,Panasonic,ES-CLT7E1,パナソニック ES-CLT7E1,,,,,false,
+shaver,Panasonic,ES-CLV56,パナソニック ES-CLV56,,,,,false,
+shaver,Panasonic,ES-CLV5A,パナソニック ES-CLV5A,,,,,false,
+shaver,Panasonic,ES-CLV5B,パナソニック ES-CLV5B,,,,,false,
+shaver,Panasonic,ES-CLV5C,パナソニック ラムダッシュ 5枚刃 ES-CLV5C,,,,,false,
+shaver,Panasonic,ES-CLV5D,パナソニック ラムダッシュ 5枚刃 ES-CLV5D,,,,,false,
+shaver,Panasonic,ES-CLV5E,パナソニック ラムダッシュ 5枚刃 ES-CLV5E,,,,,false,
+shaver,Panasonic,ES-CLV5F,パナソニック ラムダッシュ 5枚刃 ES-CLV5F,,,,,false,
+shaver,Panasonic,ES-CLV5G,パナソニック ES-CLV5G,,,,,false,
+shaver,Panasonic,ES-CLV5T,パナソニック ラムダッシュ 5枚刃 ES-CLV5T,,,,,false,
+shaver,Panasonic,ES-CLV5U,パナソニック ES-CLV5U,,,,,false,
+shaver,Panasonic,ES-CLV76,パナソニック ES-CLV76,,,,,false,
+shaver,Panasonic,ES-CLV7A,パナソニック ES-CLV7A,,,,,false,
+shaver,Panasonic,ES-CLV7B,パナソニック ES-CLV7B,,,,,false,
+shaver,Panasonic,ES-CLV7C,パナソニック ラムダッシュ 5枚刃 ES-CLV7C,,,,,false,
+shaver,Panasonic,ES-CLV7D,パナソニック ラムダッシュ 5枚刃 ES-CLV7D,,,,,false,
+shaver,Panasonic,ES-CLV7E,パナソニック ラムダッシュ 5枚刃 ES-CLV7E,,,,,false,
+shaver,Panasonic,ES-CLV7F,パナソニック ラムダッシュ 5枚刃 ES-CLV7F,,,,,false,
+shaver,Panasonic,ES-CLV7G,パナソニック ES-CLV7G,,,,,false,
+shaver,Panasonic,ES-CLV7T,パナソニック ラムダッシュ 5枚刃 ES-CLV7T,,,,,false,
+shaver,Panasonic,ES-CLV7U,パナソニック ES-CLV7U,,,,,false,
+shaver,Panasonic,ES-CLV86,パナソニック ES-CLV86,,,,,false,
+shaver,Panasonic,ES-CLV8A,パナソニック ES-CLV8A,,,,,false,
+shaver,Panasonic,ES-CLV8B,パナソニック ES-CLV8B,,,,,false,
+shaver,Panasonic,ES-CLV8C,パナソニック ラムダッシュ 5枚刃 ES-CLV8C,,,,,false,
+shaver,Panasonic,ES-CLV8D,パナソニック ラムダッシュ 5枚刃 ES-CLV8D,,,,,false,
+shaver,Panasonic,ES-CLV8E,パナソニック ラムダッシュ 5枚刃 ES-CLV8E,,,,,false,
+shaver,Panasonic,ES-CLV96,パナソニック ES-CLV96,,,,,false,
+shaver,Panasonic,ES-CLV9A,パナソニック ES-CLV9A,,,,,false,
+shaver,Panasonic,ES-CLV9B,パナソニック ES-CLV9B,,,,,false,
+shaver,Panasonic,ES-CLV9C,パナソニック ラムダッシュ 5枚刃 ES-CLV9C,,,,,false,
+shaver,Panasonic,ES-CLV9CX,パナソニック ラムダッシュ 5枚刃 ES-CLV9CX,,,,,false,
+shaver,Panasonic,ES-CLV9D,パナソニック ラムダッシュ 5枚刃 ES-CLV9D,,,,,false,
+shaver,Panasonic,ES-CLV9DX,パナソニック ラムダッシュ 5枚刃 ES-CLV9DX,,,,,false,
+shaver,Panasonic,ES-CLV9E,パナソニック ラムダッシュ 5枚刃 ES-CLV9E,,,,,false,
+shaver,Panasonic,ES-CLV9EX,パナソニック ラムダッシュ 5枚刃 ES-CLV9EX,,,,,false,
+shaver,Panasonic,ES-CLV9F,パナソニック ラムダッシュ 5枚刃 ES-CLV9F,,,,,false,
+shaver,Panasonic,ES-CLV9FX,パナソニック ラムダッシュ 5枚刃 ES-CLV9FX,,,,,false,
+shaver,Panasonic,ES-CLV9U,パナソニック ES-CLV9U,,,,,false,
+shaver,Panasonic,ES-CST2Q,パナソニック ES-CST2Q,,,,,false,
+shaver,Panasonic,ES-CST2R,パナソニック ES-CST2R,,,,,false,
+shaver,Panasonic,ES-CST2S,パナソニック ES-CST2S,,,,,false,
+shaver,Panasonic,ES-CST2T,パナソニック ES-CST2T,,,,,false,
+shaver,Panasonic,ES-CST6Q,パナソニック ES-CST6Q,,,,,false,
+shaver,Panasonic,ES-CST6R,パナソニック ES-CST6R,,,,,false,
+shaver,Panasonic,ES-CST6S,パナソニック ES-CST6S,,,,,false,
+shaver,Panasonic,ES-CST6T,パナソニック ES-CST6T,,,,,false,
+shaver,Panasonic,ES-CST8Q,パナソニック ES-CST8Q,,,,,false,
+shaver,Panasonic,ES-CST8R,パナソニック ES-CST8R,,,,,false,
+shaver,Panasonic,ES-CST8S,パナソニック ES-CST8S,,,,,false,
+shaver,Panasonic,ES-CST8T,パナソニック ES-CST8T,,,,,false,
+shaver,Panasonic,ES-CSV67,パナソニック ES-CSV67,,,,,false,
+shaver,Panasonic,ES-CSV6N,パナソニック ES-CSV6N,,,,,false,
+shaver,Panasonic,ES-CSV6P,パナソニック ES-CSV6P,,,,,false,
+shaver,Panasonic,ES-CSV6Q,パナソニック ラムダッシュ 5枚刃 ES-CSV6Q,,,,,false,
+shaver,Panasonic,ES-CSV6R,パナソニック ラムダッシュ 5枚刃 ES-CSV6R,,,,,false,
+shaver,Panasonic,ES-CSV6S,パナソニック ラムダッシュ 5枚刃 ES-CSV6S,,,,,false,
+shaver,Panasonic,ES-CT20,パナソニック ES-CT20,,,,,false,
+shaver,Panasonic,ES-CV70,パナソニック ラムダッシュ 5枚刃 ES-CV70,,,,,false,
+shaver,Panasonic,ES-ELT4A,パナソニック ラムダッシュ 3枚刃 ES-ELT4A,,,,,false,
+shaver,Panasonic,ES-ELT4AE3,パナソニック ラムダッシュ 3枚刃 ES-ELT4AE3,,,,,false,
+shaver,Panasonic,ES-ELV5,パナソニック ES-ELV5,,,,,false,
+shaver,Panasonic,ES-ELV5B,パナソニック ES-ELV5B,,,,,false,
+shaver,Panasonic,ES-ELV7,パナソニック ES-ELV7,,,,,false,
+shaver,Panasonic,ES-ELV76,パナソニック ES-ELV76,,,,,false,
+shaver,Panasonic,ES-ELV76E2,パナソニック ES-ELV76E2,,,,,false,
+shaver,Panasonic,ES-ELV7A,パナソニック ES-ELV7A,,,,,false,
+shaver,Panasonic,ES-ELV7AE3,パナソニック ES-ELV7AE3,,,,,false,
+shaver,Panasonic,ES-ELV7C,パナソニック ラムダッシュ 5枚刃 ES-ELV7C,,,,,false,
+shaver,Panasonic,ES-ELV7D,パナソニック ラムダッシュ 5枚刃 ES-ELV7D,,,,,false,
+shaver,Panasonic,ES-ELV7E,パナソニック ラムダッシュ 5枚刃 ES-ELV7E,,,,,false,
+shaver,Panasonic,ES-ELV7E1,パナソニック ES-ELV7E1,,,,,false,
+shaver,Panasonic,ES-ELV7T,パナソニック ラムダッシュ 5枚刃 ES-ELV7T,,,,,false,
+shaver,Panasonic,ES-ELV8,パナソニック ES-ELV8,,,,,false,
+shaver,Panasonic,ES-ELV9,パナソニック ES-ELV9,,,,,false,
+shaver,Panasonic,ES-ERT26E2,パナソニック メンズシェーバー 3枚刃 ES-ERT26E2,,,,,false,
+shaver,Panasonic,ES-ERT28,パナソニック メンズシェーバー 3枚刃 ES-ERT28,,,,,false,
+shaver,Panasonic,ES-FSV6,パナソニック ES-FSV6,,,,,false,
+shaver,Panasonic,ES-GA21,パナソニック ES-GA21,,,,,false,
+shaver,Panasonic,ES-GA25,パナソニック ES-GA25,,,,,false,
+shaver,Panasonic,ES-KS30,パナソニック スピンネット ES-KS30,,,,,false,
+shaver,Panasonic,ES-KSF2D,パナソニック ES-KSF2D,,,,,false,
+shaver,Panasonic,ES-L320D,パナソニック ES-L320D,,,,,false,
+shaver,Panasonic,ES-L320W,パナソニック ES-L320W,,,,,false,
+shaver,Panasonic,ES-L321D,パナソニック ES-L321D,,,,,false,
+shaver,Panasonic,ES-L321W,パナソニック ES-L321W,,,,,false,
+shaver,Panasonic,ES-L322D,パナソニック ES-L322D,,,,,true,
+shaver,Panasonic,ES-L322W,パナソニック ES-L322W,,,,,true,
+shaver,Panasonic,ES-L340D,パナソニック ES-L340D,,,,,false,
+shaver,Panasonic,ES-L340W,パナソニック ES-L340W,,,,,false,
+shaver,Panasonic,ES-L341D,パナソニック ES-L341D,,,,,false,
+shaver,Panasonic,ES-L341W,パナソニック ES-L341W,,,,,false,
+shaver,Panasonic,ES-L342D,パナソニック ES-L342D,,,,,true,
+shaver,Panasonic,ES-L342W,パナソニック ES-L342W,,,,,true,
+shaver,Panasonic,ES-L360D,パナソニック ラムダッシュ 3枚刃 ES-L360D,,,,,false,
+shaver,Panasonic,ES-L360W,パナソニック ラムダッシュ 3枚刃 ES-L360W,,,,,false,
+shaver,Panasonic,ES-L361D,パナソニック ラムダッシュパームインLITEラムダッシュ 3枚刃 ES-L361D,,,,,false,
+shaver,Panasonic,ES-L361W,パナソニック ラムダッシュパームインLITEラムダッシュ 3枚刃 ES-L361W,,,,,false,
+shaver,Panasonic,ES-L362D,パナソニック ラムダッシュパームインLITEラムダッシュ 3枚刃 ES-L362D,,,,,true,
+shaver,Panasonic,ES-L362W,パナソニック ラムダッシュパームインLITEラムダッシュ 3枚刃 ES-L362W,,,,,true,
+shaver,Panasonic,ES-L380D,パナソニック ラムダッシュ 3枚刃 ES-L380D,,,,,false,
+shaver,Panasonic,ES-L380W,パナソニック ラムダッシュ 3枚刃 ES-L380W,,,,,false,
+shaver,Panasonic,ES-L381W,パナソニック ラムダッシュパームインLITEラムダッシュ 3枚刃 ES-L381W,,,,,false,
+shaver,Panasonic,ES-L382W,パナソニック ラムダッシュパームインLITEラムダッシュ 3枚刃 ES-L382W,,,,,true,
+shaver,Panasonic,ES-L512W,パナソニック ES-L512W,,,,,true,
+shaver,Panasonic,ES-L532W,パナソニック ES-L532W,,,,,true,
+shaver,Panasonic,ES-L550D,パナソニック ES-L550D,,,,,false,
+shaver,Panasonic,ES-L550U,パナソニック ES-L550U,,,,,false,
+shaver,Panasonic,ES-L551D,パナソニック ES-L551D,,,,,false,
+shaver,Panasonic,ES-L551U,パナソニック ES-L551U,,,,,false,
+shaver,Panasonic,ES-L552D,パナソニック ラムダッシュ PRO 5枚刃 ES-L552D,,,,,true,
+shaver,Panasonic,ES-L552U,パナソニック ラムダッシュ PRO 5枚刃 ES-L552U,,,,,true,
+shaver,Panasonic,ES-L570D,パナソニック ES-L570D,,,,,false,
+shaver,Panasonic,ES-L570W,パナソニック ES-L570W,,,,,false,
+shaver,Panasonic,ES-L571D,パナソニック ES-L571D,,,,,false,
+shaver,Panasonic,ES-L571U,パナソニック ES-L571U,,,,,false,
+shaver,Panasonic,ES-L572D,パナソニック ラムダッシュ PRO 5枚刃 ES-L572D,,,,,true,
+shaver,Panasonic,ES-L572U,パナソニック ラムダッシュ PRO 5枚刃 ES-L572U,,,,,true,
+shaver,Panasonic,ES-L580U,パナソニック ES-L580U,,,,,false,
+shaver,Panasonic,ES-L650D,パナソニック ラムダッシュ PRO 6枚刃 ES-L650D,,,,,false,
+shaver,Panasonic,ES-L650U,パナソニック ラムダッシュ PRO 6枚刃 ES-L650U,,,,,false,
+shaver,Panasonic,ES-L670U,パナソニック ラムダッシュ PRO 6枚刃 ES-L670U,,,,,false,
+shaver,Panasonic,ES-L690U,パナソニック ラムダッシュ PRO 6枚刃 ES-L690U,,,,,false,
+shaver,Panasonic,ES-LA10,パナソニック ラムダッシュ 4枚刃 ES-LA10,,,,,false,
+shaver,Panasonic,ES-LA12,パナソニック ES-LA12,,,,,false,
+shaver,Panasonic,ES-LA30,パナソニック ラムダッシュ 4枚刃 ES-LA30,,,,,false,
+shaver,Panasonic,ES-LA50,パナソニック ラムダッシュ 4枚刃 ES-LA50,,,,,false,
+shaver,Panasonic,ES-LA52,パナソニック ES-LA52,,,,,false,
+shaver,Panasonic,ES-LA54,パナソニック ES-LA54,,,,,false,
+shaver,Panasonic,ES-LA70,パナソニック ES-LA70,,,,,false,
+shaver,Panasonic,ES-LA72,パナソニック ES-LA72,,,,,false,
+shaver,Panasonic,ES-LA74,パナソニック ES-LA74,,,,,false,
+shaver,Panasonic,ES-LA82,パナソニック ES-LA82,,,,,false,
+shaver,Panasonic,ES-LA84,パナソニック ES-LA84,,,,,false,
+shaver,Panasonic,ES-LA90,パナソニック ES-LA90,,,,,false,
+shaver,Panasonic,ES-LA92,パナソニック ES-LA92,,,,,false,
+shaver,Panasonic,ES-LA94,パナソニック ES-LA94,,,,,false,
+shaver,Panasonic,ES-LC20,パナソニック ES-LC20,,,,,false,
+shaver,Panasonic,ES-LC60,パナソニック ラムダッシュ 3枚刃 ES-LC60,,,,,false,
+shaver,Panasonic,ES-LF30,パナソニック ES-LF30,,,,,false,
+shaver,Panasonic,ES-LF70,パナソニック ES-LF70,,,,,false,
+shaver,Panasonic,ES-LS5A,パナソニック ラムダッシュ PRO 6枚刃 ES-LS5A,,,,,false,
+shaver,Panasonic,ES-LS5B,パナソニック ラムダッシュ PRO 6枚刃 ES-LS5B,,,,,false,
+shaver,Panasonic,ES-LS5C,パナソニック ラムダッシュ PRO 6枚刃 ES-LS5C,,,,,false,
+shaver,Panasonic,ES-LS5P,パナソニック ラムダッシュ PRO 6枚刃 ES-LS5P,,,,,false,
+shaver,Panasonic,ES-LS5Q,パナソニック ラムダッシュ PRO 6枚刃 ES-LS5Q,,,,,false,
+shaver,Panasonic,ES-LS9AX,パナソニック ラムダッシュ PRO 6枚刃 ES-LS9AX,,,,,false,
+shaver,Panasonic,ES-LS9BX,パナソニック ラムダッシュ PRO 6枚刃 ES-LS9BX,,,,,false,
+shaver,Panasonic,ES-LS9CX,パナソニック ラムダッシュ PRO 6枚刃 ES-LS9CX,,,,,false,
+shaver,Panasonic,ES-LS9N,パナソニック ラムダッシュ PRO 6枚刃 ES-LS9N,,,,,false,
+shaver,Panasonic,ES-LS9P,パナソニック ラムダッシュ PRO 6枚刃 ES-LS9P,,,,,false,
+shaver,Panasonic,ES-LS9Q,パナソニック ラムダッシュ PRO 6枚刃 ES-LS9Q,,,,,false,
+shaver,Panasonic,ES-LT20,パナソニック ラムダッシュ 3枚刃 ES-LT20,,,,,false,
+shaver,Panasonic,ES-LT22,パナソニック ラムダッシュ 3枚刃 ES-LT22,,,,,false,
+shaver,Panasonic,ES-LT2A,パナソニック ラムダッシュ 3枚刃 ES-LT2A,,,,,false,
+shaver,Panasonic,ES-LT2B,パナソニック ES-LT2B,,,,,false,
+shaver,Panasonic,ES-LT2C,パナソニック ES-LT2C,,,,,false,
+shaver,Panasonic,ES-LT2P,パナソニック ES-LT2P,,,,,false,
+shaver,Panasonic,ES-LT2Q,パナソニック ES-LT2Q,,,,,false,
+shaver,Panasonic,ES-LT30,パナソニック ラムダッシュ 3枚刃 ES-LT30,,,,,false,
+shaver,Panasonic,ES-LT4B,パナソニック ES-LT4B,,,,,false,
+shaver,Panasonic,ES-LT4C,パナソニック ES-LT4C,,,,,false,
+shaver,Panasonic,ES-LT4P,パナソニック ES-LT4P,,,,,false,
+shaver,Panasonic,ES-LT4Q,パナソニック ES-LT4Q,,,,,false,
+shaver,Panasonic,ES-LT50,パナソニック ラムダッシュ 3枚刃 ES-LT50,,,,,false,
+shaver,Panasonic,ES-LT52,パナソニック ラムダッシュ 3枚刃 ES-LT52,,,,,false,
+shaver,Panasonic,ES-LT5A,パナソニック ラムダッシュ 3枚刃 ES-LT5A,,,,,false,
+shaver,Panasonic,ES-LT6B,パナソニック ラムダッシュ 3枚刃 ES-LT6B,,,,,false,
+shaver,Panasonic,ES-LT6C,パナソニック ラムダッシュ 3枚刃 ES-LT6C,,,,,false,
+shaver,Panasonic,ES-LT6P,パナソニック ラムダッシュ 3枚刃 ES-LT6P,,,,,false,
+shaver,Panasonic,ES-LT6Q,パナソニック ラムダッシュ 3枚刃 ES-LT6Q,,,,,false,
+shaver,Panasonic,ES-LT70,パナソニック ラムダッシュ 3枚刃 ES-LT70,,,,,false,
+shaver,Panasonic,ES-LT72,パナソニック ラムダッシュ 3枚刃 ES-LT72,,,,,false,
+shaver,Panasonic,ES-LT7A,パナソニック ラムダッシュ 3枚刃 ES-LT7A,,,,,false,
+shaver,Panasonic,ES-LT8A,パナソニック ラムダッシュ 3枚刃 ES-LT8A,,,,,false,
+shaver,Panasonic,ES-LT8B,パナソニック ラムダッシュ 3枚刃 ES-LT8B,,,,,false,
+shaver,Panasonic,ES-LT8C,パナソニック ラムダッシュ 3枚刃 ES-LT8C,,,,,false,
+shaver,Panasonic,ES-LT8P,パナソニック ラムダッシュ 3枚刃 ES-LT8P,,,,,false,
+shaver,Panasonic,ES-LT8Q,パナソニック ラムダッシュ 3枚刃 ES-LT8Q,,,,,false,
+shaver,Panasonic,ES-LV50,パナソニック ES-LV50,,,,,false,
+shaver,Panasonic,ES-LV52,パナソニック ES-LV52,,,,,false,
+shaver,Panasonic,ES-LV54,パナソニック ES-LV54,,,,,false,
+shaver,Panasonic,ES-LV56,パナソニック ES-LV56,,,,,false,
+shaver,Panasonic,ES-LV5A,パナソニック ES-LV5A,,,,,false,
+shaver,Panasonic,ES-LV5B,パナソニック ES-LV5B,,,,,false,
+shaver,Panasonic,ES-LV5C,パナソニック ラムダッシュ 5枚刃 ES-LV5C,,,,,false,
+shaver,Panasonic,ES-LV5D,パナソニック ラムダッシュ 5枚刃 ES-LV5D,,,,,false,
+shaver,Panasonic,ES-LV5E,パナソニック ラムダッシュ 5枚刃 ES-LV5E,,,,,false,
+shaver,Panasonic,ES-LV5F,パナソニック ラムダッシュ 5枚刃 ES-LV5F,,,,,false,
+shaver,Panasonic,ES-LV5G,パナソニック ES-LV5G,,,,,false,
+shaver,Panasonic,ES-LV5H,パナソニック ES-LV5H,,,,,false,
+shaver,Panasonic,ES-LV5J,パナソニック ES-LV5J,,,,,false,
+shaver,Panasonic,ES-LV5T,パナソニック ラムダッシュ 5枚刃 ES-LV5T,,,,,false,
+shaver,Panasonic,ES-LV5U,パナソニック ES-LV5U,,,,,false,
+shaver,Panasonic,ES-LV5V,パナソニック ES-LV5V,,,,,false,
+shaver,Panasonic,ES-LV5W,パナソニック ES-LV5W,,,,,false,
+shaver,Panasonic,ES-LV67,パナソニック ES-LV67,,,,,false,
+shaver,Panasonic,ES-LV70,パナソニック ES-LV70,,,,,false,
+shaver,Panasonic,ES-LV72,パナソニック ES-LV72,,,,,false,
+shaver,Panasonic,ES-LV74,パナソニック ES-LV74,,,,,false,
+shaver,Panasonic,ES-LV76,パナソニック ES-LV76,,,,,false,
+shaver,Panasonic,ES-LV7A,パナソニック ES-LV7A,,,,,false,
+shaver,Panasonic,ES-LV7B,パナソニック ES-LV7B,,,,,false,
+shaver,Panasonic,ES-LV7C,パナソニック ラムダッシュ 5枚刃 ES-LV7C,,,,,false,
+shaver,Panasonic,ES-LV7D,パナソニック ラムダッシュ 5枚刃 ES-LV7D,,,,,false,
+shaver,Panasonic,ES-LV7E,パナソニック ラムダッシュ 5枚刃 ES-LV7E,,,,,false,
+shaver,Panasonic,ES-LV7F,パナソニック ラムダッシュ 5枚刃 ES-LV7F,,,,,false,
+shaver,Panasonic,ES-LV7G,パナソニック ES-LV7G,,,,,false,
+shaver,Panasonic,ES-LV7H,パナソニック ES-LV7H,,,,,false,
+shaver,Panasonic,ES-LV7J,パナソニック ES-LV7J,,,,,false,
+shaver,Panasonic,ES-LV7T,パナソニック ラムダッシュ 5枚刃 ES-LV7T,,,,,false,
+shaver,Panasonic,ES-LV7U,パナソニック ES-LV7U,,,,,false,
+shaver,Panasonic,ES-LV7V,パナソニック ES-LV7V,,,,,false,
+shaver,Panasonic,ES-LV7W,パナソニック ES-LV7W,,,,,false,
+shaver,Panasonic,ES-LV80,パナソニック ES-LV80,,,,,false,
+shaver,Panasonic,ES-LV82,パナソニック ES-LV82,,,,,false,
+shaver,Panasonic,ES-LV90,パナソニック ES-LV90,,,,,false,
+shaver,Panasonic,ES-LV92,パナソニック ES-LV92,,,,,false,
+shaver,Panasonic,ES-LV94,パナソニック ES-LV94,,,,,false,
+shaver,Panasonic,ES-LV96,パナソニック ES-LV96,,,,,false,
+shaver,Panasonic,ES-LV9A,パナソニック ES-LV9A,,,,,false,
+shaver,Panasonic,ES-LV9B,パナソニック ES-LV9B,,,,,false,
+shaver,Panasonic,ES-LV9C,パナソニック ラムダッシュ 5枚刃 ES-LV9C,,,,,false,
+shaver,Panasonic,ES-LV9CX,パナソニック ラムダッシュ 5枚刃 ES-LV9CX,,,,,false,
+shaver,Panasonic,ES-LV9D,パナソニック ラムダッシュ 5枚刃 ES-LV9D,,,,,false,
+shaver,Panasonic,ES-LV9DX,パナソニック ラムダッシュ 5枚刃 ES-LV9DX,,,,,false,
+shaver,Panasonic,ES-LV9E,パナソニック ラムダッシュ 5枚刃 ES-LV9E,,,,,false,
+shaver,Panasonic,ES-LV9EX,パナソニック ラムダッシュ 5枚刃 ES-LV9EX,,,,,false,
+shaver,Panasonic,ES-LV9F,パナソニック ラムダッシュ 5枚刃 ES-LV9F,,,,,false,
+shaver,Panasonic,ES-LV9FX,パナソニック ラムダッシュ 5枚刃 ES-LV9FX,,,,,false,
+shaver,Panasonic,ES-LV9U,パナソニック ES-LV9U,,,,,false,
+shaver,Panasonic,ES-LV9V,パナソニック ES-LV9V,,,,,false,
+shaver,Panasonic,ES-LV9W,パナソニック ES-LV9W,,,,,false,
+shaver,Panasonic,ES-LVF6,パナソニック ES-LVF6,,,,,false,
+shaver,Panasonic,ES-LVFX,パナソニック ES-LVFX,,,,,false,
+shaver,Panasonic,ES-LVG8,パナソニック ES-LVG8,,,,,false,
+shaver,Panasonic,ES-LVHX,パナソニック ES-LVHX,,,,,false,
+shaver,Panasonic,ES-LVK8,パナソニック ES-LVK8,,,,,false,
+shaver,Panasonic,ES-MT21,パナソニック ラムダッシュ 3枚刃 ES-MT21,,,,,false,
+shaver,Panasonic,ES-MT22,パナソニック ラムダッシュ 3枚刃 ES-MT22,,,,,false,
+shaver,Panasonic,ES-NL5B2W,パナソニック ES-NL5B2W,,,,,true,
+shaver,Panasonic,ES-NL5D2W,パナソニック ES-NL5D2W,,,,,true,
+shaver,Panasonic,ES-NL5F2U,パナソニック ラムダッシュ PRO 5枚刃 ES-NL5F2U,,,,,true,
+shaver,Panasonic,ES-NL5H2U,パナソニック ラムダッシュ PRO 5枚刃 ES-NL5H2U,,,,,true,
+shaver,Panasonic,ES-NLV5DKT,パナソニック ラムダッシュ 5枚刃 ES-NLV5DKT,,,,,false,
+shaver,Panasonic,ES-NLV5X,パナソニック ES-NLV5X,,,,,false,
+shaver,Panasonic,ES-NLV68,パナソニック ES-NLV68,,,,,false,
+shaver,Panasonic,ES-NLV7DKT,パナソニック ラムダッシュ 5枚刃 ES-NLV7DKT,,,,,false,
+shaver,Panasonic,ES-NLV7X,パナソニック ES-NLV7X,,,,,false,
+shaver,Panasonic,ES-NLV98,パナソニック ES-NLV98,,,,,false,
+shaver,Panasonic,ES-NP5D0U,パナソニック ラムダッシュパームイン 5枚刃 ES-NP5D0U,,,,,true,
+shaver,Panasonic,ES-NP5F0U,パナソニック ラムダッシュパームイン 5枚刃 ES-NP5F0U,,,,,true,
+shaver,Panasonic,ES-P330U,パナソニック ラムダッシュパームインLITEラムダッシュ 3枚刃 ES-P330U,,,,,false,
+shaver,Panasonic,ES-P530U,パナソニック ラムダッシュパームイン 5枚刃 ES-P530U,,,,,true,
+shaver,Panasonic,ES-P550U,パナソニック ラムダッシュパームイン 5枚刃 ES-P550U,,,,,true,
+shaver,Panasonic,ES-P650U,パナソニック ラムダッシュパームインPRO 6枚刃 ES-P650U,,,,,true,
+shaver,Panasonic,ES-P680U,パナソニック ラムダッシュパームインPRO 6枚刃 ES-P680U,,,,,true,
+shaver,Panasonic,ES-P690U,パナソニック ラムダッシュパームインPRO 6枚刃 ES-P690U,,,,,true,
+shaver,Panasonic,ES-PV3A,パナソニック ラムダッシュパームイン 5枚刃 ES-PV3A,,,,,false,
+shaver,Panasonic,ES-PV6A,パナソニック ラムダッシュパームイン 5枚刃 ES-PV6A,,,,,false,
+shaver,Panasonic,ES-PV70,パナソニック ラムダッシュパームイン 5枚刃 ES-PV70,,,,,false,
+shaver,Panasonic,ES-PVHF,パナソニック ラムダッシュパームイン 5枚刃 ES-PVHF,,,,,false,
+shaver,Panasonic,ES-RL13,パナソニック メンズシェーバー 3枚刃 ES-RL13,,,,,false,
+shaver,Panasonic,ES-RL15,パナソニック メンズシェーバー 3枚刃 ES-RL15,,,,,false,
+shaver,Panasonic,ES-RL32,パナソニック メンズシェーバー 3枚刃 ES-RL32,,,,,false,
+shaver,Panasonic,ES-RL34,パナソニック メンズシェーバー 3枚刃 ES-RL34,,,,,false,
+shaver,Panasonic,ES-RP30,パナソニック ES-RP30,,,,,false,
+shaver,Panasonic,ES-RQ40,パナソニック メンズシェーバー 1枚刃 ES-RQ40,,,,,false,
+shaver,Panasonic,ES-RS10,パナソニック メンズシェーバー 1枚刃 ES-RS10,,,,,false,
+shaver,Panasonic,ES-RT17,パナソニック メンズシェーバー 3枚刃 ES-RT17,,,,,false,
+shaver,Panasonic,ES-RT19,パナソニック メンズシェーバー 3枚刃 ES-RT19,,,,,false,
+shaver,Panasonic,ES-RT1A,パナソニック メンズシェーバー 3枚刃 ES-RT1A,,,,,false,
+shaver,Panasonic,ES-RT1AU,パナソニック メンズシェーバー 3枚刃 ES-RT1AU,,,,,false,
+shaver,Panasonic,ES-RT20,パナソニック ES-RT20,,,,,false,
+shaver,Panasonic,ES-RT26,パナソニック メンズシェーバー 3枚刃 ES-RT26,,,,,false,
+shaver,Panasonic,ES-RT28,パナソニック メンズシェーバー 3枚刃 ES-RT28,,,,,false,
+shaver,Panasonic,ES-RT2N,パナソニック メンズシェーバー 3枚刃 ES-RT2N,,,,,false,
+shaver,Panasonic,ES-RT30,パナソニック ES-RT30,,,,,false,
+shaver,Panasonic,ES-RT36,パナソニック メンズシェーバー 3枚刃 ES-RT36,,,,,false,
+shaver,Panasonic,ES-RT39,パナソニック メンズシェーバー 3枚刃 ES-RT39,,,,,false,
+shaver,Panasonic,ES-RT46,パナソニック メンズシェーバー 3枚刃 ES-RT46,,,,,false,
+shaver,Panasonic,ES-RT48,パナソニック メンズシェーバー 3枚刃 ES-RT48,,,,,false,
+shaver,Panasonic,ES-RT4AU,パナソニック メンズシェーバー 3枚刃 ES-RT4AU,,,,,false,
+shaver,Panasonic,ES-RT4N,パナソニック メンズシェーバー 3枚刃 ES-RT4N,,,,,false,
+shaver,Panasonic,ES-RT60,パナソニック ES-RT60,,,,,false,
+shaver,Panasonic,ES-RW30,パナソニック メンズシェーバー 2枚刃 ES-RW30,,,,,false,
+shaver,Panasonic,ES-SA60,パナソニック メンズシェーバー 1枚刃 ES-SA60,,,,,false,
+shaver,Panasonic,ES-SF21,パナソニック ES-SF21,,,,,false,
+shaver,Panasonic,ES-SF23,パナソニック ES-SF23,,,,,false,
+shaver,Panasonic,ES-SL21,パナソニック メンズシェーバー 3枚刃 ES-SL21,,,,,false,
+shaver,Panasonic,ES-SL41,パナソニック メンズシェーバー 3枚刃 ES-SL41,,,,,false,
+shaver,Panasonic,ES-ST21,パナソニック ラムダッシュ 3枚刃 ES-ST21,,,,,false,
+shaver,Panasonic,ES-ST23,パナソニック ラムダッシュ 3枚刃 ES-ST23,,,,,false,
+shaver,Panasonic,ES-ST25,パナソニック ラムダッシュ 3枚刃 ES-ST25,,,,,false,
+shaver,Panasonic,ES-ST27,パナソニック ラムダッシュ 3枚刃 ES-ST27,,,,,false,
+shaver,Panasonic,ES-ST29,パナソニック ラムダッシュ 3枚刃 ES-ST29,,,,,false,
+shaver,Panasonic,ES-ST2N,パナソニック ラムダッシュ 3枚刃 ES-ST2N,,,,,false,
+shaver,Panasonic,ES-ST2P,パナソニック ラムダッシュ 3枚刃 ES-ST2P,,,,,false,
+shaver,Panasonic,ES-ST2PKT,パナソニック ラムダッシュ 3枚刃 ES-ST2PKT,,,,,false,
+shaver,Panasonic,ES-ST2Q,パナソニック ラムダッシュ 3枚刃 ES-ST2Q,,,,,false,
+shaver,Panasonic,ES-ST2R,パナソニック ラムダッシュ 3枚刃 ES-ST2R,,,,,false,
+shaver,Panasonic,ES-ST2S,パナソニック ラムダッシュ 3枚刃 ES-ST2S,,,,,false,
+shaver,Panasonic,ES-ST2T,パナソニック ラムダッシュ 3枚刃 ES-ST2T,,,,,false,
+shaver,Panasonic,ES-ST37,パナソニック ラムダッシュ 3枚刃 ES-ST37,,,,,false,
+shaver,Panasonic,ES-ST39,パナソニック ラムダッシュ 3枚刃 ES-ST39,,,,,false,
+shaver,Panasonic,ES-ST6N,パナソニック ラムダッシュ 3枚刃 ES-ST6N,,,,,false,
+shaver,Panasonic,ES-ST6P,パナソニック ラムダッシュ 3枚刃 ES-ST6P,,,,,false,
+shaver,Panasonic,ES-ST6Q,パナソニック ラムダッシュ 3枚刃 ES-ST6Q,,,,,false,
+shaver,Panasonic,ES-ST6R,パナソニック ラムダッシュ 3枚刃 ES-ST6R,,,,,false,
+shaver,Panasonic,ES-ST6S,パナソニック ラムダッシュ 3枚刃 ES-ST6S,,,,,false,
+shaver,Panasonic,ES-ST6T,パナソニック ラムダッシュ 3枚刃 ES-ST6T,,,,,false,
+shaver,Panasonic,ES-ST8N,パナソニック ラムダッシュ 3枚刃 ES-ST8N,,,,,false,
+shaver,Panasonic,ES-ST8P,パナソニック ラムダッシュ 3枚刃 ES-ST8P,,,,,false,
+shaver,Panasonic,ES-ST8Q,パナソニック ラムダッシュ 3枚刃 ES-ST8Q,,,,,false,
+shaver,Panasonic,ES-ST8R,パナソニック ラムダッシュ 3枚刃 ES-ST8R,,,,,false,
+shaver,Panasonic,ES-ST8S,パナソニック ラムダッシュ 3枚刃 ES-ST8S,,,,,false,
+shaver,Panasonic,ES-ST8T,パナソニック ラムダッシュ 3枚刃 ES-ST8T,,,,,false,
+shaver,Panasonic,ES-SV61,パナソニック ES-SV61,,,,,false,
+shaver,Panasonic,ES-TLVFE,パナソニック ラムダッシュ 5枚刃 ES-TLVFE,,,,,false,
+shaver,Panasonic,ES-TSTFN,パナソニック ラムダッシュ 3枚刃 ES-TSTFN,,,,,false,
+shaver,Panasonic,ES-XLV9C,パナソニック ラムダッシュ 5枚刃 ES-XLV9C,,,,,false,
+shaver,Panasonic,ES-YLV74,パナソニック ES-YLV74,,,,,false,
+shaver,Panasonic,ES3001,パナソニック スーパーレザー ES3001,,,,,false,
+shaver,Panasonic,ES3050,パナソニック スーパーレザー ES3050,,,,,false,
+shaver,Panasonic,ES331,パナソニック メンズシェーバー 1枚刃 ES331,,,,,false,
+shaver,Panasonic,ES332,パナソニック メンズシェーバー 1枚刃 ES332,,,,,false,
+shaver,Panasonic,ES333,パナソニック メンズシェーバー 1枚刃 ES333,,,,,false,
+shaver,Panasonic,ES334,パナソニック メンズシェーバー 1枚刃 ES334,,,,,false,
+shaver,Panasonic,ES335,パナソニック メンズシェーバー 1枚刃 ES335,,,,,false,
+shaver,Panasonic,ES336,パナソニック メンズシェーバー 1枚刃 ES336,,,,,false,
+shaver,Panasonic,ES337,パナソニック メンズシェーバー 1枚刃 ES337,,,,,false,
+shaver,Panasonic,ES338,パナソニック メンズシェーバー 1枚刃 ES338,,,,,false,
+shaver,Panasonic,ES339,パナソニック メンズシェーバー 1枚刃 ES339,,,,,false,
+shaver,Panasonic,ES353,パナソニック メンズシェーバー 1枚刃 ES353,,,,,false,
+shaver,Panasonic,ES364,パナソニック メンズシェーバー 1枚刃 ES364,,,,,false,
+shaver,Panasonic,ES365,パナソニック メンズシェーバー 1枚刃 ES365,,,,,false,
+shaver,Panasonic,ES367,パナソニック メンズシェーバー 1枚刃 ES367,,,,,false,
+shaver,Panasonic,ES3701,パナソニック スーパーレザー ES3701,,,,,false,
+shaver,Panasonic,ES380,パナソニック ES380,,,,,false,
+shaver,Panasonic,ES381,パナソニック ES381,,,,,false,
+shaver,Panasonic,ES382,パナソニック メンズシェーバー 1枚刃 ES382,,,,,false,
+shaver,Panasonic,ES383,パナソニック メンズシェーバー 1枚刃 ES383,,,,,false,
+shaver,Panasonic,ES3830,パナソニック スーパーレザー ES3830,,,,,false,
+shaver,Panasonic,ES3832,パナソニック スーパーレザー ES3832,,,,,false,
+shaver,Panasonic,ES3832P,パナソニック スーパーレザー ES3832P,,,,,false,
+shaver,Panasonic,ES385,パナソニック メンズシェーバー 1枚刃 ES385,,,,,false,
+shaver,Panasonic,ES3850,パナソニック スーパーレザー ES3850,,,,,false,
+shaver,Panasonic,ES386,パナソニック メンズシェーバー 1枚刃 ES386,,,,,false,
+shaver,Panasonic,ES388,パナソニック メンズシェーバー 1枚刃 ES388,,,,,false,
+shaver,Panasonic,ES3920DE,パナソニック スーパーレザー ES3920DE,,,,,false,
+shaver,Panasonic,ES4001,パナソニック ツインエクスマイルドツイン ES4001,,,,,false,
+shaver,Panasonic,ES4025,パナソニック ツインエクスマイルドツイン ES4025,,,,,false,
+shaver,Panasonic,ES4033,パナソニック ツインエクスマイルドツイン ES4033,,,,,false,
+shaver,Panasonic,ES4033P,パナソニック ツインエクスマイルドツイン ES4033P,,,,,false,
+shaver,Panasonic,ES4035,パナソニック ツインエクスマイルドツイン ES4035,,,,,false,
+shaver,Panasonic,ES4035P,パナソニック ツインエクスマイルドツイン ES4035P,,,,,false,
+shaver,Panasonic,ES4501,パナソニック ツインエクスマイルドツイン ES4501,,,,,false,
+shaver,Panasonic,ES4815,パナソニック ツインエクスマイルドツイン ES4815,,,,,false,
+shaver,Panasonic,ES4815P,パナソニック ツインエクスマイルドツイン ES4815P,,,,,false,
+shaver,Panasonic,ES4820,パナソニック ツインエクスマイルドツイン ES4820,,,,,false,
+shaver,Panasonic,ES4820P,パナソニック ツインエクスマイルドツイン ES4820P,,,,,false,
+shaver,Panasonic,ES4853,パナソニック ツインエクスコンパクト ES4853,,,,,false,
+shaver,Panasonic,ES4853P,パナソニック ツインエクスコンパクト ES4853P,,,,,false,
+shaver,Panasonic,ES4910,パナソニック ツインエクスマイルドツイン ES4910,,,,,false,
+shaver,Panasonic,ES4910P,パナソニック ツインエクスマイルドツイン ES4910P,,,,,false,
+shaver,Panasonic,ES4950,パナソニック ツインエクスマイルドツイン ES4950,,,,,false,
+shaver,Panasonic,ES4951,パナソニック ツインエクスマイルドツイン ES4951,,,,,false,
+shaver,Panasonic,ES4951P,パナソニック ツインエクスマイルドツイン ES4951P,,,,,false,
+shaver,Panasonic,ES500,パナソニック スピンネット ES500,,,,,false,
+shaver,Panasonic,ES501,パナソニック スピンネット ES501,,,,,false,
+shaver,Panasonic,ES503,パナソニック スピンネット ES503,,,,,false,
+shaver,Panasonic,ES504,パナソニック スピンネット ES504,,,,,false,
+shaver,Panasonic,ES505,パナソニック スピンネット ES505,,,,,false,
+shaver,Panasonic,ES511,パナソニック カードシェーバー ES511,,,,,false,
+shaver,Panasonic,ES512,パナソニック カードシェーバー ES512,,,,,false,
+shaver,Panasonic,ES513,パナソニック カードシェーバー ES513,,,,,false,
+shaver,Panasonic,ES514,パナソニック カードシェーバー ES514,,,,,false,
+shaver,Panasonic,ES515,パナソニック カードシェーバー ES515,,,,,false,
+shaver,Panasonic,ES516,パナソニック カードシェーバー ES516,,,,,false,
+shaver,Panasonic,ES517,パナソニック カードシェーバー ES517,,,,,false,
+shaver,Panasonic,ES518,パナソニック カードシェーバー ES518,,,,,false,
+shaver,Panasonic,ES519,パナソニック カードシェーバー ES519,,,,,false,
+shaver,Panasonic,ES521,パナソニック スピンネット ES521,,,,,false,
+shaver,Panasonic,ES522,パナソニック スピンネット ES522,,,,,false,
+shaver,Panasonic,ES551,パナソニック スピンネット ES551,,,,,false,
+shaver,Panasonic,ES552,パナソニック スピンネット ES552,,,,,false,
+shaver,Panasonic,ES553,パナソニック スピンネット ES553,,,,,false,
+shaver,Panasonic,ES561,パナソニック スピンネット ES561,,,,,false,
+shaver,Panasonic,ES565,パナソニック スピンネット ES565,,,,,false,
+shaver,Panasonic,ES567,パナソニック スピンネット ES567,,,,,false,
+shaver,Panasonic,ES568,パナソニック スピンネット ES568,,,,,false,
+shaver,Panasonic,ES569,パナソニック スピンネット ES569,,,,,false,
+shaver,Panasonic,ES570,パナソニック スピンネット ES570,,,,,false,
+shaver,Panasonic,ES575,パナソニック スピンネット ES575,,,,,false,
+shaver,Panasonic,ES601,パナソニック スピンネット ES601,,,,,false,
+shaver,Panasonic,ES6013,パナソニック システムスムーサーライト ES6013,,,,,false,
+shaver,Panasonic,ES6013P,パナソニック システムスムーサーライト ES6013P,,,,,false,
+shaver,Panasonic,ES6015,パナソニック システムスムーサーライト ES6015,,,,,false,
+shaver,Panasonic,ES6015P,パナソニック システムスムーサーライト ES6015P,,,,,false,
+shaver,Panasonic,ES602,パナソニック スピンネット ES602,,,,,false,
+shaver,Panasonic,ES603,パナソニック スピンネット ES603,,,,,false,
+shaver,Panasonic,ES605,パナソニック スピンネット ES605,,,,,false,
+shaver,Panasonic,ES606,パナソニック スピンネット ES606,,,,,false,
+shaver,Panasonic,ES607,パナソニック スピンネット ES607,,,,,false,
+shaver,Panasonic,ES611,パナソニック スピンネット ES611,,,,,false,
+shaver,Panasonic,ES612,パナソニック スピンネット ES612,,,,,false,
+shaver,Panasonic,ES620,パナソニック スピンネット ES620,,,,,false,
+shaver,Panasonic,ES626,パナソニック スピンネット ES626,,,,,false,
+shaver,Panasonic,ES627,パナソニック スピンネット ES627,,,,,false,
+shaver,Panasonic,ES630,パナソニック スピンネット ES630,,,,,false,
+shaver,Panasonic,ES631,パナソニック スピンネット ES631,,,,,false,
+shaver,Panasonic,ES635,パナソニック スピンネット ES635,,,,,false,
+shaver,Panasonic,ES641,パナソニック スピンネット ES641,,,,,false,
+shaver,Panasonic,ES643,パナソニック スピンネット ES643,,,,,false,
+shaver,Panasonic,ES6500,パナソニック スピンネット ES6500,,,,,false,
+shaver,Panasonic,ES6500P,パナソニック スピンネット ES6500P,,,,,false,
+shaver,Panasonic,ES651,パナソニック スピンネット ES651,,,,,false,
+shaver,Panasonic,ES6510,パナソニック スピンネット ES6510,,,,,false,
+shaver,Panasonic,ES6510P,パナソニック スピンネット ES6510P,,,,,false,
+shaver,Panasonic,ES652,パナソニック スピンネット ES652,,,,,false,
+shaver,Panasonic,ES653,パナソニック スピンネット ES653,,,,,false,
+shaver,Panasonic,ES655,パナソニック スピンネット ES655,,,,,false,
+shaver,Panasonic,ES669,パナソニック スピンネット ES669,,,,,false,
+shaver,Panasonic,ES670,パナソニック スピンネット ES670,,,,,false,
+shaver,Panasonic,ES671,パナソニック スピンネット ES671,,,,,false,
+shaver,Panasonic,ES673,パナソニック スピンネット ES673,,,,,false,
+shaver,Panasonic,ES674,パナソニック スピンネット ES674,,,,,false,
+shaver,Panasonic,ES675,パナソニック スピンネット ES675,,,,,false,
+shaver,Panasonic,ES676,パナソニック スピンネット ES676,,,,,false,
+shaver,Panasonic,ES677,パナソニック スピンネット ES677,,,,,false,
+shaver,Panasonic,ES678,パナソニック スピンネット ES678,,,,,false,
+shaver,Panasonic,ES679,パナソニック スピンネット ES679,,,,,false,
+shaver,Panasonic,ES6801,パナソニック スピンネット ES6801,,,,,false,
+shaver,Panasonic,ES6801P,パナソニック スピンネット ES6801P,,,,,false,
+shaver,Panasonic,ES683,パナソニック スピンネット ES683,,,,,false,
+shaver,Panasonic,ES685,パナソニック スピンネット ES685,,,,,false,
+shaver,Panasonic,ES686,パナソニック スピンネット ES686,,,,,false,
+shaver,Panasonic,ES688,パナソニック スピンネット ES688,,,,,false,
+shaver,Panasonic,ES689,パナソニック スピンネット ES689,,,,,false,
+shaver,Panasonic,ES690,パナソニック スピンネット ES690,,,,,false,
+shaver,Panasonic,ES691,パナソニック スピンネット ES691,,,,,false,
+shaver,Panasonic,ES692,パナソニック スピンネット ES692,,,,,false,
+shaver,Panasonic,ES693,パナソニック スピンネット ES693,,,,,false,
+shaver,Panasonic,ES694,パナソニック スピンネット ES694,,,,,false,
+shaver,Panasonic,ES695,パナソニック スピンネット ES695,,,,,false,
+shaver,Panasonic,ES696,パナソニック スピンネット ES696,,,,,false,
+shaver,Panasonic,ES697,パナソニック スピンネット ES697,,,,,false,
+shaver,Panasonic,ES699,パナソニック スピンネット ES699,,,,,false,
+shaver,Panasonic,ES7043,パナソニック システムスムーサー ES7043,,,,,false,
+shaver,Panasonic,ES7045,パナソニック システムスムーサー ES7045,,,,,false,
+shaver,Panasonic,ES7046,パナソニック システムスムーサー ES7046,,,,,false,
+shaver,Panasonic,ES7110,パナソニック システムスムーサー ES7110,,,,,false,
+shaver,Panasonic,ES7110P,パナソニック システムスムーサー ES7110P,,,,,false,
+shaver,Panasonic,ES7111,パナソニック システムスムーサー ES7111,,,,,false,
+shaver,Panasonic,ES7111P,パナソニック システムスムーサー ES7111P,,,,,false,
+shaver,Panasonic,ES7115,パナソニック システムスムーサー ES7115,,,,,false,
+shaver,Panasonic,ES7115P,パナソニック システムスムーサー ES7115P,,,,,false,
+shaver,Panasonic,ES721,パナソニック ツインエクスツイントラベルツインダム ES721,,,,,false,
+shaver,Panasonic,ES722,パナソニック ツインエクスツイントラベルツインダム ES722,,,,,false,
+shaver,Panasonic,ES725,パナソニック ツインエクスツイントラベルツインダム ES725,,,,,false,
+shaver,Panasonic,ES727,パナソニック ツインエクスツイントラベルツインダム ES727,,,,,false,
+shaver,Panasonic,ES729,パナソニック ツインエクスツイントラベルツインダム ES729,,,,,false,
+shaver,Panasonic,ES731,パナソニック ツインエクスツイントラベルツインダム ES731,,,,,false,
+shaver,Panasonic,ES732,パナソニック ツインエクスツイントラベルツインダム ES732,,,,,false,
+shaver,Panasonic,ES733,パナソニック ツインエクスツイントラベルツインダム ES733,,,,,false,
+shaver,Panasonic,ES734,パナソニック ツインエクスツイントラベルツインダム ES734,,,,,false,
+shaver,Panasonic,ES754,パナソニック ツインエクスツイントラベルツインダム ES754,,,,,false,
+shaver,Panasonic,ES755,パナソニック ツインエクスツイントラベルツインダム ES755,,,,,false,
+shaver,Panasonic,ES7911,パナソニック システムスムーサー ES7911,,,,,false,
+shaver,Panasonic,ES7912,パナソニック システムスムーサー ES7912,,,,,false,
+shaver,Panasonic,ES7912P,パナソニック システムスムーサー ES7912P,,,,,false,
+shaver,Panasonic,ES7961,パナソニック システムスムーサー ES7961,,,,,false,
+shaver,Panasonic,ES800,パナソニック スーパーレザー ES800,,,,,false,
+shaver,Panasonic,ES8001,パナソニック リニアスムーサー3Dリニアスムーサー ES8001,,,,,false,
+shaver,Panasonic,ES8003,パナソニック リニアスムーサー3Dリニアスムーサー ES8003,,,,,false,
+shaver,Panasonic,ES802,パナソニック ES802,,,,,false,
+shaver,Panasonic,ES803,パナソニック ES803,,,,,false,
+shaver,Panasonic,ES8045,パナソニック ES8045,,,,,false,
+shaver,Panasonic,ES8046,パナソニック ES8046,,,,,false,
+shaver,Panasonic,ES805,パナソニック ツインエクストラベル ES805,,,,,false,
+shaver,Panasonic,ES8085,パナソニック ES8085,,,,,false,
+shaver,Panasonic,ES8086,パナソニック ES8086,,,,,false,
+shaver,Panasonic,ES8088,パナソニック ES8088,,,,,false,
+shaver,Panasonic,ES8092,パナソニック ラムダッシュ 3枚刃 ES8092,,,,,false,
+shaver,Panasonic,ES8093,パナソニック ラムダッシュ 3枚刃 ES8093,,,,,false,
+shaver,Panasonic,ES810,パナソニック スピンネット ES810,,,,,false,
+shaver,Panasonic,ES8111,パナソニック ES8111,,,,,false,
+shaver,Panasonic,ES8111P,パナソニック ES8111P,,,,,false,
+shaver,Panasonic,ES8115,パナソニック ES8115,,,,,false,
+shaver,Panasonic,ES8115P,パナソニック ES8115P,,,,,false,
+shaver,Panasonic,ES8119,パナソニック ES8119,,,,,false,
+shaver,Panasonic,ES8119P,パナソニック ES8119P,,,,,false,
+shaver,Panasonic,ES815,パナソニック ES815,,,,,false,
+shaver,Panasonic,ES8153,パナソニック ラムダッシュ 3枚刃 ES8153,,,,,false,
+shaver,Panasonic,ES8154,パナソニック ラムダッシュ 3枚刃 ES8154,,,,,false,
+shaver,Panasonic,ES8155,パナソニック ラムダッシュ 3枚刃 ES8155,,,,,false,
+shaver,Panasonic,ES8156,パナソニック ラムダッシュ 3枚刃 ES8156,,,,,false,
+shaver,Panasonic,ES8171,パナソニック ES8171,,,,,false,
+shaver,Panasonic,ES8175,パナソニック ES8175,,,,,false,
+shaver,Panasonic,ES8176,パナソニック ES8176,,,,,false,
+shaver,Panasonic,ES818,パナソニック ES818,,,,,false,
+shaver,Panasonic,ES8191,パナソニック ES8191,,,,,false,
+shaver,Panasonic,ES8195,パナソニック ES8195,,,,,false,
+shaver,Panasonic,ES8196,パナソニック ES8196,,,,,false,
+shaver,Panasonic,ES820,パナソニック スーパーレザー ES820,,,,,false,
+shaver,Panasonic,ES8232,パナソニック ラムダッシュ 3枚刃 ES8232,,,,,false,
+shaver,Panasonic,ES8232P,パナソニック ラムダッシュ 3枚刃 ES8232P,,,,,false,
+shaver,Panasonic,ES8237,パナソニック ラムダッシュ 3枚刃 ES8237,,,,,false,
+shaver,Panasonic,ES8238,パナソニック ラムダッシュ 3枚刃 ES8238,,,,,false,
+shaver,Panasonic,ES8238P,パナソニック ラムダッシュ 3枚刃 ES8238P,,,,,false,
+shaver,Panasonic,ES8251,パナソニック ラムダッシュ 4枚刃 ES8251,,,,,false,
+shaver,Panasonic,ES8255,パナソニック ラムダッシュ 4枚刃 ES8255,,,,,false,
+shaver,Panasonic,ES8258,パナソニック ラムダッシュ 4枚刃 ES8258,,,,,false,
+shaver,Panasonic,ES8259,パナソニック ES8259,,,,,false,
+shaver,Panasonic,ES826,パナソニック スーパーレザー ES826,,,,,false,
+shaver,Panasonic,ES841,パナソニック ES841,,,,,false,
+shaver,Panasonic,ES843,パナソニック ES843,,,,,false,
+shaver,Panasonic,ES845,パナソニック ES845,,,,,false,
+shaver,Panasonic,ES855,パナソニック スーパーレザー ES855,,,,,false,
+shaver,Panasonic,ES860,パナソニック スーパーレザー ES860,,,,,false,
+shaver,Panasonic,ES870,パナソニック スーパーレザー ES870,,,,,false,
+shaver,Panasonic,ES875,パナソニック ES875,,,,,false,
+shaver,Panasonic,ES8801,パナソニック ES8801,,,,,false,
+shaver,Panasonic,ES8801P,パナソニック ES8801P,,,,,false,
+shaver,Panasonic,ES8815,パナソニック ES8815,,,,,false,
+shaver,Panasonic,ES8815P,パナソニック ES8815P,,,,,false,
+shaver,Panasonic,ES885,パナソニック スーパーレザー ES885,,,,,false,
+shaver,Panasonic,ES893,パナソニック ES893,,,,,false,
+shaver,Panasonic,ES894,パナソニック ES894,,,,,false,
+shaver,Panasonic,ES895,パナソニック スーパーレザー ES895,,,,,false,
+shaver,Panasonic,ES8952,パナソニック ES8952,,,,,false,
+shaver,Panasonic,ES8953,パナソニック ES8953,,,,,false,
+shaver,Panasonic,ES8954,パナソニック ES8954,,,,,false,
+shaver,Panasonic,ES8954P,パナソニック ES8954P,,,,,false,
+shaver,Panasonic,ES8961,パナソニック ES8961,,,,,false,
+shaver,Panasonic,ES8973,パナソニック ラムダッシュ 3枚刃 ES8973,,,,,false,
+shaver,Panasonic,ES8990,パナソニック ラムダッシュ 3枚刃 ES8990,,,,,false,
+shaver,Panasonic,ES8991,パナソニック ラムダッシュ 3枚刃 ES8991,,,,,false,
+shaver,Panasonic,ES8992,パナソニック ES8992,,,,,false,
+shaver,Panasonic,ES8993,パナソニック ES8993,,,,,false,
+shaver,Panasonic,EX7043,パナソニック システムスムーサー EX7043,,,,,"false
+",
+shaver,Braun,190,ブラウン 190,,,,,false,false
+shaver,Braun,190s-1,ブラウン 190s-1,,,,,false,false
+shaver,Braun,195s-1,ブラウン 195s-1,,,,,false,false
+shaver,Braun,197s-1B,ブラウン 197s-1B,,,,,false,false
+shaver,Braun,197s-1S,ブラウン 197s-1S,,,,,false,false
+shaver,Braun,199s-1E8,ブラウン 199s-1E8,,,,,false,false
+shaver,Braun,3000s,ブラウン シリーズ3 3000s,,,,,false,false
+shaver,Braun,3000s-BT,ブラウン シリーズ3 3000s-BT,,,,,false,false
+shaver,Braun,300s,ブラウン シリーズ3 300s,,,,,false,true
+shaver,Braun,3010s,ブラウン シリーズ3 3010s,,,,,false,true
+shaver,Braun,301s,ブラウン シリーズ3 301s,,,,,false,true
+shaver,Braun,3020s,ブラウン シリーズ3 3020s,,,,,false,true
+shaver,Braun,3030s,ブラウン シリーズ3 3030s,,,,,false,true
+shaver,Braun,3040s,ブラウン シリーズ3 3040s,,,,,false,true
+shaver,Braun,3050cc,ブラウン シリーズ3 3050cc,,,,,false,true
+shaver,Braun,3080s,ブラウン シリーズ3 3080s,,,,,false,true
+shaver,Braun,3088s-i,ブラウン シリーズ3 3088s-i,,,,,false,false
+shaver,Braun,3090cc,ブラウン シリーズ3 3090cc,,,,,false,false
+shaver,Braun,310,ブラウン シリーズ3 310,,,,,false,false
+shaver,Braun,310s,ブラウン シリーズ3 310s,,,,,false,false
+shaver,Braun,320,ブラウン シリーズ3 320,,,,,false,false
+shaver,Braun,320R-5,ブラウン シリーズ3 320R-5,,,,,false,false
+shaver,Braun,320s-4,ブラウン シリーズ3 320s-4,,,,,false,false
+shaver,Braun,320s-5,ブラウン シリーズ3 320s-5,,,,,false,true
+shaver,Braun,3250cc-R,ブラウン シリーズ3 3250cc-R,,,,,false,false
+shaver,Braun,330,ブラウン シリーズ3 330,,,,,false,false
+shaver,Braun,330s-4,ブラウン シリーズ3 330s-4,,,,,false,false
+shaver,Braun,330s-5,ブラウン シリーズ3 330s-5,,,,,false,false
+shaver,Braun,340,ブラウン シリーズ3 340,,,,,false,false
+shaver,Braun,340s-4,ブラウン シリーズ3 340s-4,,,,,false,false
+shaver,Braun,340s-5,ブラウン シリーズ3 340s-5,,,,,false,false
+shaver,Braun,345s-5,ブラウン シリーズ3 345s-5,,,,,false,false
+shaver,Braun,350cc,ブラウン シリーズ3 350cc,,,,,false,true
+shaver,Braun,360,ブラウン シリーズ3 360,,,,,false,false
+shaver,Braun,360s-5,ブラウン シリーズ3 360s-5,,,,,false,false
+shaver,Braun,370E6,ブラウン シリーズ3 370E6,,,,,false,false
+shaver,Braun,390cc,ブラウン シリーズ3 390cc,,,,,false,false
+shaver,Braun,390cc-4,ブラウン シリーズ3 390cc-4,,,,,false,false
+shaver,Braun,390cc-5,ブラウン シリーズ3 390cc-5,,,,,false,false
+shaver,Braun,50-B1000s,ブラウン シリーズ5 50-B1000s,,,,,false,false
+shaver,Braun,50-B1200s,ブラウン シリーズ5 50-B1200s,,,,,false,false
+shaver,Braun,50-B7000cc,ブラウン シリーズ5 50-B7000cc,,,,,false,false
+shaver,Braun,50-M1000s,ブラウン シリーズ5 50-M1000s,,,,,false,false
+shaver,Braun,50-M1200s,ブラウン シリーズ5 50-M1200s,,,,,false,false
+shaver,Braun,50-M1200s-MX,ブラウン シリーズ5 50-M1200s-MX,,,,,false,false
+shaver,Braun,50-M4200cs,ブラウン シリーズ5 50-M4200cs,,,,,false,false
+shaver,Braun,50-M4500cs,ブラウン シリーズ5 50-M4500cs,,,,,false,false
+shaver,Braun,50-R1000s,ブラウン シリーズ5 50-R1000s,,,,,false,false
+shaver,Braun,50-R1200s,ブラウン シリーズ5 50-R1200s,,,,,false,false
+shaver,Braun,50-W1000s,ブラウン シリーズ5 50-W1000s,,,,,false,false
+shaver,Braun,50-W1200s,ブラウン シリーズ5 50-W1200s,,,,,false,false
+shaver,Braun,5030s,ブラウン シリーズ5 5030s,,,,,false,false
+shaver,Braun,5040s,ブラウン シリーズ5 5040s,,,,,false,false
+shaver,Braun,5070ccE1,ブラウン シリーズ5 5070ccE1,,,,,false,false
+shaver,Braun,5090cc,ブラウン シリーズ5 5090cc,,,,,false,false
+shaver,Braun,51-B7200cc,ブラウン シリーズ5 51-B7200cc,,,,,false,false
+shaver,Braun,51-M1200s,ブラウン シリーズ5 51-M1200s,,,,,false,false
+shaver,Braun,51-M4500cs,ブラウン シリーズ5 51-M4500cs,,,,,false,false
+shaver,Braun,51-R7200cc,ブラウン シリーズ5 51-R7200cc,,,,,false,false
+shaver,Braun,51-W1200s,ブラウン シリーズ5 51-W1200s,,,,,false,false
+shaver,Braun,51-W7000cc,ブラウン シリーズ5 51-W7000cc,,,,,false,false
+shaver,Braun,5140s,ブラウン シリーズ5 5140s,,,,,false,false
+shaver,Braun,5145s,ブラウン シリーズ5 5145s,,,,,false,false
+shaver,Braun,5147s,ブラウン シリーズ5 5147s,,,,,false,false
+shaver,Braun,5160s-E5,ブラウン シリーズ5 5160s-E5,,,,,false,false
+shaver,Braun,5190cc,ブラウン シリーズ5 5190cc,,,,,false,false
+shaver,Braun,5195cc,ブラウン シリーズ5 5195cc,,,,,false,false
+shaver,Braun,5197cc,ブラウン シリーズ5 5197cc,,,,,false,false
+shaver,Braun,5197cc-SP,ブラウン シリーズ5 5197cc-SP,,,,,false,false
+shaver,Braun,52-A1200s,ブラウン シリーズ5 52-A1200s,,,,,false,false
+shaver,Braun,52-A7000cc,ブラウン シリーズ5 52-A7000cc,,,,,false,false
+shaver,Braun,52-B7200cc,ブラウン シリーズ5 52-B7200cc,,,,,false,false
+shaver,Braun,52-G02000s,ブラウン シリーズ6 52-G02000s,,,,,false,false
+shaver,Braun,52-M1200s,ブラウン シリーズ5 52-M1200s,,,,,false,false
+shaver,Braun,52-M7500cc,ブラウン シリーズ5 52-M7500cc,,,,,false,false
+shaver,Braun,52-N7200cc,ブラウン シリーズ5 52-N7200cc,,,,,false,false
+shaver,Braun,52-R1200s,ブラウン シリーズ5 52-R1200s,,,,,false,false
+shaver,Braun,53-A12000s,ブラウン シリーズ5 53-A12000s,,,,,false,false
+shaver,Braun,53-A72000cc,ブラウン シリーズ5 53-A72000cc,,,,,false,false
+shaver,Braun,53-B12000s,ブラウン シリーズ5 53-B12000s,,,,,false,false
+shaver,Braun,53-B52000s,ブラウン シリーズ5 53-B52000s,,,,,false,false
+shaver,Braun,53-B70000cc,ブラウン シリーズ5 53-B70000cc,,,,,false,false
+shaver,Braun,53-N52000s,ブラウン シリーズ5 53-N52000s,,,,,false,false
+shaver,Braun,53-N72000cc,ブラウン シリーズ5 53-N72000cc,,,,,false,false
+shaver,Braun,530s-4,ブラウン 530s-4,,,,,false,false
+shaver,Braun,530s-4E8,ブラウン 530s-4E8,,,,,false,false
+shaver,Braun,550,ブラウン 550,,,,,false,false
+shaver,Braun,550cc-4E7,ブラウン 550cc-4E7,,,,,false,false
+shaver,Braun,560,ブラウン 560,,,,,false,false
+shaver,Braun,570ccE6,ブラウン 570ccE6,,,,,false,false
+shaver,Braun,570s-4,ブラウン 570s-4,,,,,false,false
+shaver,Braun,590cc,ブラウン 590cc,,,,,false,false
+shaver,Braun,590cc-4,ブラウン 590cc-4,,,,,false,false
+shaver,Braun,60-B1000s,ブラウン シリーズ6 60-B1000s,,,,,false,false
+shaver,Braun,60-B1200s,ブラウン シリーズ6 60-B1200s,,,,,false,false
+shaver,Braun,60-B4000cs,ブラウン シリーズ6 60-B4000cs,,,,,false,false
+shaver,Braun,60-B4200cs,ブラウン シリーズ6 60-B4200cs,,,,,false,false
+shaver,Braun,60-B7000cc,ブラウン シリーズ6 60-B7000cc,,,,,false,false
+shaver,Braun,60-B7200cc,ブラウン シリーズ6 60-B7200cc,,,,,false,false
+shaver,Braun,60-N1000s,ブラウン シリーズ6 60-N1000s,,,,,false,false
+shaver,Braun,60-N1200s,ブラウン シリーズ6 60-N1200s,,,,,false,false
+shaver,Braun,60-N4000cs,ブラウン シリーズ6 60-N4000cs,,,,,false,false
+shaver,Braun,60-N4200cs,ブラウン シリーズ6 60-N4200cs,,,,,false,false
+shaver,Braun,60-R4200cs,ブラウン シリーズ6 60-R4200cs,,,,,false,false
+shaver,Braun,60-R4500cs,ブラウン シリーズ6 60-R4500cs,,,,,false,false
+shaver,Braun,61-B4200cs,ブラウン シリーズ6 61-B4200cs,,,,,false,false
+shaver,Braun,61-B7200cc,ブラウン シリーズ6 61-B7200cc,,,,,false,false
+shaver,Braun,61-N1200s,ブラウン シリーズ6 61-N1200s,,,,,false,false
+shaver,Braun,61-N7000cc,ブラウン シリーズ6 61-N7000cc,,,,,false,false
+shaver,Braun,61-N7200cc,ブラウン シリーズ6 61-N7200cc,,,,,false,false
+shaver,Braun,61-R4650cs,ブラウン シリーズ6 61-R4650cs,,,,,false,false
+shaver,Braun,62-B7200cc,ブラウン シリーズ6 62-B7200cc,,,,,false,false
+shaver,Braun,62-G7200cc,ブラウン シリーズ6 62-G7200cc,,,,,false,false
+shaver,Braun,62-S1200s,ブラウン シリーズ6 62-S1200s,,,,,false,false
+shaver,Braun,62-S7650cc,ブラウン シリーズ6 62-S7650cc,,,,,false,false
+shaver,Braun,62-S7650s,ブラウン シリーズ6 62-S7650s,,,,,false,false
+shaver,Braun,70-B4200cs,ブラウン シリーズ7 70-B4200cs,,,,,false,false
+shaver,Braun,70-B4500cs,ブラウン シリーズ7 70-B4500cs,,,,,false,false
+shaver,Braun,70-N1000s,ブラウン シリーズ7 70-N1000s,,,,,false,false
+shaver,Braun,70-N1200s,ブラウン シリーズ7 70-N1200s,,,,,false,false
+shaver,Braun,70-N1200s-MX,ブラウン シリーズ7 70-N1200s-MX,,,,,false,false
+shaver,Braun,70-N4000cs,ブラウン シリーズ7 70-N4000cs,,,,,false,false
+shaver,Braun,70-N4200cs,ブラウン シリーズ7 70-N4200cs,,,,,false,false
+shaver,Braun,70-S4320cs,ブラウン シリーズ7 70-S4320cs,,,,,false,false
+shaver,Braun,70-S4530cs,ブラウン シリーズ7 70-S4530cs,,,,,false,false
+shaver,Braun,70-S7000cc,ブラウン シリーズ7 70-S7000cc,,,,,false,false
+shaver,Braun,70-S7001cc,ブラウン シリーズ7 70-S7001cc,,,,,false,false
+shaver,Braun,70-S7200cc,ブラウン シリーズ7 70-S7200cc,,,,,false,false
+shaver,Braun,70-S7201cc,ブラウン シリーズ7 70-S7201cc,,,,,false,false
+shaver,Braun,71-B7650cc,ブラウン シリーズ7 71-B7650cc,,,,,false,false
+shaver,Braun,71-N1500s,ブラウン シリーズ7 71-N1500s,,,,,false,false
+shaver,Braun,71-N1500s-V,ブラウン シリーズ7 71-N1500s-V,,,,,false,false
+shaver,Braun,71-N4500cs,ブラウン シリーズ7 71-N4500cs,,,,,false,false
+shaver,Braun,71-S7500cc,ブラウン シリーズ7 71-S7500cc,,,,,false,false
+shaver,Braun,71-S7501cc,ブラウン シリーズ7 71-S7501cc,,,,,false,false
+shaver,Braun,71-S7530cc,ブラウン シリーズ7 71-S7530cc,,,,,false,false
+shaver,Braun,72-C1500s,ブラウン シリーズ7 72-C1500s,,,,,false,false
+shaver,Braun,72-C7500cc,ブラウン シリーズ7 72-C7500cc,,,,,false,false
+shaver,Braun,72-G7500cc,ブラウン シリーズ7 72-G7500cc,,,,,false,false
+shaver,Braun,72-G7530cc,ブラウン シリーズ7 72-G7530cc,,,,,false,false
+shaver,Braun,72-G7650cc,ブラウン シリーズ7 72-G7650cc,,,,,false,false
+shaver,Braun,72-N1500s,ブラウン シリーズ7 72-N1500s,,,,,false,false
+shaver,Braun,720,ブラウン シリーズ7 720,,,,,false,false
+shaver,Braun,720s-3,ブラウン シリーズ7 720s-3,,,,,false,false
+shaver,Braun,720s-4,ブラウン シリーズ7 720s-4,,,,,false,false
+shaver,Braun,720s-5,ブラウン シリーズ7 720s-5,,,,,false,false
+shaver,Braun,720s-6,ブラウン シリーズ7 720s-6,,,,,false,false
+shaver,Braun,720s-7,ブラウン シリーズ7 720s-7,,,,,false,false
+shaver,Braun,73-N85010cc,ブラウン シリーズ7 73-N85010cc,,,,,false,false
+shaver,Braun,73-N85010s,ブラウン シリーズ7 73-N85010s,,,,,false,false
+shaver,Braun,73-S85010cc,ブラウン シリーズ7 73-S85010cc,,,,,false,false
+shaver,Braun,73-S85010s,ブラウン シリーズ7 73-S85010s,,,,,false,false
+shaver,Braun,740s-6,ブラウン シリーズ7 740s-6,,,,,false,false
+shaver,Braun,740s-7,ブラウン シリーズ7 740s-7,,,,,false,false
+shaver,Braun,750cc,ブラウン シリーズ7 750cc,,,,,false,false
+shaver,Braun,750cc-3,ブラウン シリーズ7 750cc-3,,,,,false,false
+shaver,Braun,750cc-4,ブラウン シリーズ7 750cc-4,,,,,false,false
+shaver,Braun,750cc-5,ブラウン シリーズ7 750cc-5,,,,,false,false
+shaver,Braun,750cc-6,ブラウン シリーズ7 750cc-6,,,,,false,false
+shaver,Braun,750cc-7,ブラウン シリーズ7 750cc-7,,,,,false,false
+shaver,Braun,760cc,ブラウン シリーズ7 760cc,,,,,false,false
+shaver,Braun,760cc-3,ブラウン シリーズ7 760cc-3,,,,,false,false
+shaver,Braun,760cc-4,ブラウン シリーズ7 760cc-4,,,,,false,false
+shaver,Braun,760cc-5,ブラウン シリーズ7 760cc-5,,,,,false,false
+shaver,Braun,760cc-6,ブラウン シリーズ7 760cc-6,,,,,false,false
+shaver,Braun,760cc-7,ブラウン シリーズ7 760cc-7,,,,,false,false
+shaver,Braun,765cc-3E6,ブラウン シリーズ7 765cc-3E6,,,,,false,false
+shaver,Braun,765cc-4E7,ブラウン シリーズ7 765cc-4E7,,,,,false,false
+shaver,Braun,765cc-5E8,ブラウン シリーズ7 765cc-5E8,,,,,false,false
+shaver,Braun,765cc-6E9,ブラウン シリーズ7 765cc-6E9,,,,,false,false
+shaver,Braun,765cc-7E1,ブラウン シリーズ7 765cc-7E1,,,,,false,false
+shaver,Braun,765ccE5,ブラウン シリーズ7 765ccE5,,,,,false,false
+shaver,Braun,7720s,ブラウン シリーズ7 7720s,,,,,false,false
+shaver,Braun,7760cc,ブラウン シリーズ7 7760cc,,,,,false,false
+shaver,Braun,7840s,ブラウン シリーズ7 7840s,,,,,false,false
+shaver,Braun,7842s,ブラウン シリーズ7 7842s,,,,,false,false
+shaver,Braun,7850cc,ブラウン シリーズ7 7850cc,,,,,false,false
+shaver,Braun,7855s,ブラウン シリーズ7 7855s,,,,,false,false
+shaver,Braun,7865cc,ブラウン シリーズ7 7865cc,,,,,false,false
+shaver,Braun,7867cc,ブラウン シリーズ7 7867cc,,,,,false,false
+shaver,Braun,7880cc,ブラウン シリーズ7 7880cc,,,,,false,false
+shaver,Braun,7893s,ブラウン シリーズ7 7893s,,,,,false,false
+shaver,Braun,7897cc,ブラウン シリーズ7 7897cc,,,,,false,false
+shaver,Braun,7898cc,ブラウン シリーズ7 7898cc,,,,,false,false
+shaver,Braun,7899cc,ブラウン シリーズ7 7899cc,,,,,false,false
+shaver,Braun,790cc,ブラウン シリーズ7 790cc,,,,,false,false
+shaver,Braun,790cc BOSS,ブラウン シリーズ7 790cc BOSS,,,,,false,false
+shaver,Braun,790cc-3,ブラウン シリーズ7 790cc-3,,,,,false,false
+shaver,Braun,790cc-4,ブラウン シリーズ7 790cc-4,,,,,false,false
+shaver,Braun,790cc-4LDE,ブラウン シリーズ7 790cc-4LDE,,,,,false,false
+shaver,Braun,790cc-5,ブラウン シリーズ7 790cc-5,,,,,false,false
+shaver,Braun,790cc-5LDE,ブラウン シリーズ7 790cc-5LDE,,,,,false,false
+shaver,Braun,790cc-6,ブラウン シリーズ7 790cc-6,,,,,false,false
+shaver,Braun,790cc-7,ブラウン シリーズ7 790cc-7,,,,,false,false
+shaver,Braun,790cc-7LDE,ブラウン シリーズ7 790cc-7LDE,,,,,false,false
+shaver,Braun,8320s,ブラウン シリーズ8 8320s,,,,,false,false
+shaver,Braun,8325s,ブラウン シリーズ8 8325s,,,,,false,false
+shaver,Braun,8340s,ブラウン シリーズ8 8340s,,,,,false,false
+shaver,Braun,8345s,ブラウン シリーズ8 8345s,,,,,false,false
+shaver,Braun,8350s,ブラウン シリーズ8 8350s,,,,,false,false
+shaver,Braun,8359s-SP,ブラウン シリーズ8 8359s-SP,,,,,false,false
+shaver,Braun,8360cc,ブラウン シリーズ8 8360cc,,,,,false,false
+shaver,Braun,8365cc,ブラウン シリーズ8 8365cc,,,,,false,false
+shaver,Braun,8370cc,ブラウン シリーズ8 8370cc,,,,,false,false
+shaver,Braun,8385cc,ブラウン シリーズ8 8385cc,,,,,false,false
+shaver,Braun,8390cc,ブラウン シリーズ8 8390cc,,,,,false,false
+shaver,Braun,8391cc,ブラウン シリーズ8 8391cc,,,,,false,false
+shaver,Braun,8410s,ブラウン シリーズ8 8410s,,,,,false,false
+shaver,Braun,8413s,ブラウン シリーズ8 8413s,,,,,false,false
+shaver,Braun,8417s,ブラウン シリーズ8 8417s,,,,,false,false
+shaver,Braun,8450cc,ブラウン シリーズ8 8450cc,,,,,false,false
+shaver,Braun,8460cc,ブラウン シリーズ8 8460cc,,,,,false,false
+shaver,Braun,8463cc,ブラウン シリーズ8 8463cc,,,,,false,false
+shaver,Braun,8467cc,ブラウン シリーズ8 8467cc,,,,,false,false
+shaver,Braun,8510s,ブラウン シリーズ8 8510s,,,,,false,false
+shaver,Braun,8513s,ブラウン シリーズ8 8513s,,,,,false,false
+shaver,Braun,8517s,ブラウン シリーズ8 8517s,,,,,false,false
+shaver,Braun,8560cc,ブラウン シリーズ8 8560cc,,,,,false,false
+shaver,Braun,8563cc,ブラウン シリーズ8 8563cc,,,,,false,false
+shaver,Braun,8567cc,ブラウン シリーズ8 8567cc,,,,,false,false
+shaver,Braun,8603se,ブラウン シリーズ8 8603se,,,,,false,false
+shaver,Braun,8613s,ブラウン シリーズ8 8613s,,,,,false,false
+shaver,Braun,8617s,ブラウン シリーズ8 8617s,,,,,false,false
+shaver,Braun,8663cc,ブラウン シリーズ8 8663cc,,,,,false,false
+shaver,Braun,8667cc,ブラウン シリーズ8 8667cc,,,,,false,false
+shaver,Braun,9030s,ブラウン シリーズ9 9030s,,,,,false,false
+shaver,Braun,9040s,ブラウン シリーズ9 9040s,,,,,false,false
+shaver,Braun,9050cc,ブラウン シリーズ9 9050cc,,,,,false,false
+shaver,Braun,9070cc,ブラウン シリーズ9 9070cc,,,,,false,false
+shaver,Braun,9075cc,ブラウン シリーズ9 9075cc,,,,,false,false
+shaver,Braun,9090cc,ブラウン シリーズ9 9090cc,,,,,false,false
+shaver,Braun,9093s,ブラウン シリーズ9 9093s,,,,,false,false
+shaver,Braun,9095cc,ブラウン シリーズ9 9095cc,,,,,false,false
+shaver,Braun,9240s,ブラウン シリーズ9 9240s,,,,,false,false
+shaver,Braun,9242s,ブラウン シリーズ9 9242s,,,,,false,false
+shaver,Braun,9250cc,ブラウン シリーズ9 9250cc,,,,,false,false
+shaver,Braun,9260s,ブラウン シリーズ9 9260s,,,,,false,false
+shaver,Braun,9280cc,ブラウン シリーズ9 9280cc,,,,,false,false
+shaver,Braun,9290cc-E4,ブラウン シリーズ9 9290cc-E4,,,,,false,false
+shaver,Braun,9291cc,ブラウン シリーズ9 9291cc,,,,,false,false
+shaver,Braun,9292cc,ブラウン シリーズ9 9292cc,,,,,false,false
+shaver,Braun,9293s,ブラウン シリーズ9 9293s,,,,,false,false
+shaver,Braun,9295cc,ブラウン シリーズ9 9295cc,,,,,false,false
+shaver,Braun,9296cc,ブラウン シリーズ9 9296cc,,,,,false,false
+shaver,Braun,9297cc,ブラウン シリーズ9 9297cc,,,,,false,false
+shaver,Braun,9299cc,ブラウン シリーズ9 9299cc,,,,,false,false
+shaver,Braun,9299s,ブラウン シリーズ9 9299s,,,,,false,false
+shaver,Braun,9310s,ブラウン シリーズ9 9310s,,,,,false,false
+shaver,Braun,9320s,ブラウン シリーズ9 9320s,,,,,false,false
+shaver,Braun,9340s,ブラウン シリーズ9 9340s,,,,,false,false
+shaver,Braun,9345s,ブラウン シリーズ9 9345s,,,,,false,false
+shaver,Braun,9350cc,ブラウン シリーズ9 9350cc,,,,,false,false
+shaver,Braun,9350s,ブラウン シリーズ9 9350s,,,,,false,false
+shaver,Braun,9355s,ブラウン シリーズ9 9355s,,,,,false,false
+shaver,Braun,9359cc,ブラウン シリーズ9 9359cc,,,,,false,false
+shaver,Braun,9360cc,ブラウン シリーズ9 9360cc,,,,,false,false
+shaver,Braun,9365cc,ブラウン シリーズ9 9365cc,,,,,false,false
+shaver,Braun,9370cc-SP,ブラウン シリーズ9 9370cc-SP,,,,,false,false
+shaver,Braun,9375cc,ブラウン シリーズ9 9375cc,,,,,false,false
+shaver,Braun,9381cc,ブラウン シリーズ9 9381cc,,,,,false,false
+shaver,Braun,9384cc,ブラウン シリーズ9 9384cc,,,,,false,false
+shaver,Braun,9390cc,ブラウン シリーズ9 9390cc,,,,,false,false
+shaver,Braun,9394cc,ブラウン シリーズ9 9394cc,,,,,false,false
+shaver,Braun,9395cc,ブラウン シリーズ9 9395cc,,,,,false,false
+shaver,Braun,9399s-SP,ブラウン シリーズ9 9399s-SP,,,,,false,false
+shaver,Braun,9410s,ブラウン シリーズ9 9410s,,,,,false,false
+shaver,Braun,9415s,ブラウン シリーズ9 9415s,,,,,false,false
+shaver,Braun,9417s,ブラウン シリーズ9 9417s,,,,,false,false
+shaver,Braun,9419s,ブラウン シリーズ9 9419s,,,,,false,false
+shaver,Braun,9430s-V,ブラウン シリーズ9 9430s-V,,,,,false,false
+shaver,Braun,9435s-V,ブラウン シリーズ9 9435s-V,,,,,false,false
+shaver,Braun,9437s-V,ブラウン シリーズ9 9437s-V,,,,,false,false
+shaver,Braun,9450cc,ブラウン シリーズ9 9450cc,,,,,false,false
+shaver,Braun,9455cc,ブラウン シリーズ9 9455cc,,,,,false,false
+shaver,Braun,9457cc,ブラウン シリーズ9 9457cc,,,,,false,false
+shaver,Braun,9465cc,ブラウン シリーズ9 9465cc,,,,,false,false
+shaver,Braun,9466cc,ブラウン シリーズ9 9466cc,,,,,false,false
+shaver,Braun,9467cc,ブラウン シリーズ9 9467cc,,,,,false,false
+shaver,Braun,9475cc,ブラウン シリーズ9 9475cc,,,,,false,false
+shaver,Braun,9476cc,ブラウン シリーズ9 9476cc,,,,,false,false
+shaver,Braun,9477cc,ブラウン シリーズ9 9477cc,,,,,false,false
+shaver,Braun,9480cc,ブラウン シリーズ9 9480cc,,,,,false,false
+shaver,Braun,9486cc,ブラウン シリーズ9 9486cc,,,,,false,false
+shaver,Braun,9487cc,ブラウン シリーズ9 9487cc,,,,,false,false
+shaver,Braun,9515s,ブラウン シリーズ9 9515s,,,,,false,false
+shaver,Braun,9516s,ブラウン シリーズ9 9516s,,,,,false,false
+shaver,Braun,9517s,ブラウン シリーズ9 9517s,,,,,false,false
+shaver,Braun,9530s,ブラウン シリーズ9 9530s,,,,,false,false
+shaver,Braun,9535s,ブラウン シリーズ9 9535s,,,,,false,false
+shaver,Braun,9537s,ブラウン シリーズ9 9537s,,,,,false,false
+shaver,Braun,9551cc,ブラウン シリーズ9 9551cc,,,,,false,false
+shaver,Braun,9555cc,ブラウン シリーズ9 9555cc,,,,,false,false
+shaver,Braun,9556cc,ブラウン シリーズ9 9556cc,,,,,false,false
+shaver,Braun,9560cc,ブラウン シリーズ9 9560cc,,,,,false,false
+shaver,Braun,9566cc,ブラウン シリーズ9 9566cc,,,,,false,false
+shaver,Braun,9567cc,ブラウン シリーズ9 9567cc,,,,,false,false
+shaver,Braun,9575cc,ブラウン シリーズ9 9575cc,,,,,false,false
+shaver,Braun,9576cc,ブラウン シリーズ9 9576cc,,,,,false,false
+shaver,Braun,9577cc,ブラウン シリーズ9 9577cc,,,,,false,false
+shaver,Braun,9585cc,ブラウン シリーズ9 9585cc,,,,,false,false
+shaver,Braun,9586cc,ブラウン シリーズ9 9586cc,,,,,false,false
+shaver,Braun,9587cc,ブラウン シリーズ9 9587cc,,,,,false,false
+shaver,Braun,9610s,ブラウン シリーズ9 9610s,,,,,false,false
+shaver,Braun,9615si,ブラウン シリーズ9 9615si,,,,,false,false
+shaver,Braun,9617s,ブラウン シリーズ9 9617s,,,,,false,false
+shaver,Braun,9650cc,ブラウン シリーズ9 9650cc,,,,,false,false
+shaver,Braun,9655cce,ブラウン シリーズ9 9655cce,,,,,false,false
+shaver,Braun,9657cc,ブラウン シリーズ9 9657cc,,,,,false,false
+shaver,Braun,9660cc,ブラウン シリーズ9 9660cc,,,,,false,false
+shaver,Braun,9660ccps,ブラウン シリーズ9 9660ccps,,,,,false,false
+shaver,Braun,9665cc,ブラウン シリーズ9 9665cc,,,,,false,false
+shaver,Braun,9667cc,ブラウン シリーズ9 9667cc,,,,,false,false
+shaver,Braun,9670cc,ブラウン シリーズ9 9670cc,,,,,false,false
+shaver,Braun,9677cc,ブラウン シリーズ9 9677cc,,,,,false,false
+shaver,Braun,9680cc,ブラウン シリーズ9 9680cc,,,,,false,false
+shaver,Braun,9687cc,ブラウン シリーズ9 9687cc,,,,,false,false
+shaver,Braun,BS1775,ブラウン BS1775,,,,,false,false
+shaver,Braun,BS2675,ブラウン BS2675,,,,,false,false
+shaver,Braun,BS2865,ブラウン BS2865,,,,,false,false
+shaver,Braun,BS3500,ブラウン BS3500,,,,,false,false
+shaver,Braun,BS4735,ブラウン BS4735,,,,,false,false
+shaver,Braun,BS4736,ブラウン BS4736,,,,,false,false
+shaver,Braun,BS4739,ブラウン BS4739,,,,,false,false
+shaver,Braun,BS4746,ブラウン BS4746,,,,,false,false
+shaver,Braun,BS4747,ブラウン BS4747,,,,,false,false
+shaver,Braun,BS4776,ブラウン BS4776,,,,,false,false
+shaver,Braun,BS4846,ブラウン BS4846,,,,,false,false
+shaver,Braun,BS4876,ブラウン BS4876,,,,,false,false
+shaver,Braun,BS5000,ブラウン BS5000,,,,,false,false
+shaver,Braun,BS5300,ブラウン BS5300,,,,,false,false
+shaver,Braun,BS5302,ブラウン BS5302,,,,,false,false
+shaver,Braun,BS5313,ブラウン BS5313,,,,,false,false
+shaver,Braun,BS5314,ブラウン BS5314,,,,,false,false
+shaver,Braun,BS5315,ブラウン BS5315,,,,,false,false
+shaver,Braun,BS5316,ブラウン BS5316,,,,,false,false
+shaver,Braun,BS5413,ブラウン BS5413,,,,,false,false
+shaver,Braun,BS5414,ブラウン BS5414,,,,,false,false
+shaver,Braun,BS5415,ブラウン BS5415,,,,,false,false
+shaver,Braun,BS5416,ブラウン BS5416,,,,,false,false
+shaver,Braun,BS5417,ブラウン BS5417,,,,,false,false
+shaver,Braun,BS5418,ブラウン BS5418,,,,,false,false
+shaver,Braun,BS5427,ブラウン BS5427,,,,,false,false
+shaver,Braun,BS5441,ブラウン BS5441,,,,,false,false
+shaver,Braun,BS5442,ブラウン BS5442,,,,,false,false
+shaver,Braun,BS5455,ブラウン BS5455,,,,,false,false
+shaver,Braun,BS5510,ブラウン BS5510,,,,,false,false
+shaver,Braun,BS5515,ブラウン BS5515,,,,,false,false
+shaver,Braun,BS5530,ブラウン BS5530,,,,,false,false
+shaver,Braun,BS5550,ブラウン BS5550,,,,,false,false
+shaver,Braun,BS5610,ブラウン BS5610,,,,,false,false
+shaver,Braun,BS5611,ブラウン BS5611,,,,,false,false
+shaver,Braun,BS5612,ブラウン BS5612,,,,,false,false
+shaver,Braun,BS5613,ブラウン BS5613,,,,,false,false
+shaver,Braun,BS5614,ブラウン BS5614,,,,,false,false
+shaver,Braun,BS5691,ブラウン BS5691,,,,,false,false
+shaver,Braun,BS5761,ブラウン BS5761,,,,,false,false
+shaver,Braun,BS5763,ブラウン BS5763,,,,,false,false
+shaver,Braun,BS5765,ブラウン BS5765,,,,,false,false
+shaver,Braun,BS5770,ブラウン BS5770,,,,,false,false
+shaver,Braun,BS5771,ブラウン BS5771,,,,,false,false
+shaver,Braun,BS5774,ブラウン BS5774,,,,,false,false
+shaver,Braun,BS5775,ブラウン BS5775,,,,,false,false
+shaver,Braun,BS5776,ブラウン BS5776,,,,,false,false
+shaver,Braun,BS5790,ブラウン BS5790,,,,,false,false
+shaver,Braun,BS5791,ブラウン BS5791,,,,,false,false
+shaver,Braun,BS5795,ブラウン BS5795,,,,,false,false
+shaver,Braun,BS5874,ブラウン BS5874,,,,,false,false
+shaver,Braun,BS5875,ブラウン BS5875,,,,,false,false
+shaver,Braun,BS5876,ブラウン BS5876,,,,,false,false
+shaver,Braun,BS5877,ブラウン BS5877,,,,,false,false
+shaver,Braun,BS5878,ブラウン BS5878,,,,,false,false
+shaver,Braun,BS5884,ブラウン BS5884,,,,,false,false
+shaver,Braun,BS5885,ブラウン BS5885,,,,,false,false
+shaver,Braun,BS5886,ブラウン BS5886,,,,,false,false
+shaver,Braun,BS5887,ブラウン BS5887,,,,,false,false
+shaver,Braun,BS5888,ブラウン BS5888,,,,,false,false
+shaver,Braun,BS5895,ブラウン BS5895,,,,,false,false
+shaver,Braun,BS5897,ブラウン BS5897,,,,,false,false
+shaver,Braun,BS6510,ブラウン BS6510,,,,,false,false
+shaver,Braun,BS6512,ブラウン BS6512,,,,,false,false
+shaver,Braun,BS6515,ブラウン BS6515,,,,,false,false
+shaver,Braun,BS6520,ブラウン BS6520,,,,,false,false
+shaver,Braun,BS6521,ブラウン BS6521,,,,,false,false
+shaver,Braun,BS6525,ブラウン BS6525,,,,,false,false
+shaver,Braun,BS6550,ブラウン BS6550,,,,,false,false
+shaver,Braun,BS7497,ブラウン BS7497,,,,,false,false
+shaver,Braun,BS7505,ブラウン BS7505,,,,,false,false
+shaver,Braun,BS7510,ブラウン BS7510,,,,,false,false
+shaver,Braun,BS7511,ブラウン BS7511,,,,,false,false
+shaver,Braun,BS7514,ブラウン BS7514,,,,,false,false
+shaver,Braun,BS7515,ブラウン BS7515,,,,,false,false
+shaver,Braun,BS7526,ブラウン BS7526,,,,,false,false
+shaver,Braun,BS7540,ブラウン BS7540,,,,,false,false
+shaver,Braun,BS7570,ブラウン BS7570,,,,,false,false
+shaver,Braun,BS7630,ブラウン BS7630,,,,,false,false
+shaver,Braun,BS7640,ブラウン BS7640,,,,,false,false
+shaver,Braun,BS7650,ブラウン BS7650,,,,,false,false
+shaver,Braun,BS7680,ブラウン BS7680,,,,,false,false
+shaver,Braun,BS7785,ブラウン BS7785,,,,,false,false
+shaver,Braun,BS8374,ブラウン BS8374,,,,,false,false
+shaver,Braun,BS8377,ブラウン BS8377,,,,,false,false
+shaver,Braun,BS8385,ブラウン BS8385,,,,,false,false
+shaver,Braun,BS8581,ブラウン BS8581,,,,,false,false
+shaver,Braun,BS8585,ブラウン BS8585,,,,,false,false
+shaver,Braun,BS8590,ブラウン BS8590,,,,,false,false
+shaver,Braun,BS8595,ブラウン BS8595,,,,,false,false
+shaver,Braun,BS8781,ブラウン BS8781,,,,,false,false
+shaver,Braun,BS8783,ブラウン BS8783,,,,,false,false
+shaver,Braun,BS8785,ブラウン BS8785,,,,,false,false
+shaver,Braun,BS8790,ブラウン BS8790,,,,,false,false
+shaver,Braun,BS8795,ブラウン BS8795,,,,,false,false
+shaver,Braun,BS8985,ブラウン BS8985,,,,,false,false
+shaver,Braun,BS8986,ブラウン BS8986,,,,,false,false
+shaver,Braun,BS8987,ブラウン BS8987,,,,,false,false
+shaver,Braun,BS8990,ブラウン BS8990,,,,,false,false
+shaver,Braun,BS8991,ブラウン BS8991,,,,,false,false
+shaver,Braun,BS8995,ブラウン BS8995,,,,,false,false
+shaver,Braun,BS9565,ブラウン BS9565,,,,,false,false
+shaver,Braun,BS9566,ブラウン BS9566,,,,,false,false
+shaver,Braun,BS9581,ブラウン BS9581,,,,,false,false
+shaver,Braun,BS9585,ブラウン BS9585,,,,,false,false
+shaver,Braun,BS9591E3,ブラウン BS9591E3,,,,,false,false
+shaver,Braun,BS9595,ブラウン BS9595,,,,,false,false
+shaver,Braun,BS9781,ブラウン BS9781,,,,,false,false
+shaver,Braun,BS9782,ブラウン BS9782,,,,,false,false
+shaver,Braun,BS9785,ブラウン BS9785,,,,,false,false
+shaver,Braun,BS9791E4,ブラウン BS9791E4,,,,,false,false
+shaver,Braun,BS9795,ブラウン BS9795,,,,,false,false
+shaver,Braun,CT3ccE9,ブラウン CT3ccE9,,,,,false,false
+shaver,Braun,CT4s,ブラウン CT4s,,,,,false,false
+shaver,Braun,CT6cc,ブラウン CT6cc,,,,,false,false
+shaver,Braun,M1000-c,ブラウン M1000-c,,,,,false,false
+shaver,Braun,M1001,ブラウン M1001,,,,,false,false
+shaver,Braun,M1010-c,ブラウン M1010-c,,,,,false,false
+shaver,Braun,M1011-c,ブラウン M1011-c,,,,,false,false
+shaver,Braun,M1012-c,ブラウン M1012-c,,,,,false,false
+shaver,Braun,M1013-c,ブラウン M1013-c,,,,,false,false
+shaver,Braun,MG5050,ブラウン MG5050,,,,,false,false
+shaver,Braun,NEVO11000C,ブラウン NEVO NEVO11000C,,,,,false,false
+shaver,Braun,NEVO11010C,ブラウン NEVO NEVO11010C,,,,,false,false
+shaver,Braun,NEVO15000C,ブラウン NEVO NEVO15000C,,,,,false,false
+shaver,Braun,NEVO15010C,ブラウン NEVO NEVO15010C,,,,,false,false
+shaver,Braun,NEVO15105C,ブラウン NEVO NEVO15105C,,,,,false,false
+shaver,Braun,NEVO15115C,ブラウン NEVO NEVO15115C,,,,,false,false
+shaver,Braun,SC1 Classic,ブラウン SC1 Classic,,,,,false,false
+shaver,Braun,SC2 Sportive,ブラウン SC2 Sportive,,,,,false,false
+shaver,Braun,WF1s,ブラウン WF1s,,,,,false,false
+shaver,Braun,WF2s,ブラウン WF2s,,,,,false,false
+shaver,Braun,XT3000,ブラウン XT3000,,,,,false,false
+shaver,Braun,XT5000,ブラウン XT5000,,,,,false,false
+shaver,Braun,XT5000-b,ブラウン XT5000-b,,,,,false,false
+shaver,Braun,XT5200,ブラウン XT5200,,,,,false,false
+shaver,Braun,XT5200-b,ブラウン XT5200-b,,,,,false,false
+shaver,Braun,XT5300,ブラウン XT5300,,,,,false,false
+shaver,Braun,XT5300-b,ブラウン XT5300-b,,,,,false,false
+shaver,Braun,Z-50(B),ブラウン Z-50(B),,,,,false,false
+shaver,Braun,Z-50(R),ブラウン Z-50(R),,,,,false,false
+shaver,Braun,Z-50(S),ブラウン Z-50(S),,,,,false,false
+shaver,Braun,cruZer5 face,ブラウン cruZer5 face,,,,,false,false
+shaver,Braun,cruZer6 face,ブラウン cruZer6 face,,,,,false,false

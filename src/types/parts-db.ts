@@ -6,6 +6,7 @@
 export type AliasType =
   | "model_number"
   | "color_variant"
+  | "variant"
   | "retailer_sku"
   | "other";
 
@@ -42,8 +43,29 @@ export type Device = {
   description: string | null;
   /** メーカー資料で新商品と表記されたもの */
   is_new_model: boolean;
+  /** PDF で「各種」とある基本型番。検索時にサフィックスを削って一致させる */
+  has_variants: boolean;
   created_at: string;
   updated_at: string;
+};
+
+export type DeviceTypeNumber = {
+  id: string;
+  brand: string;
+  type_number: string;
+  device_id: string;
+  source_url: string;
+  created_at: string;
+};
+
+export type PartSuccessor = {
+  id: string;
+  old_part_number: string;
+  old_brand: string;
+  successor_part_id: string;
+  source_url: string;
+  note: string | null;
+  created_at: string;
 };
 
 export type DeviceAlias = {

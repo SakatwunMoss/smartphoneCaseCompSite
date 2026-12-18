@@ -36,13 +36,17 @@ export async function generateMetadata({
 }
 
 function DeviceResultCard({ hit }: { hit: Extract<SearchHit, { kind: "device" }> }) {
-  const { device } = hit;
+  const { device, match } = hit;
   return (
     <Link
       href={`/models/${device.slug}`}
       className="block rounded-xl border border-gray-200 bg-white p-5 transition-colors hover:border-orange-300 hover:bg-orange-50/30"
     >
-      <p className="mb-1 text-xs font-medium text-orange-600">本体</p>
+      <p className="mb-1 text-xs font-medium text-orange-600">
+        本体
+        {match === "type_number" ? " · タイプ番号" : null}
+        {match === "variant_fallback" ? " · 各種派生を含む" : null}
+      </p>
       <h2 className="text-lg font-medium text-gray-900">{device.name}</h2>
       <dl className="mt-3 grid grid-cols-1 gap-1 text-sm text-gray-600 sm:grid-cols-3">
         <div>
@@ -58,6 +62,14 @@ function DeviceResultCard({ hit }: { hit: Extract<SearchHit, { kind: "device" }>
           <dd className="inline">{device.model_number}</dd>
         </div>
       </dl>
+      {device.has_variants ? (
+        <p className="mt-2 text-xs text-gray-500">各種派生型番を含む</p>
+      ) : null}
+      {device.type_numbers && device.type_numbers.length > 0 ? (
+        <p className="mt-1 text-xs text-gray-500">
+          タイプ番号: {device.type_numbers.join(", ")}
+        </p>
+      ) : null}
     </Link>
   );
 }
@@ -87,6 +99,27 @@ function PartResultCard({ hit }: { hit: Extract<SearchHit, { kind: "part" }> }) 
           <dd className="inline">{part.part_number}</dd>
         </div>
       </dl>
+    </Link>
+  );
+}
+
+function SuccessorResultCard({
+  hit,
+}: {
+  hit: Extract<SearchHit, { kind: "successor" }>;
+}) {
+  const { successor, old_part_number } = hit;
+  return (
+    <Link
+      href={`/parts/${successor.slug}`}
+      className="block rounded-xl border border-amber-300 bg-amber-50/40 p-5 transition-colors hover:border-orange-300 hover:bg-orange-50/30"
+    >
+      <p className="mb-1 text-xs font-medium text-amber-800">販売終了 · 後継品あり</p>
+      <h2 className="text-lg font-medium text-gray-900">{successor.name}</h2>
+      <p className="mt-2 text-sm text-gray-700">
+        この替刃（{old_part_number}）は販売終了しています。後継品は{" "}
+        <span className="font-medium">{successor.part_number}</span> です。
+      </p>
     </Link>
   );
 }
@@ -153,13 +186,17 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                   key={
                     hit.kind === "device"
                       ? `device-${hit.device.id}`
-                      : `part-${hit.part.id}`
+                      : hit.kind === "part"
+                        ? `part-${hit.part.id}`
+                        : `successor-${hit.old_part_number}-${hit.successor.id}`
                   }
                 >
                   {hit.kind === "device" ? (
                     <DeviceResultCard hit={hit} />
-                  ) : (
+                  ) : hit.kind === "part" ? (
                     <PartResultCard hit={hit} />
+                  ) : (
+                    <SuccessorResultCard hit={hit} />
                   )}
                 </li>
               ))}
