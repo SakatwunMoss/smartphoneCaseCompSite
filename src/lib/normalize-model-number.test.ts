@@ -6,6 +6,7 @@
 import assert from "node:assert/strict";
 
 import {
+  buildBrandSlug,
   buildModelSlug,
   buildPartSlug,
   normalizeModelNumber,
@@ -50,6 +51,8 @@ import {
   assert.equal(buildPartSlug("Panasonic", "ES9013"), "panasonic-es9013");
   assert.equal(buildModelSlug("Braun", "51-B1000s"), "braun-51-b1000s");
   assert.equal(buildPartSlug("Braun", "F/C94M"), "braun-fc94m");
+  assert.equal(buildBrandSlug("Braun"), "braun");
+  assert.equal(buildBrandSlug("Panasonic"), "panasonic");
 }
 
 console.log("normalize-model-number: all tests passed");

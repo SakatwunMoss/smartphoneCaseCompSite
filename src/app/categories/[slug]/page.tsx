@@ -9,6 +9,7 @@ import {
   getStaticCategoryParams,
 } from "@/lib/catalog";
 import { buildPageMetadata } from "@/lib/metadata";
+import { buildBrandSlug } from "@/lib/normalize-model-number";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -89,7 +90,12 @@ export default async function CategoryPage({ params }: PageProps) {
                   id={`brand-${brand}`}
                   className="mb-3 text-xl font-semibold tracking-tight text-gray-900"
                 >
-                  {brand}
+                  <Link
+                    href={`/brands/${buildBrandSlug(brand)}`}
+                    className="transition-colors hover:text-orange-600"
+                  >
+                    {brand}
+                  </Link>
                 </h2>
                 <ul className="divide-y divide-gray-100 rounded-xl border border-gray-200 bg-white">
                   {(byBrand.get(brand) ?? []).map((device) => (

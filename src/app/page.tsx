@@ -15,6 +15,7 @@ import {
   HOME_TITLE,
   buildPageMetadata,
 } from "@/lib/metadata";
+import { buildBrandSlug } from "@/lib/normalize-model-number";
 import { SITE_CATCH, SITE_NAME } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -177,36 +178,25 @@ export default function Home() {
               メーカーから探す
             </h2>
             <p className="mb-5 text-sm text-gray-600">
-              登録済みメーカーです。本体一覧は各カテゴリページから確認できます。
+              メーカーを選ぶと、シリーズ別の本体一覧と替刃一覧を確認できます。
             </p>
             {brands.length === 0 ? (
               <p className="rounded-xl border border-dashed border-gray-300 bg-gray-50 px-5 py-8 text-center text-sm text-gray-500">
                 メーカーはまだ登録されていません。
               </p>
             ) : (
-              <>
-                <ul className="flex flex-wrap gap-2">
-                  {brands.map((brand) => (
-                    <li key={brand}>
-                      <span className="inline-flex rounded-full border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-800">
-                        {brand}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                {categories.length > 0 ? (
-                  <p className="mt-4 text-sm text-gray-500">
-                    メーカー別の本体一覧は各{" "}
+              <ul className="flex flex-wrap gap-2">
+                {brands.map((brand) => (
+                  <li key={brand}>
                     <Link
-                      href={`/categories/${categories[0].slug}`}
-                      className="text-orange-600 underline-offset-2 hover:underline"
+                      href={`/brands/${buildBrandSlug(brand)}`}
+                      className="inline-flex rounded-full border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-800 transition-colors hover:border-orange-300 hover:bg-orange-50/50 hover:text-orange-800"
                     >
-                      カテゴリページ
+                      {brand}
                     </Link>
-                    から確認できます。
-                  </p>
-                ) : null}
-              </>
+                  </li>
+                ))}
+              </ul>
             )}
           </section>
         </div>

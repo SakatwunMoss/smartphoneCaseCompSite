@@ -4,9 +4,11 @@ import {
   getAllCategories,
   getAllDevices,
   getAllParts,
+  getBrands,
   getCatalogGeneratedAt,
 } from "@/lib/catalog";
 import { columns } from "@/lib/columns";
+import { buildBrandSlug } from "@/lib/normalize-model-number";
 import { SITE_URL } from "@/lib/site";
 
 /** 静的ページ用の固定 lastModified（コンテンツ大きく変えたら更新する） */
@@ -16,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const devices = getAllDevices();
   const parts = getAllParts();
   const categories = getAllCategories();
+  const brands = getBrands();
   const catalogGeneratedAt = new Date(getCatalogGeneratedAt());
 
   const staticPages: MetadataRoute.Sitemap = [
@@ -70,6 +73,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  const brandPages: MetadataRoute.Sitemap = brands.map((brand) => ({
+    url: `${SITE_URL}/brands/${buildBrandSlug(brand)}`,
+    lastModified: catalogGeneratedAt,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
   const devicePages: MetadataRoute.Sitemap = devices.map((device) => ({
     url: `${SITE_URL}/models/${device.slug}`,
     lastModified: catalogGeneratedAt,
@@ -94,6 +104,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticPages,
     ...categoryPages,
+    ...brandPages,
     ...devicePages,
     ...partPages,
     ...columnPages,

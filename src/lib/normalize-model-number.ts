@@ -47,6 +47,11 @@ export function buildModelSlug(brand: string, modelNumber: string): string {
   return `${brandSlug}-${modelSlug}`;
 }
 
+/** メーカーページ用。buildModelSlug と同じ正規化ルール */
+export function buildBrandSlug(brand: string): string {
+  return slugifySegment(brand);
+}
+
 /** 部品ページ用。buildModelSlug と同じ規則 */
 export function buildPartSlug(brand: string, partNumber: string): string {
   return buildModelSlug(brand, partNumber);
