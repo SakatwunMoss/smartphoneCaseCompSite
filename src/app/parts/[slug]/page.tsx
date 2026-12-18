@@ -166,6 +166,7 @@ export default async function PartPage({ params }: PageProps) {
           </h2>
           <OfferPriceList
             offers={part.offers}
+            isDiscontinued={part.is_discontinued}
             searchPart={{
               part_number: part.part_number,
               jan_code: part.jan_code,

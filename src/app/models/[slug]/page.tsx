@@ -150,6 +150,7 @@ function PartCard({ part }: { part: CatalogDevicePart }) {
         <h4 className="mb-2 text-sm font-medium text-gray-800">価格一覧</h4>
         <OfferPriceList
           offers={part.offers}
+          isDiscontinued={part.is_discontinued}
           searchPart={{
             part_number: part.part_number,
             jan_code: part.jan_code,

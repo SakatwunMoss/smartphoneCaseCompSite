@@ -12,6 +12,8 @@ import {
 type OfferPriceListProps = {
   offers: CatalogOffer[];
   emptyMessage?: string;
+  /** 生産終了品のとき、オファー0件メッセージとあわせて表示 */
+  isDiscontinued?: boolean;
   /** 検索リンク用。品番必須、JAN があれば優先 */
   searchPart?: {
     part_number: string;
@@ -21,7 +23,8 @@ type OfferPriceListProps = {
 
 export function OfferPriceList({
   offers,
-  emptyMessage = "現在、掲載中の価格情報はありません。",
+  emptyMessage = "取り扱いショップが見つかりませんでした",
+  isDiscontinued = false,
   searchPart,
 }: OfferPriceListProps) {
   const sorted = [...offers].sort(
@@ -36,7 +39,12 @@ export function OfferPriceList({
   return (
     <div className="space-y-3">
       {sorted.length === 0 ? (
-        <p className="text-sm text-gray-500">{emptyMessage}</p>
+        <div className="space-y-1 text-sm text-gray-500">
+          <p>{emptyMessage}</p>
+          {isDiscontinued ? (
+            <p>この部品は生産終了品です。在庫があるショップが見つかる場合があります。</p>
+          ) : null}
+        </div>
       ) : (
         <ul className="divide-y divide-gray-100 rounded-xl border border-gray-200 bg-white">
           {sorted.map((offer) => (

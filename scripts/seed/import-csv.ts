@@ -2,13 +2,16 @@
  * data/seed/*.csv を読み、検証してから Supabase に upsert する。
  *
  * 使い方:
- *   npm run seed:import:dry   # 差分・エラーのみ（書き込まない）
- *   npm run seed:import       # 本番 upsert
+ *   npm run seed:import:dry          # 差分・エラーのみ（書き込まない）
+ *   npm run seed:import              # 本番 upsert
+ *   npm run seed:import -- --prune   # CSV に無い devices/parts/aliases/device_parts を削除
+ *   npm run seed:import:dry -- --prune
  *
  * 前提:
- *   - categories（shaver / toothbrush）はスクリプト側で upsert する
+ *   - categories は CSV で使われている slug だけ upsert（空カテゴリは --prune で削除可）
  *   - normalized_* と slug は CSV に不要（自動生成）
  *   - devices.model_number は device_aliases(alias_type=model_number) に自動登録
+ *   - part_offers は同期側管理のため --prune 対象外
  */
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
@@ -25,6 +28,7 @@ import {
 
 const SEED_DIR = resolve(process.cwd(), "data/seed");
 const DRY_RUN = process.argv.includes("--dry-run");
+const PRUNE = process.argv.includes("--prune");
 
 const ALIAS_TYPES = new Set([
   "model_number",
@@ -457,10 +461,16 @@ function validateAndNormalize(raw: {
 
 async function ensureCategories(
   supabase: SupabaseClient,
+  usedSlugs: Set<string>,
 ): Promise<Map<string, string>> {
+  const toUpsert = INITIAL_CATEGORIES.filter((c) => usedSlugs.has(c.slug));
+  if (toUpsert.length === 0) {
+    throw new Error("CSV に有効な category_slug がありません");
+  }
+
   const { error: upsertError } = await supabase
     .from("categories")
-    .upsert([...INITIAL_CATEGORIES], { onConflict: "slug" });
+    .upsert([...toUpsert], { onConflict: "slug" });
   if (upsertError) {
     throw new Error(`categories upsert failed: ${upsertError.message}`);
   }
@@ -470,7 +480,7 @@ async function ensureCategories(
     .select("id, slug")
     .in(
       "slug",
-      INITIAL_CATEGORIES.map((c) => c.slug),
+      toUpsert.map((c) => c.slug),
     );
   if (error) {
     throw new Error(`categories select failed: ${error.message}`);
@@ -480,12 +490,188 @@ async function ensureCategories(
   for (const row of data ?? []) {
     map.set(row.slug, row.id);
   }
-  for (const cat of INITIAL_CATEGORIES) {
+  for (const cat of toUpsert) {
     if (!map.has(cat.slug)) {
       throw new Error(`category slug が取得できません: ${cat.slug}`);
     }
   }
   return map;
+}
+
+type PrunePlan = {
+  devices: { id: string; brand: string; model_number: string }[];
+  parts: { id: string; brand: string; part_number: string }[];
+  aliases: { id: string; alias: string; device_id: string }[];
+  deviceParts: { id: string; device_id: string; part_id: string }[];
+  categories: { id: string; slug: string }[];
+};
+
+function linkCsvKey(row: {
+  device_brand: string;
+  device_model_number: string;
+  part_brand: string;
+  part_number: string;
+}) {
+  return [
+    row.device_brand,
+    row.device_model_number,
+    row.part_brand,
+    row.part_number,
+  ].join("::");
+}
+
+async function planPrune(
+  supabase: SupabaseClient,
+  csvDeviceKeys: Set<string>,
+  csvPartKeys: Set<string>,
+  csvLinkKeys: Set<string>,
+  plannedAliasNorms: Set<string>,
+  csvCategorySlugs: Set<string>,
+): Promise<PrunePlan> {
+  const { data: dbDevices, error: dErr } = await supabase
+    .from("devices")
+    .select("id, brand, model_number, category_id");
+  if (dErr) throw new Error(`prune devices select: ${dErr.message}`);
+
+  const { data: dbParts, error: pErr } = await supabase
+    .from("parts")
+    .select("id, brand, part_number, category_id");
+  if (pErr) throw new Error(`prune parts select: ${pErr.message}`);
+
+  const { data: dbAliases, error: aErr } = await supabase
+    .from("device_aliases")
+    .select("id, alias, device_id, normalized_alias");
+  if (aErr) throw new Error(`prune aliases select: ${aErr.message}`);
+
+  const { data: dbLinks, error: lErr } = await supabase
+    .from("device_parts")
+    .select("id, device_id, part_id");
+  if (lErr) throw new Error(`prune device_parts select: ${lErr.message}`);
+
+  const { data: dbCats, error: cErr } = await supabase
+    .from("categories")
+    .select("id, slug");
+  if (cErr) throw new Error(`prune categories select: ${cErr.message}`);
+
+  const devices = (dbDevices ?? []).filter(
+    (d) => !csvDeviceKeys.has(deviceKey(d.brand, d.model_number)),
+  );
+  const parts = (dbParts ?? []).filter(
+    (p) => !csvPartKeys.has(partKey(p.brand, p.part_number)),
+  );
+
+  const keepDeviceIds = new Set(
+    (dbDevices ?? [])
+      .filter((d) => csvDeviceKeys.has(deviceKey(d.brand, d.model_number)))
+      .map((d) => d.id),
+  );
+  const keepPartIds = new Set(
+    (dbParts ?? [])
+      .filter((p) => csvPartKeys.has(partKey(p.brand, p.part_number)))
+      .map((p) => p.id),
+  );
+  const deviceIdByKey = new Map(
+    (dbDevices ?? []).map((d) => [deviceKey(d.brand, d.model_number), d.id]),
+  );
+  const partIdByKey = new Map(
+    (dbParts ?? []).map((p) => [partKey(p.brand, p.part_number), p.id]),
+  );
+
+  const csvLinkIdKeys = new Set<string>();
+  for (const key of csvLinkKeys) {
+    const [db, dm, pb, pp] = key.split("::");
+    const did = deviceIdByKey.get(`${db}::${dm}`);
+    const pid = partIdByKey.get(`${pb}::${pp}`);
+    if (did && pid) csvLinkIdKeys.add(`${did}::${pid}`);
+  }
+
+  const pruneDeviceIds = new Set(devices.map((d) => d.id));
+  const prunePartIds = new Set(parts.map((p) => p.id));
+
+  // device/part 削除で cascade されるリンクは一覧から外し、CSVに無い適合だけ明示削除
+  const deviceParts = (dbLinks ?? []).filter((l) => {
+    if (pruneDeviceIds.has(l.device_id) || prunePartIds.has(l.part_id)) {
+      return false;
+    }
+    return !csvLinkIdKeys.has(`${l.device_id}::${l.part_id}`);
+  });
+
+  const aliases = (dbAliases ?? []).filter((a) => {
+    if (pruneDeviceIds.has(a.device_id)) return false; // cascade
+    if (!keepDeviceIds.has(a.device_id)) return true;
+    return !plannedAliasNorms.has(a.normalized_alias);
+  });
+
+  const keepDeviceCatIds = new Set(
+    (dbDevices ?? [])
+      .filter((d) => keepDeviceIds.has(d.id))
+      .map((d) => d.category_id),
+  );
+  const keepPartCatIds = new Set(
+    (dbParts ?? [])
+      .filter((p) => keepPartIds.has(p.id))
+      .map((p) => p.category_id),
+  );
+
+  const categories = (dbCats ?? []).filter((cat) => {
+    if (csvCategorySlugs.has(cat.slug)) return false;
+    const stillUsed =
+      keepDeviceCatIds.has(cat.id) || keepPartCatIds.has(cat.id);
+    return !stillUsed;
+  });
+
+  return { devices, parts, aliases, deviceParts, categories };
+}
+
+function logPrunePlan(plan: PrunePlan) {
+  console.log("--- prune 予定 ---");
+  console.log(`devices: ${plan.devices.length}`);
+  for (const d of plan.devices.slice(0, 30)) {
+    console.log(`  - ${d.brand} ${d.model_number}`);
+  }
+  if (plan.devices.length > 30) console.log(`  …他 ${plan.devices.length - 30}`);
+  console.log(`parts: ${plan.parts.length}`);
+  for (const p of plan.parts.slice(0, 30)) {
+    console.log(`  - ${p.brand} ${p.part_number}`);
+  }
+  if (plan.parts.length > 30) console.log(`  …他 ${plan.parts.length - 30}`);
+  console.log(`device_aliases: ${plan.aliases.length}`);
+  console.log(`device_parts: ${plan.deviceParts.length}`);
+  console.log(`categories: ${plan.categories.length}`);
+  for (const c of plan.categories) console.log(`  - ${c.slug}`);
+  console.log("(part_offers は対象外)");
+}
+
+async function applyPrune(supabase: SupabaseClient, plan: PrunePlan) {
+  const chunk = async (ids: string[], table: string) => {
+    for (let i = 0; i < ids.length; i += 200) {
+      const slice = ids.slice(i, i + 200);
+      const { error } = await supabase.from(table).delete().in("id", slice);
+      if (error) throw new Error(`${table} prune failed: ${error.message}`);
+    }
+  };
+
+  // 依存の浅い順: links/aliases → parts/devices → categories
+  await chunk(
+    plan.deviceParts.map((r) => r.id),
+    "device_parts",
+  );
+  await chunk(
+    plan.aliases.map((r) => r.id),
+    "device_aliases",
+  );
+  await chunk(
+    plan.parts.map((r) => r.id),
+    "parts",
+  );
+  await chunk(
+    plan.devices.map((r) => r.id),
+    "devices",
+  );
+  await chunk(
+    plan.categories.map((r) => r.id),
+    "categories",
+  );
 }
 
 async function fetchExistingDevices(
@@ -654,7 +840,31 @@ async function main() {
     }
   }
 
+  const csvDeviceKeys = new Set(
+    devices.map((d) => deviceKey(d.brand, d.model_number)),
+  );
+  const csvPartKeys = new Set(parts.map((p) => partKey(p.brand, p.part_number)));
+  const csvLinkKeys = new Set(deviceParts.map((l) => linkCsvKey(l)));
+  const csvCategorySlugs = new Set([
+    ...devices.map((d) => d.category_slug),
+    ...parts.map((p) => p.category_slug),
+  ]);
+  const plannedAliasNorms = new Set(uniquePlannedAliases.keys());
+
+  let prunePlan: PrunePlan | null = null;
+  if (PRUNE) {
+    prunePlan = await planPrune(
+      supabase,
+      csvDeviceKeys,
+      csvPartKeys,
+      csvLinkKeys,
+      plannedAliasNorms,
+      csvCategorySlugs,
+    );
+  }
+
   console.log(DRY_RUN ? "=== dry-run ===" : "=== import ===");
+  if (PRUNE) console.log("(with --prune)");
   console.log(
     `devices: +${devicesInsert} / ~${devicesUpdate} (CSV ${devices.length})`,
   );
@@ -669,6 +879,10 @@ async function main() {
   );
   console.log("errors: 0");
 
+  if (prunePlan) {
+    logPrunePlan(prunePlan);
+  }
+
   if (DRY_RUN) {
     console.log("書き込みは行っていません。");
     return;
@@ -678,7 +892,7 @@ async function main() {
   devicePartsInsert = 0;
   devicePartsUpdate = 0;
 
-  const categoryIds = await ensureCategories(supabase);
+  const categoryIds = await ensureCategories(supabase, csvCategorySlugs);
 
   // devices upsert（slug 一意）。既存は brand+model_number で id を再利用
   for (const device of devices) {
@@ -840,6 +1054,13 @@ async function main() {
       existingDeviceParts.add(linkKey);
       devicePartsInsert += 1;
     }
+  }
+
+  if (prunePlan) {
+    await applyPrune(supabase, prunePlan);
+    console.log(
+      `pruned: devices ${prunePlan.devices.length}, parts ${prunePlan.parts.length}, aliases ${prunePlan.aliases.length}, device_parts ${prunePlan.deviceParts.length}, categories ${prunePlan.categories.length}`,
+    );
   }
 
   console.log(

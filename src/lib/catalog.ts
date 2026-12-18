@@ -34,7 +34,6 @@ export type CatalogOffer = {
   image_url: string | null;
   review_count: number | null;
   review_rate: number | null;
-  /** export 前の旧 catalog では欠けることがある */
   is_shipping_free?: boolean | null;
   fetched_at: string;
 };
@@ -54,14 +53,12 @@ export type CatalogDevicePart = {
   list_price: number | null;
   is_discontinued: boolean;
   interchange_group: string | null;
-  /** export 前の旧 catalog では欠けることがある */
   jan_code?: string | null;
   official_url: string | null;
   image_url: string | null;
   role: DevicePartRole;
   source_url: string;
   verified: boolean;
-  /** device_parts.verified_at */
   verified_at: string | null;
   note: string | null;
   sort_order: number;
@@ -119,7 +116,6 @@ export type CatalogPart = {
   list_price: number | null;
   is_discontinued: boolean;
   interchange_group: string | null;
-  /** export 前の旧 catalog では欠けることがある */
   jan_code?: string | null;
   official_url: string | null;
   image_url: string | null;
@@ -174,7 +170,152 @@ export type PartSearchHit = {
 
 export type SearchHit = DeviceSearchHit | PartSearchHit;
 
-const catalog = catalogData as Catalog;
+/** export が書き出す正規化 JSON（devices は part_links のみ） */
+type CatalogFilePartLink = {
+  part_id: string;
+  role: DevicePartRole;
+  source_url: string;
+  verified: boolean;
+  verified_at: string | null;
+  note: string | null;
+  sort_order: number;
+};
+
+type CatalogFileDevice = Omit<CatalogDevice, "parts"> & {
+  part_links?: CatalogFilePartLink[];
+  /** 旧形式互換 */
+  parts?: CatalogDevicePart[];
+};
+
+type CatalogFilePart = Omit<CatalogPart, "devices"> & {
+  devices?: CatalogPartDevice[];
+};
+
+type CatalogFile = {
+  generated_at: string;
+  count: Catalog["count"];
+  categories: CatalogCategory[];
+  devices: CatalogFileDevice[];
+  parts: CatalogFilePart[];
+};
+
+function hydrateCatalog(raw: CatalogFile): Catalog {
+  const partsById = new Map(raw.parts.map((p) => [p.id, p]));
+
+  // 旧形式（devices[].parts にフル埋め込み）ならそのまま使う
+  const looksLegacy = raw.devices.some(
+    (d) => Array.isArray(d.parts) && d.parts.length > 0 && !d.part_links,
+  );
+  if (looksLegacy) {
+    return {
+      generated_at: raw.generated_at,
+      count: raw.count,
+      categories: raw.categories,
+      devices: raw.devices.map((d) => ({
+        ...d,
+        parts: d.parts ?? [],
+      })),
+      parts: raw.parts.map((p) => ({
+        ...p,
+        devices: p.devices ?? [],
+      })),
+    };
+  }
+
+  const devices: CatalogDevice[] = raw.devices.map((device) => {
+    const links = device.part_links ?? [];
+    const hydratedParts: CatalogDevicePart[] = [];
+    for (const link of links) {
+      const part = partsById.get(link.part_id);
+      if (!part) continue;
+      hydratedParts.push({
+        id: part.id,
+        category_id: part.category_id,
+        brand: part.brand,
+        part_number: part.part_number,
+        normalized_part_number: part.normalized_part_number,
+        slug: part.slug,
+        name: part.name,
+        part_type: part.part_type,
+        authenticity: part.authenticity,
+        replacement_interval_text: part.replacement_interval_text,
+        replacement_interval_months: part.replacement_interval_months,
+        list_price: part.list_price,
+        is_discontinued: part.is_discontinued,
+        interchange_group: part.interchange_group,
+        jan_code: part.jan_code,
+        official_url: part.official_url,
+        image_url: part.image_url,
+        role: link.role,
+        source_url: link.source_url,
+        verified: link.verified,
+        verified_at: link.verified_at,
+        note: link.note,
+        sort_order: link.sort_order,
+        offers: part.offers,
+      });
+    }
+    hydratedParts.sort(
+      (a, b) =>
+        a.sort_order - b.sort_order || a.name.localeCompare(b.name, "ja"),
+    );
+
+    const { part_links: _links, parts: _legacyParts, ...rest } = device;
+    return { ...rest, parts: hydratedParts };
+  });
+
+  const devicesById = new Map(devices.map((d) => [d.id, d]));
+  type LinkWithDevice = CatalogFilePartLink & { device_id: string };
+  const linksByPart = new Map<string, LinkWithDevice[]>();
+  for (const device of raw.devices) {
+    for (const link of device.part_links ?? []) {
+      const list = linksByPart.get(link.part_id) ?? [];
+      list.push({ ...link, device_id: device.id });
+      linksByPart.set(link.part_id, list);
+    }
+  }
+
+  const parts: CatalogPart[] = raw.parts.map((part) => {
+    const linked: CatalogPartDevice[] = [];
+    for (const link of linksByPart.get(part.id) ?? []) {
+      const device = devicesById.get(link.device_id);
+      if (!device) continue;
+      linked.push({
+        id: device.id,
+        slug: device.slug,
+        brand: device.brand,
+        model_number: device.model_number,
+        name: device.name,
+        category_id: device.category_id,
+        is_new_model: device.is_new_model,
+        role: link.role,
+        source_url: link.source_url,
+        verified: link.verified,
+        verified_at: link.verified_at,
+        note: link.note,
+        sort_order: link.sort_order,
+      });
+    }
+    linked.sort(
+      (a, b) =>
+        a.brand.localeCompare(b.brand, "ja") ||
+        a.model_number.localeCompare(b.model_number, "ja"),
+    );
+
+    const { devices: _legacyDevices, ...rest } = part;
+    return { ...rest, devices: linked };
+  });
+
+  return {
+    generated_at: raw.generated_at,
+    count: raw.count,
+    categories: raw.categories,
+    devices,
+    parts,
+  };
+}
+
+const catalog = hydrateCatalog(catalogData as CatalogFile);
 const searchIndex = searchIndexData as SearchIndex;
 
 const devicesById = new Map(catalog.devices.map((d) => [d.id, d]));
@@ -191,15 +332,26 @@ export function getCatalogCounts(): Catalog["count"] {
   return catalog.count;
 }
 
+/** データがあるカテゴリのみ（export 側でも絞っているが保険） */
 export function getAllCategories(): CatalogCategory[] {
-  return [...catalog.categories].sort(
-    (a, b) =>
-      a.sort_order - b.sort_order || a.name.localeCompare(b.name, "ja"),
-  );
+  return [...catalog.categories]
+    .filter((c) => getDevicesByCategory(c.slug).length > 0 || getPartsByCategory(c.slug).length > 0)
+    .sort(
+      (a, b) =>
+        a.sort_order - b.sort_order || a.name.localeCompare(b.name, "ja"),
+    );
 }
 
 export function getCategory(slug: string): CatalogCategory | null {
-  return categoriesBySlug.get(slug) ?? null;
+  const category = categoriesBySlug.get(slug) ?? null;
+  if (!category) return null;
+  if (
+    getDevicesByCategory(slug).length === 0 &&
+    getPartsByCategory(slug).length === 0
+  ) {
+    return null;
+  }
+  return category;
 }
 
 export function getAllDevices(): CatalogDevice[] {
@@ -236,6 +388,10 @@ export function getDevicesByCategory(categorySlug: string): CatalogDevice[] {
     );
 }
 
+export function getPartsByCategory(categorySlug: string): CatalogPart[] {
+  return catalog.parts.filter((p) => p.category?.slug === categorySlug);
+}
+
 export function getBrands(categorySlug?: string): string[] {
   const devices = categorySlug
     ? getDevicesByCategory(categorySlug)
@@ -260,7 +416,7 @@ export function getStaticPartParams(): { slug: string }[] {
 }
 
 export function getStaticCategoryParams(): { slug: string }[] {
-  return catalog.categories.map((c) => ({ slug: c.slug }));
+  return getAllCategories().map((c) => ({ slug: c.slug }));
 }
 
 /** 最安価格。オファーが無い場合は null */
