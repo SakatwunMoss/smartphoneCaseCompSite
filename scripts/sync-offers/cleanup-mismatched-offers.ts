@@ -49,14 +49,17 @@ async function main() {
 
   const { data: parts, error: partsError } = await supabase
     .from("parts")
-    .select("id, part_number")
+    .select("id, brand, part_number")
     .eq("authenticity", "genuine");
   if (partsError) {
     throw new Error(partsError.message);
   }
 
   const partById = new Map(
-    (parts ?? []).map((p) => [p.id as string, p.part_number as string]),
+    (parts ?? []).map((p) => [
+      p.id as string,
+      { brand: p.brand as string, part_number: p.part_number as string },
+    ]),
   );
 
   const { data: offers, error: offersError } = await supabase
@@ -70,8 +73,8 @@ async function main() {
     [];
 
   for (const offer of offers ?? []) {
-    const partNumber = partById.get(offer.part_id);
-    if (!partNumber) {
+    const part = partById.get(offer.part_id);
+    if (!part) {
       stale.push({
         id: offer.id,
         part_number: "(missing part)",
@@ -81,14 +84,15 @@ async function main() {
       });
       continue;
     }
-    const match = matchPartOffer(offer.name, partNumber, {
+    const match = matchPartOffer(offer.name, part.part_number, {
       requirePartNumber: true,
       excludeMode: "keyword",
+      brand: part.brand,
     });
     if (!match.ok) {
       stale.push({
         id: offer.id,
-        part_number: partNumber,
+        part_number: part.part_number,
         source: offer.source,
         name: offer.name,
         reason: formatExcludeReason(match.reason),

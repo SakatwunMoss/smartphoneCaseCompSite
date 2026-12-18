@@ -14,10 +14,13 @@
  *
  * 動作:
  *   - 指定 row_id に紐づく device_parts（および参照先 device）を seed に upsert
+ *   - approved-rows.json（または --ids）に含まれる draft_row_id の device_parts だけをマージ
  *   - parts.csv は適合行の有無に関わらず draft の全件を seed に upsert
  *     （PDF 替刃一覧にあるが本体適合が未抽出の品番も parts に残す）
+ *   - device_aliases.csv があれば、マージ対象 device に紐づく alias を upsert
  *   - verified=true / verified_at=実行日時 を付与
- *   - seed 本体の他行は維持
+ *   - seed 本体の他行は維持（brand+model / brand+part キーでマージするため
+ *     他メーカーの行は消えない。例: Braun draft を投入しても Panasonic は残る）
  */
 
 import { existsSync, readFileSync, writeFileSync } from "fs";
@@ -62,6 +65,15 @@ function linkKey(row: CsvRow) {
     row.part_brand,
     row.part_number,
     row.role,
+  ].join("::");
+}
+
+function aliasKey(row: CsvRow) {
+  return [
+    row.device_brand,
+    row.device_model_number,
+    row.alias,
+    row.alias_type,
   ].join("::");
 }
 
@@ -132,6 +144,9 @@ function main() {
   const draftDevices = readCsv(resolve(draft, "devices.csv"));
   const draftParts = readCsv(resolve(draft, "parts.csv"));
   const draftLinks = readCsv(resolve(draft, "device_parts.csv"));
+  const draftAliases = readCsv(resolve(draft, "device_aliases.csv"));
+  const draftTypeNumbers = readCsv(resolve(draft, "device_type_numbers.csv"));
+  const draftSuccessors = readCsv(resolve(draft, "part_successors.csv"));
 
   const selectedLinks = draftLinks.filter((row) =>
     approvedIds.has(row.draft_row_id),
@@ -182,9 +197,21 @@ function main() {
     };
   });
 
+  const aliasesToMerge = draftAliases.filter((row) =>
+    neededDevices.has(deviceKey(row.device_brand, row.device_model_number)),
+  );
+  const typeNumbersToMerge = draftTypeNumbers.filter((row) =>
+    neededDevices.has(deviceKey(row.device_brand, row.device_model_number)),
+  );
+  // 後継は parts 全件マージに合わせ、draft 全件を upsert
+  const successorsToMerge = draftSuccessors;
+
   const seedDevicesPath = resolve(SEED_DIR, "devices.csv");
   const seedPartsPath = resolve(SEED_DIR, "parts.csv");
   const seedLinksPath = resolve(SEED_DIR, "device_parts.csv");
+  const seedAliasesPath = resolve(SEED_DIR, "device_aliases.csv");
+  const seedTypeNumbersPath = resolve(SEED_DIR, "device_type_numbers.csv");
+  const seedSuccessorsPath = resolve(SEED_DIR, "part_successors.csv");
 
   const deviceFields = [
     "category_slug",
@@ -196,6 +223,7 @@ function main() {
     "official_url",
     "description",
     "is_new_model",
+    "has_variants",
   ];
   const partFields = [
     "category_slug",
@@ -225,6 +253,27 @@ function main() {
     "note",
     "sort_order",
   ];
+  const aliasFields = [
+    "device_brand",
+    "device_model_number",
+    "alias",
+    "alias_type",
+  ];
+  const typeNumberFields = [
+    "brand",
+    "type_number",
+    "device_brand",
+    "device_model_number",
+    "source_url",
+  ];
+  const successorFields = [
+    "old_part_number",
+    "old_brand",
+    "successor_part_number",
+    "successor_brand",
+    "source_url",
+    "note",
+  ];
 
   const devicesMerged = upsertByKey(
     readCsv(seedDevicesPath),
@@ -241,10 +290,35 @@ function main() {
     linksToMerge,
     linkKey,
   );
+  const aliasesMerged = upsertByKey(
+    readCsv(seedAliasesPath),
+    aliasesToMerge,
+    aliasKey,
+  );
+  const typeNumbersMerged = upsertByKey(
+    readCsv(seedTypeNumbersPath),
+    typeNumbersToMerge,
+    (r) =>
+      [r.brand, r.type_number, r.device_brand, r.device_model_number].join("::"),
+  );
+  const successorsMerged = upsertByKey(
+    readCsv(seedSuccessorsPath),
+    successorsToMerge,
+    (r) =>
+      [
+        r.old_brand,
+        r.old_part_number,
+        r.successor_brand,
+        r.successor_part_number,
+      ].join("::"),
+  );
 
   writeCsv(seedDevicesPath, devicesMerged.rows, deviceFields);
   writeCsv(seedPartsPath, partsMerged.rows, partFields);
   writeCsv(seedLinksPath, linksMerged.rows, linkFields);
+  writeCsv(seedAliasesPath, aliasesMerged.rows, aliasFields);
+  writeCsv(seedTypeNumbersPath, typeNumbersMerged.rows, typeNumberFields);
+  writeCsv(seedSuccessorsPath, successorsMerged.rows, successorFields);
 
   console.log(`approved row_ids: ${approvedIds.size}`);
   console.log(
@@ -259,6 +333,15 @@ function main() {
         ? ` / 適合なし ${orphanParts.length}: ${orphanParts.map((p) => p.part_number).join(", ")}`
         : "") +
       ")",
+  );
+  console.log(
+    `device_aliases: +${aliasesMerged.inserted}/~${aliasesMerged.updated}`,
+  );
+  console.log(
+    `device_type_numbers: +${typeNumbersMerged.inserted}/~${typeNumbersMerged.updated}`,
+  );
+  console.log(
+    `part_successors: +${successorsMerged.inserted}/~${successorsMerged.updated}`,
   );
   console.log(`verified_at: ${now}`);
   console.log("次: npm run seed:import:dry → npm run seed:import → npm run export:catalog");

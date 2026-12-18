@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<title>Braun シェーバー替刃 抽出レビュー</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f6f6f4; color: #222; }
+  header { padding: 16px 24px; background: #fff; border-bottom: 1px solid #ddd; position: sticky; top: 0; z-index: 2; }
+  main { padding: 16px 24px; }
+  .row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; background: #fff;
+         border: 1px solid #ddd; margin-bottom: 16px; padding: 12px; }
+  .row.has-warn { border-color: #c45c26; background: #fff6f0; }
+  .row.has-changed { box-shadow: inset 3px 0 0 #2a6f97; }
+  .row.is-manual { border-style: dashed; }
+  .img img { max-width: 100%; height: auto; border: 1px solid #ccc; }
+  .meta h2 { margin: 0 0 8px; font-size: 16px; }
+  .meta p { margin: 4px 0; font-size: 14px; }
+  .notes { color: #666; font-size: 12px; }
+  .raw { display: block; white-space: pre-wrap; word-break: break-all; background: #f3f3f0;
+          padding: 6px 8px; border: 1px solid #e0e0da; font-size: 12px; margin-top: 4px; }
+  .warn-list { margin: 8px 0; padding-left: 1.2em; color: #8a2b0a; font-size: 13px; }
+  .warn-banner { background: #fff6f0; border: 1px solid #c45c26; padding: 12px 16px; margin-bottom: 20px; }
+  .warn-banner h2 { margin: 0 0 8px; font-size: 16px; color: #6b2410; }
+  .manual-section { margin-top: 32px; padding-top: 16px; border-top: 2px solid #ccc; }
+  .manual-section > h2 { margin: 0 0 8px; font-size: 18px; }
+  .section-title { margin: 0 0 12px; font-size: 18px; }
+  .diff { margin-top: 8px; padding: 8px; background: #eef6fb; border: 1px solid #b5d3e7; font-size: 13px; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 6px;
+            border-radius: 3px; vertical-align: middle; }
+  .badge.warn { background: #f3d2c2; color: #6b2410; }
+  .badge.changed { background: #cfe3f2; color: #184862; }
+  .badge.manual { background: #e8e4d9; color: #4a4538; }
+  button { margin-right: 8px; }
+  .summary { color: #444; font-size: 13px; margin-top: 6px; }
+  .parts-jan { background: #fff; border: 1px solid #ddd; padding: 12px 16px; margin-bottom: 20px; }
+  .parts-jan table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .parts-jan th, .parts-jan td { border-bottom: 1px solid #eee; padding: 4px 8px; text-align: left; }
+  .parts-jan .miss { color: #a33; font-weight: 600; }
+  @media (max-width: 900px) { .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <strong>Braun シェーバー替刃 抽出レビュー</strong>
+  <div class="summary">警告行: 23 / 変更行: 4 / 全行: 38（手入力 11）</div>
+  <div style="margin-top:8px">
+    <button type="button" id="export">確認OKの行IDを JSON 出力</button>
+    <button type="button" id="check-all">すべてチェック</button>
+    <button type="button" id="check-clear">チェック解除</button>
+    <span id="status"></span>
+  </div>
+</header>
+<main>
+
+<section class="parts-jan">
+  <h2>替刃一覧と JANコード</h2>
+  <p class="notes">PDF 記載の JAN のみ。チェックディジット不正は警告に出ます。</p>
+  <table>
+    <thead><tr><th>#</th><th>品番</th><th>種別</th><th>JAN</th><th>希望小売</th><th>交換目安</th></tr></thead>
+    <tbody>
+      <tr><td>—</td><td>F/C10B</td><td>blade_set</td><td>4210201632016</td><td>—</td><td>—</td></tr><tr><td>—</td><td>F/C20S</td><td>blade_set</td><td>4210201632078</td><td>—</td><td>—</td></tr><tr><td>—</td><td>F/C21B</td><td>blade_set</td><td>4210201163787</td><td>—</td><td>約18か月</td></tr><tr><td>—</td><td>F/C25B</td><td>blade_set</td><td>4210201361695</td><td>—</td><td>約18か月</td></tr><tr><td>—</td><td>F/C26B</td><td>blade_set</td><td>4210201416807</td><td>—</td><td>約18か月</td></tr><tr><td>—</td><td>F/C30B</td><td>blade_set</td><td>4210201031499</td><td>—</td><td>—</td></tr><tr><td>—</td><td>F/C31B</td><td>blade_set</td><td>4210201043775</td><td>—</td><td>—</td></tr><tr><td>—</td><td>F/C31S</td><td>blade_set</td><td>4210201043836</td><td>—</td><td>—</td></tr><tr><td>—</td><td>F/C32B-6</td><td>blade_set</td><td>4210201115731</td><td>—</td><td>約18か月</td></tr><tr><td>—</td><td>F/C32S-6</td><td>blade_set</td><td>4210201115830</td><td>—</td><td>約18か月</td></tr><tr><td>—</td><td>F/C40B</td><td>blade_set</td><td>4210201076469</td><td>—</td><td>約18か月</td></tr><tr><td>—</td><td>F/C40S</td><td>blade_set</td><td>4210201076490</td><td>—</td><td>約18か月</td></tr><tr><td>—</td><td>F/C51B</td><td>blade_set</td><td>4210201095545</td><td>—</td><td>—</td></tr><tr><td>—</td><td>F/C51S-4</td><td>blade_set</td><td>4210201004967</td><td>—</td><td>—</td></tr><tr><td>—</td><td>F/C52B</td><td>blade_set</td><td>4210201100225</td><td>—</td><td>約18か月</td></tr><tr><td>—</td><td>F/C52S</td><td>blade_set</td><td>4210201100256</td><td>—</td><td>約18か月</td></tr><tr><td>—</td><td>F/C55B</td><td>blade_set</td><td>4987176338549</td><td>—</td><td>約18か月</td></tr><tr><td>—</td><td>F/C64B</td><td>blade_set</td><td>4987176189462</td><td>—</td><td>約18か月</td></tr><tr><td>—</td><td>F/C70B-3</td><td>blade_set</td><td>4210201087212</td><td>—</td><td>約18か月</td></tr><tr><td>—</td><td>F/C70S-3Z</td><td>blade_set</td><td>4902430539586</td><td>—</td><td>約18か月</td></tr><tr><td>—</td><td>F/C75S</td><td>blade_set</td><td>4987176338570</td><td>—</td><td>約18か月</td></tr><tr><td>—</td><td>F/C83M</td><td>blade_set</td><td>4210201199311</td><td>—</td><td>約18か月</td></tr><tr><td>—</td><td>F/C94M</td><td>blade_set</td><td>4210201394853</td><td>—</td><td>約18か月</td></tr><tr><td>—</td><td>F/C96M</td><td>blade_set</td><td>4987176269720</td><td>—</td><td>約18か月</td></tr><tr><td>—</td><td>NEVO-B</td><td>blade_set</td><td>4987176325716</td><td>—</td><td>—</td></tr><tr><td>—</td><td>NEVO-S</td><td>blade_set</td><td>4987176325709</td><td>—</td><td>—</td></tr><tr><td>—</td><td>XT10</td><td>blade_set</td><td>4210201423041</td><td>—</td><td>約18か月</td></tr><tr><td>—</td><td>XT20</td><td>blade_set</td><td>4987176134097</td><td>—</td><td>約18か月</td></tr>
+    </tbody>
+  </table>
+</section>
+
+
+<section class="warn-banner">
+  <h2>警告まとめ（26）</h2>
+  <ul class="warn-list"><li>p2-fc94m: 片方のページのみ（page2：page1早見表に未掲載の替刃）</li><li>p2-fc70s-3z-s7: 片方のページのみ（page2：page1早見表に未掲載の替刃）</li><li>p2-fc70b-3: 片方のページのみ（page2：page1早見表に未掲載の替刃）</li><li>p2-fc52b: 片方のページのみ（page2：page1早見表に未掲載の替刃）</li><li>p2-fc52s: 片方のページのみ（page2：page1早見表に未掲載の替刃）</li><li>p2-fc32s-6: 片方のページのみ（page2：page1早見表に未掲載の替刃）</li><li>p2-xt10: 片方のページのみ（page2：page1早見表に未掲載の替刃）</li><li>p2-fc70s-3z-other: 片方のページのみ（page2：page1早見表に未掲載の替刃）</li><li>p2-fc40b: 片方のページのみ（page2：page1早見表に未掲載の替刃）</li><li>p2-fc40s: 片方のページのみ（page2：page1早見表に未掲載の替刃）</li><li>p2-fc25b: 片方のページのみ（page2：page1早見表に未掲載の替刃）</li><li>p2-fc51s-4: 片方のページのみ（page2：page1早見表に未掲載の替刃）</li><li>p2-fc31b: 片方のページのみ（page2：page1早見表に未掲載の替刃）</li><li>p2-fc30b: 片方のページのみ（page2：page1早見表に未掲載の替刃）</li><li>p2-fc31s: 片方のページのみ（page2：page1早見表に未掲載の替刃）</li><li>p2-fc10b: 片方のページのみ（page2：page1早見表に未掲載の替刃）</li><li>p2-fc20s: 片方のページのみ（page2：page1早見表に未掲載の替刃）</li><li>p2-fc51b: 片方のページのみ（page2：page1早見表に未掲載の替刃）</li><li>p2-fc64b: 表記ゆれの可能性: 62-S7650cc（p1）と 62-S7650s（p2）。両方登録済み。同一機種か要確認</li><li>p1-fc64b: 片方のページのみ（page1）: 62-S7650cc</li><li>p1-fc64b: 表記ゆれの可能性: 62-S7650cc（p1）と 62-S7650s（p2）。両方登録済み。同一機種か要確認</li><li>p1-nevo-b: 片方のページのみ（page1）: NEVO15010C, NEVO15115C, NEVO11010C</li><li>p1-nevo-b: 片方のページのみ（page1：page2互換表に未掲載の替刃）</li><li>p1-nevo-s: 片方のページのみ（page1）: NEVO15000C, NEVO15105C, NEVO11000C</li><li>p1-nevo-s: 片方のページのみ（page1：page2互換表に未掲載の替刃）</li><li>p1-xt20: 片方のページのみ（page1）: XT5000</li></ul>
+</section>
+
+<h2 class="section-title">2ページ目・抽出行</h2>
+
+<section class="row has-warn" id="p2-fc94m">
+  <div class="img"><img src="row-images/p2-fc94m.png" alt="p2-fc94m" /></div>
+  <div class="meta">
+    <h2>p2-fc94m <small>page 2</small> <span class="badge warn">警告</span></h2>
+    <p><strong>シリーズ</strong>: Series 9</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">9030s（-C/C1） | 9040s | 9050cc（-E3） | 9070cc（-C） | 9075cc（-C/C1） | 9090cc（-C/E2/SP） | 9093s | 9095cc（-C/C1） | 9240s（-P） | 9242s | 9250cc（-P） | 9260s（-P） | 9280cc（-P） | 9290cc-E4 | 9291cc | 9292cc | 9293s | 9295cc（-P/SP） | 9296cc（-P） | 9297cc | 9299cc/9299s | 9310s（-V） | 9320s | 9340s（-V） | 9345s（-V） | 9350cc（-V） | 9350s（-MX） | 9355s（-TO） | 9359cc | 9360cc（-V） | 9365cc（-V） | 9370cc-SP | 9375cc（-V） | 9381cc（-V） | 9384cc（-V） | 9390cc（-V） | 9394cc（-V） | 9395cc（-V） | 9399s-SP | 9410s（-V） | 9415s（-V） | 9417s（-V） | 9419s（-V） | 9430s-V | 9435s-V | 9437s-V | 9450cc（-V） | 9455cc（-V） | 9457cc（-V） | 9465cc（-V） | 9466cc（-V） | 9467cc（-V） | 9475cc（-V） | 9476cc（-V） | 9477cc（-V） | 9480cc（-V） | 9486cc（-V） | 9487cc（-V） | 9515s | 9516s（-V） | 9517s（-V） | 9530s | 9535s | 9537s | 9551cc（-V） | 9555cc | 9556cc（-V） | 9560cc（-V） | 9566cc（-V/JAP） | 9567cc（-V） | 9575cc（-V） | 9576cc（-V） | 9577cc（-V/KG） | 9585cc | 9586cc（-V） | 9587cc（-V） | 9610s | 9615si | 9617s | 9650cc | 9655cce | 9657cc | 9660cc | 9660ccps | 9665cc | 9667cc | 9670cc | 9677cc | 9680cc | 9687cc</code></p><p><strong>抽出結果・本体</strong>: 9030s, 9040s, 9050cc, 9070cc, 9075cc, 9090cc, 9093s, 9095cc, 9240s, 9242s, 9250cc, 9260s, 9280cc, 9290cc-E4, 9291cc, 9292cc, 9293s, 9295cc, 9296cc, 9297cc, 9299cc, 9299s, 9310s, 9320s, 9340s, 9345s, 9350cc, 9350s, 9355s, 9359cc, 9360cc, 9365cc, 9370cc-SP, 9375cc, 9381cc, 9384cc, 9390cc, 9394cc, 9395cc, 9399s-SP, 9410s, 9415s, 9417s, 9419s, 9430s-V, 9435s-V, 9437s-V, 9450cc, 9455cc, 9457cc, 9465cc, 9466cc, 9467cc, 9475cc, 9476cc, 9477cc, 9480cc, 9486cc, 9487cc, 9515s, 9516s, 9517s, 9530s, 9535s, 9537s, 9551cc, 9555cc, 9556cc, 9560cc, 9566cc, 9567cc, 9575cc, 9576cc, 9577cc, 9585cc, 9586cc, 9587cc, 9610s, 9615si, 9617s, 9650cc, 9655cce, 9657cc, 9660cc, 9660ccps, 9665cc, 9667cc, 9670cc, 9677cc, 9680cc, 9687cc</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C94M（一体型）</p>
+    <p class="notes">Series 9 / 一体型カセット, 同一ラベルセル: F/C94M / F/C96M（本体リスト共通）, ※F/C92S/B/M、F/C94Mが販売終了している場合、F/C96Mがご使用いただけます。-BSPや-SPの記載がある型番も対象です。</p>
+    <ul class="warn-list"><li>片方のページのみ（page2：page1早見表に未掲載の替刃）</li></ul>
+    
+    <label><input type="checkbox" data-row-id="p2-fc94m" data-fingerprint="{&quot;devices&quot;:[&quot;9030s&quot;,&quot;9040s&quot;,&quot;9050cc&quot;,&quot;9070cc&quot;,&quot;9075cc&quot;,&quot;9090cc&quot;,&quot;9093s&quot;,&quot;9095cc&quot;,&quot;9240s&quot;,&quot;9242s&quot;,&quot;9250cc&quot;,&quot;9260s&quot;,&quot;9280cc&quot;,&quot;9290cc-E4&quot;,&quot;9291cc&quot;,&quot;9292cc&quot;,&quot;9293s&quot;,&quot;9295cc&quot;,&quot;9296cc&quot;,&quot;9297cc&quot;,&quot;9299cc&quot;,&quot;9299s&quot;,&quot;9310s&quot;,&quot;9320s&quot;,&quot;9340s&quot;,&quot;9345s&quot;,&quot;9350cc&quot;,&quot;9350s&quot;,&quot;9355s&quot;,&quot;9359cc&quot;,&quot;9360cc&quot;,&quot;9365cc&quot;,&quot;9370cc-SP&quot;,&quot;9375cc&quot;,&quot;9381cc&quot;,&quot;9384cc&quot;,&quot;9390cc&quot;,&quot;9394cc&quot;,&quot;9395cc&quot;,&quot;9399s-SP&quot;,&quot;9410s&quot;,&quot;9415s&quot;,&quot;9417s&quot;,&quot;9419s&quot;,&quot;9430s-V&quot;,&quot;9435s-V&quot;,&quot;9437s-V&quot;,&quot;9450cc&quot;,&quot;9455cc&quot;,&quot;9457cc&quot;,&quot;9465cc&quot;,&quot;9466cc&quot;,&quot;9467cc&quot;,&quot;9475cc&quot;,&quot;9476cc&quot;,&quot;9477cc&quot;,&quot;9480cc&quot;,&quot;9486cc&quot;,&quot;9487cc&quot;,&quot;9515s&quot;,&quot;9516s&quot;,&quot;9517s&quot;,&quot;9530s&quot;,&quot;9535s&quot;,&quot;9537s&quot;,&quot;9551cc&quot;,&quot;9555cc&quot;,&quot;9556cc&quot;,&quot;9560cc&quot;,&quot;9566cc&quot;,&quot;9567cc&quot;,&quot;9575cc&quot;,&quot;9576cc&quot;,&quot;9577cc&quot;,&quot;9585cc&quot;,&quot;9586cc&quot;,&quot;9587cc&quot;,&quot;9610s&quot;,&quot;9615si&quot;,&quot;9617s&quot;,&quot;9650cc&quot;,&quot;9655cce&quot;,&quot;9657cc&quot;,&quot;9660cc&quot;,&quot;9660ccps&quot;,&quot;9665cc&quot;,&quot;9667cc&quot;,&quot;9670cc&quot;,&quot;9677cc&quot;,&quot;9680cc&quot;,&quot;9687cc&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C94M&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row has-warn" id="p2-fc70s-3z-s7">
+  <div class="img"><img src="row-images/p2-fc70s-3z-s7.png" alt="p2-fc70s-3z-s7" /></div>
+  <div class="meta">
+    <h2>p2-fc70s-3z-s7 <small>page 2</small> <span class="badge warn">警告</span></h2>
+    <p><strong>シリーズ</strong>: Series 7</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">720 | 720s-3 | 720s-4 | 720s-5 | 720s-6 | 740s-6 | 750cc | 750cc-3（-P） | 750cc-4 | 750cc-5（-P） | 750cc-6 | 750cc-7（-C/SP/SP1） | 760cc | 760cc-3 | 760cc-4 | 760cc-5（-P） | 760cc-6 | 760cc-7（-C） | 765ccE5 | 765cc-3E6 | 765cc-4E7 | 765cc-5E8（-P） | 765cc-6E9 | 765cc-7E1 | 7720s（-P） | 7760cc | 7840s（-P/SP） | 7842s（-P） | 7855s（-P） | 7850cc（-SP/SP1） | 7865cc | 7867cc | 7880cc | 7893s（-SP/SP1） | 7897cc | 7898cc（-P） | 7899cc（-P） | 790cc（-P） | 790cc-3 | 790cc-4 | 790cc-5（-P） | 790cc-6 | 790cc-7（-SP/P/F/C）</code></p><p><strong>抽出結果・本体</strong>: 720, 720s-3, 720s-4, 720s-5, 720s-6, 740s-6, 750cc, 750cc-3, 750cc-4, 750cc-5, 750cc-6, 750cc-7, 760cc, 760cc-3, 760cc-4, 760cc-5, 760cc-6, 760cc-7, 765ccE5, 765cc-3E6, 765cc-4E7, 765cc-5E8, 765cc-6E9, 765cc-7E1, 7720s, 7760cc, 7840s, 7842s, 7855s, 7850cc, 7865cc, 7867cc, 7880cc, 7893s, 7897cc, 7898cc, 7899cc, 790cc, 790cc-3, 790cc-4, 790cc-5, 790cc-6, 790cc-7</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C70S-3Z（一体型）</p>
+    <p class="notes">Series 7 / 一体型カセット, ※F/C73、F/C74が販売終了している場合、F/C75Sがご使用いただけます。-BSPや-SPの記載がある型番も対象です。</p>
+    <ul class="warn-list"><li>片方のページのみ（page2：page1早見表に未掲載の替刃）</li></ul>
+    
+    <label><input type="checkbox" data-row-id="p2-fc70s-3z-s7" data-fingerprint="{&quot;devices&quot;:[&quot;720&quot;,&quot;720s-3&quot;,&quot;720s-4&quot;,&quot;720s-5&quot;,&quot;720s-6&quot;,&quot;740s-6&quot;,&quot;750cc&quot;,&quot;750cc-3&quot;,&quot;750cc-4&quot;,&quot;750cc-5&quot;,&quot;750cc-6&quot;,&quot;750cc-7&quot;,&quot;760cc&quot;,&quot;760cc-3&quot;,&quot;760cc-4&quot;,&quot;760cc-5&quot;,&quot;760cc-6&quot;,&quot;760cc-7&quot;,&quot;765ccE5&quot;,&quot;765cc-3E6&quot;,&quot;765cc-4E7&quot;,&quot;765cc-5E8&quot;,&quot;765cc-6E9&quot;,&quot;765cc-7E1&quot;,&quot;7720s&quot;,&quot;7760cc&quot;,&quot;7840s&quot;,&quot;7842s&quot;,&quot;7855s&quot;,&quot;7850cc&quot;,&quot;7865cc&quot;,&quot;7867cc&quot;,&quot;7880cc&quot;,&quot;7893s&quot;,&quot;7897cc&quot;,&quot;7898cc&quot;,&quot;7899cc&quot;,&quot;790cc&quot;,&quot;790cc-3&quot;,&quot;790cc-4&quot;,&quot;790cc-5&quot;,&quot;790cc-6&quot;,&quot;790cc-7&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C70S-3Z&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row has-warn" id="p2-fc70b-3">
+  <div class="img"><img src="row-images/p2-fc70b-3.png" alt="p2-fc70b-3" /></div>
+  <div class="meta">
+    <h2>p2-fc70b-3 <small>page 2</small> <span class="badge warn">警告</span></h2>
+    <p><strong>シリーズ</strong>: Series 7</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">720s-7（-C） | 740s-7（-SP） | 790cc-4LDE（-SP） | 790cc-5LDE | 790cc-7LDE（-C） | 790cc BOSS</code></p><p><strong>抽出結果・本体</strong>: 720s-7, 740s-7, 790cc-4LDE, 790cc-5LDE, 790cc-7LDE, 790cc BOSS</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C70B-3（一体型）</p>
+    <p class="notes">Series 7 / 一体型カセット, ※F/C73、F/C74が販売終了している場合、F/C75Sがご使用いただけます。-BSPや-SPの記載がある型番も対象です。</p>
+    <ul class="warn-list"><li>片方のページのみ（page2：page1早見表に未掲載の替刃）</li></ul>
+    
+    <label><input type="checkbox" data-row-id="p2-fc70b-3" data-fingerprint="{&quot;devices&quot;:[&quot;720s-7&quot;,&quot;740s-7&quot;,&quot;790cc-4LDE&quot;,&quot;790cc-5LDE&quot;,&quot;790cc-7LDE&quot;,&quot;790cc BOSS&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C70B-3&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row has-warn" id="p2-fc52b">
+  <div class="img"><img src="row-images/p2-fc52b.png" alt="p2-fc52b" /></div>
+  <div class="meta">
+    <h2>p2-fc52b <small>page 2</small> <span class="badge warn">警告</span></h2>
+    <p><strong>シリーズ</strong>: Series 5</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">5030s（-SP） | 5040s（-P） | 5140s | 5145s | 5147s（-P/-TO） | 5160s-E5</code></p><p><strong>抽出結果・本体</strong>: 5030s, 5040s, 5140s, 5145s, 5147s, 5160s-E5</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C52B（一体型）</p>
+    <p class="notes">Series 5 / 一体型カセット, ※F/C53B、F/C54Bが販売終了している場合、F/C55Bがご使用いただけます。-BSPや-SPの記載がある型番も対象です。</p>
+    <ul class="warn-list"><li>片方のページのみ（page2：page1早見表に未掲載の替刃）</li></ul>
+    
+    <label><input type="checkbox" data-row-id="p2-fc52b" data-fingerprint="{&quot;devices&quot;:[&quot;5030s&quot;,&quot;5040s&quot;,&quot;5140s&quot;,&quot;5145s&quot;,&quot;5147s&quot;,&quot;5160s-E5&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C52B&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row has-warn" id="p2-fc52s">
+  <div class="img"><img src="row-images/p2-fc52s.png" alt="p2-fc52s" /></div>
+  <div class="meta">
+    <h2>p2-fc52s <small>page 2</small> <span class="badge warn">警告</span></h2>
+    <p><strong>シリーズ</strong>: Series 5</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">5070ccE1（-EP） | 5090cc（-P/SP/SP2） | 5190cc | 5195cc | 5197cc（-P） | 5197cc-SP</code></p><p><strong>抽出結果・本体</strong>: 5070ccE1, 5090cc, 5190cc, 5195cc, 5197cc, 5197cc-SP</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C52S（一体型）</p>
+    <p class="notes">Series 5 / 一体型カセット, ※F/C53B、F/C54Bが販売終了している場合、F/C55Bがご使用いただけます。-BSPや-SPの記載がある型番も対象です。</p>
+    <ul class="warn-list"><li>片方のページのみ（page2：page1早見表に未掲載の替刃）</li></ul>
+    
+    <label><input type="checkbox" data-row-id="p2-fc52s" data-fingerprint="{&quot;devices&quot;:[&quot;5070ccE1&quot;,&quot;5090cc&quot;,&quot;5190cc&quot;,&quot;5195cc&quot;,&quot;5197cc&quot;,&quot;5197cc-SP&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C52S&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row has-warn" id="p2-fc32s-6">
+  <div class="img"><img src="row-images/p2-fc32s-6.png" alt="p2-fc32s-6" /></div>
+  <div class="meta">
+    <h2>p2-fc32s-6 <small>page 2</small> <span class="badge warn">警告</span></h2>
+    <p><strong>シリーズ</strong>: Series 3</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">330 | 360 | 360s-5 | 370E6 | 390cc（-P） | 390cc-4（-P） | 390cc-5 | 3080s（各種） | 3088s-i | 3090cc</code></p><p><strong>抽出結果・本体</strong>: 330, 360, 360s-5, 370E6, 390cc, 390cc-4, 390cc-5, 3080s, 3088s-i, 3090cc</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C32S-6（一体型）</p>
+    <p class="notes">Series 3 / 一体型カセット, ※(), ※-BSPや-SPの記載がある型番も対象です。</p>
+    <ul class="warn-list"><li>片方のページのみ（page2：page1早見表に未掲載の替刃）</li></ul>
+    
+    <label><input type="checkbox" data-row-id="p2-fc32s-6" data-fingerprint="{&quot;devices&quot;:[&quot;330&quot;,&quot;360&quot;,&quot;360s-5&quot;,&quot;370E6&quot;,&quot;390cc&quot;,&quot;390cc-4&quot;,&quot;390cc-5&quot;,&quot;3080s&quot;,&quot;3088s-i&quot;,&quot;3090cc&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C32S-6&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row has-warn" id="p2-xt10">
+  <div class="img"><img src="row-images/p2-xt10.png" alt="p2-xt10" /></div>
+  <div class="meta">
+    <h2>p2-xt10 <small>page 2</small> <span class="badge warn">警告</span></h2>
+    <p><strong>シリーズ</strong>: その他シリーズ</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">XT3000（-b/-c） | XT5000-b | XT5200 | XT5200-b | XT5300 | XT5300-b</code></p><p><strong>抽出結果・本体</strong>: XT3000, XT5000-b, XT5200, XT5200-b, XT5300, XT5300-b</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: XT10（一体型）</p>
+    <p class="notes">その他シリーズ / 一体型カセット, 同一ラベルセル: XT10 / XT20（本体リスト共通）</p>
+    <ul class="warn-list"><li>片方のページのみ（page2：page1早見表に未掲載の替刃）</li></ul>
+    
+    <label><input type="checkbox" data-row-id="p2-xt10" data-fingerprint="{&quot;devices&quot;:[&quot;XT3000&quot;,&quot;XT5000-b&quot;,&quot;XT5200&quot;,&quot;XT5200-b&quot;,&quot;XT5300&quot;,&quot;XT5300-b&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;XT10&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row has-warn" id="p2-fc70s-3z-other">
+  <div class="img"><img src="row-images/p2-fc70s-3z-other.png" alt="p2-fc70s-3z-other" /></div>
+  <div class="meta">
+    <h2>p2-fc70s-3z-other <small>page 2</small> <span class="badge warn">警告</span></h2>
+    <p><strong>シリーズ</strong>: その他シリーズ</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">BS 9565 | BS 9566 | BS 9581 | BS 9585 | BS 9591E3 | BS 9595 | BS 9781 | BS 9782 | BS 9785 | BS 9791E4 | BS 9795</code></p><p><strong>抽出結果・本体</strong>: BS9565, BS9566, BS9581, BS9585, BS9591E3, BS9595, BS9781, BS9782, BS9785, BS9791E4, BS9795</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C70S-3Z（一体型）</p>
+    <p class="notes">その他シリーズ / 一体型カセット</p>
+    <ul class="warn-list"><li>片方のページのみ（page2：page1早見表に未掲載の替刃）</li></ul>
+    
+    <label><input type="checkbox" data-row-id="p2-fc70s-3z-other" data-fingerprint="{&quot;devices&quot;:[&quot;BS9565&quot;,&quot;BS9566&quot;,&quot;BS9581&quot;,&quot;BS9585&quot;,&quot;BS9591E3&quot;,&quot;BS9595&quot;,&quot;BS9781&quot;,&quot;BS9782&quot;,&quot;BS9785&quot;,&quot;BS9791E4&quot;,&quot;BS9795&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C70S-3Z&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row has-warn" id="p2-fc40b">
+  <div class="img"><img src="row-images/p2-fc40b.png" alt="p2-fc40b" /></div>
+  <div class="meta">
+    <h2>p2-fc40b <small>page 2</small> <span class="badge warn">警告</span></h2>
+    <p><strong>シリーズ</strong>: その他シリーズ</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">CT4s</code></p><p><strong>抽出結果・本体</strong>: CT4s</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C40B（一体型）</p>
+    <p class="notes">その他シリーズ / 一体型カセット</p>
+    <ul class="warn-list"><li>片方のページのみ（page2：page1早見表に未掲載の替刃）</li></ul>
+    
+    <label><input type="checkbox" data-row-id="p2-fc40b" data-fingerprint="{&quot;devices&quot;:[&quot;CT4s&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C40B&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row has-warn" id="p2-fc40s">
+  <div class="img"><img src="row-images/p2-fc40s.png" alt="p2-fc40s" /></div>
+  <div class="meta">
+    <h2>p2-fc40s <small>page 2</small> <span class="badge warn">警告</span></h2>
+    <p><strong>シリーズ</strong>: その他シリーズ</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">CT6cc | CT3ccE9</code></p><p><strong>抽出結果・本体</strong>: CT6cc, CT3ccE9</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C40S（一体型）</p>
+    <p class="notes">その他シリーズ / 一体型カセット</p>
+    <ul class="warn-list"><li>片方のページのみ（page2：page1早見表に未掲載の替刃）</li></ul>
+    
+    <label><input type="checkbox" data-row-id="p2-fc40s" data-fingerprint="{&quot;devices&quot;:[&quot;CT6cc&quot;,&quot;CT3ccE9&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C40S&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row has-warn" id="p2-fc25b">
+  <div class="img"><img src="row-images/p2-fc25b.png" alt="p2-fc25b" /></div>
+  <div class="meta">
+    <h2>p2-fc25b <small>page 2</small> <span class="badge warn">警告</span></h2>
+    <p><strong>シリーズ</strong>: その他シリーズ</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">M 1000-c | M 1001</code></p><p><strong>抽出結果・本体</strong>: M1000-c, M1001</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C25B（一体型）</p>
+    <p class="notes">その他シリーズ / 一体型カセット</p>
+    <ul class="warn-list"><li>片方のページのみ（page2：page1早見表に未掲載の替刃）</li></ul>
+    
+    <label><input type="checkbox" data-row-id="p2-fc25b" data-fingerprint="{&quot;devices&quot;:[&quot;M1000-c&quot;,&quot;M1001&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C25B&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row has-warn" id="p2-fc51s-4">
+  <div class="img"><img src="row-images/p2-fc51s-4.png" alt="p2-fc51s-4" /></div>
+  <div class="meta">
+    <h2>p2-fc51s-4 <small>page 2</small> <span class="badge warn">警告</span></h2>
+    <p><strong>シリーズ</strong>: コンビパック</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">530s-4（-P） | 530s-4E8（-P） | 550 | 550cc-4E7 | 560 | 570ccE6 | 570s-4 | 590cc | 590cc-4 | BS 8374 | BS 8377 | BS 8385 | BS 8581 | BS 8585 | BS 8590 | BS 8595 | BS 8781 | BS 8783 | BS 8785 | BS 8790 | BS 8795 | BS 8985 | BS 8986 | BS 8987 | BS 8990 | BS 8991 | BS 8995</code></p><p><strong>抽出結果・本体</strong>: 530s-4, 530s-4E8, 550, 550cc-4E7, 560, 570ccE6, 570s-4, 590cc, 590cc-4, BS8374, BS8377, BS8385, BS8581, BS8585, BS8590, BS8595, BS8781, BS8783, BS8785, BS8790, BS8795, BS8985, BS8986, BS8987, BS8990, BS8991, BS8995</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C51S-4</p>
+    <p class="notes">コンビパック / 網刃・内刃コンビパック</p>
+    <ul class="warn-list"><li>片方のページのみ（page2：page1早見表に未掲載の替刃）</li></ul>
+    
+    <label><input type="checkbox" data-row-id="p2-fc51s-4" data-fingerprint="{&quot;devices&quot;:[&quot;530s-4&quot;,&quot;530s-4E8&quot;,&quot;550&quot;,&quot;550cc-4E7&quot;,&quot;560&quot;,&quot;570ccE6&quot;,&quot;570s-4&quot;,&quot;590cc&quot;,&quot;590cc-4&quot;,&quot;BS8374&quot;,&quot;BS8377&quot;,&quot;BS8385&quot;,&quot;BS8581&quot;,&quot;BS8585&quot;,&quot;BS8590&quot;,&quot;BS8595&quot;,&quot;BS8781&quot;,&quot;BS8783&quot;,&quot;BS8785&quot;,&quot;BS8790&quot;,&quot;BS8795&quot;,&quot;BS8985&quot;,&quot;BS8986&quot;,&quot;BS8987&quot;,&quot;BS8990&quot;,&quot;BS8991&quot;,&quot;BS8995&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C51S-4&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row has-warn" id="p2-fc31b">
+  <div class="img"><img src="row-images/p2-fc31b.png" alt="p2-fc31b" /></div>
+  <div class="meta">
+    <h2>p2-fc31b <small>page 2</small> <span class="badge warn">警告</span></h2>
+    <p><strong>シリーズ</strong>: コンビパック</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">BS 3500 | BS 5000 | BS 5300 | BS 5302 | BS 5313 | BS 5314 | BS 5315 | BS 5316 | BS 5413 | BS 5414 | BS 5415 | BS 5416 | BS 5417 | BS 5418 | BS 5427 | BS 5441 | BS 5442 | BS 5455 | BS 5510 | BS 5515 | BS 5530 | BS 5550 | BS 5610 | BS 5611 | BS 5612 | BS 5613 | BS 5614 | BS 5691 | BS 5761 | BS 5763 | BS 5765 | BS 5770 | BS 5771 | BS 5774 | BS 5775 | BS 5776 | BS 5790 | BS 5791 | BS 5795 | BS 5874 | BS 5875 | BS 5876 | BS 5877 | BS 5878 | BS 5884 | BS 5885 | BS 5886 | BS 5887 | BS 5888 | BS 5895 | BS 5897 | BS 6510 | BS 6512 | BS 6515 | BS 6520 | BS 6521 | BS 6525 | BS 6550</code></p><p><strong>抽出結果・本体</strong>: BS3500, BS5000, BS5300, BS5302, BS5313, BS5314, BS5315, BS5316, BS5413, BS5414, BS5415, BS5416, BS5417, BS5418, BS5427, BS5441, BS5442, BS5455, BS5510, BS5515, BS5530, BS5550, BS5610, BS5611, BS5612, BS5613, BS5614, BS5691, BS5761, BS5763, BS5765, BS5770, BS5771, BS5774, BS5775, BS5776, BS5790, BS5791, BS5795, BS5874, BS5875, BS5876, BS5877, BS5878, BS5884, BS5885, BS5886, BS5887, BS5888, BS5895, BS5897, BS6510, BS6512, BS6515, BS6520, BS6521, BS6525, BS6550</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C31B</p>
+    <p class="notes">コンビパック / 網刃・内刃コンビパック</p>
+    <ul class="warn-list"><li>片方のページのみ（page2：page1早見表に未掲載の替刃）</li></ul>
+    
+    <label><input type="checkbox" data-row-id="p2-fc31b" data-fingerprint="{&quot;devices&quot;:[&quot;BS3500&quot;,&quot;BS5000&quot;,&quot;BS5300&quot;,&quot;BS5302&quot;,&quot;BS5313&quot;,&quot;BS5314&quot;,&quot;BS5315&quot;,&quot;BS5316&quot;,&quot;BS5413&quot;,&quot;BS5414&quot;,&quot;BS5415&quot;,&quot;BS5416&quot;,&quot;BS5417&quot;,&quot;BS5418&quot;,&quot;BS5427&quot;,&quot;BS5441&quot;,&quot;BS5442&quot;,&quot;BS5455&quot;,&quot;BS5510&quot;,&quot;BS5515&quot;,&quot;BS5530&quot;,&quot;BS5550&quot;,&quot;BS5610&quot;,&quot;BS5611&quot;,&quot;BS5612&quot;,&quot;BS5613&quot;,&quot;BS5614&quot;,&quot;BS5691&quot;,&quot;BS5761&quot;,&quot;BS5763&quot;,&quot;BS5765&quot;,&quot;BS5770&quot;,&quot;BS5771&quot;,&quot;BS5774&quot;,&quot;BS5775&quot;,&quot;BS5776&quot;,&quot;BS5790&quot;,&quot;BS5791&quot;,&quot;BS5795&quot;,&quot;BS5874&quot;,&quot;BS5875&quot;,&quot;BS5876&quot;,&quot;BS5877&quot;,&quot;BS5878&quot;,&quot;BS5884&quot;,&quot;BS5885&quot;,&quot;BS5886&quot;,&quot;BS5887&quot;,&quot;BS5888&quot;,&quot;BS5895&quot;,&quot;BS5897&quot;,&quot;BS6510&quot;,&quot;BS6512&quot;,&quot;BS6515&quot;,&quot;BS6520&quot;,&quot;BS6521&quot;,&quot;BS6525&quot;,&quot;BS6550&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C31B&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row has-warn" id="p2-fc30b">
+  <div class="img"><img src="row-images/p2-fc30b.png" alt="p2-fc30b" /></div>
+  <div class="meta">
+    <h2>p2-fc30b <small>page 2</small> <span class="badge warn">警告</span></h2>
+    <p><strong>シリーズ</strong>: コンビパック</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">BS 4735 | BS 4736 | BS 4739 | BS 4746 | BS 4747 | BS 4776 | BS 4846 | BS 4876 | BS 7497 | BS 7505 | BS 7510 | BS 7511 | BS 7514 | BS 7515 | BS 7526 | BS 7540 | BS 7570 | BS 7630 | BS 7640 | BS 7650 | BS 7680 | BS 7785 | BS 3500 | SC1 Classic | SC2 Sportive | 195s-1 | 197s-1B | 197s-1S（-CS/SP） | 199s-1E8</code></p><p><strong>抽出結果・本体</strong>: BS4735, BS4736, BS4739, BS4746, BS4747, BS4776, BS4846, BS4876, BS7497, BS7505, BS7510, BS7511, BS7514, BS7515, BS7526, BS7540, BS7570, BS7630, BS7640, BS7650, BS7680, BS7785, BS3500, SC1 Classic, SC2 Sportive, 195s-1, 197s-1B, 197s-1S, 199s-1E8</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C30B</p>
+    <p class="notes">コンビパック / 網刃・内刃コンビパック</p>
+    <ul class="warn-list"><li>片方のページのみ（page2：page1早見表に未掲載の替刃）</li></ul>
+    
+    <label><input type="checkbox" data-row-id="p2-fc30b" data-fingerprint="{&quot;devices&quot;:[&quot;BS4735&quot;,&quot;BS4736&quot;,&quot;BS4739&quot;,&quot;BS4746&quot;,&quot;BS4747&quot;,&quot;BS4776&quot;,&quot;BS4846&quot;,&quot;BS4876&quot;,&quot;BS7497&quot;,&quot;BS7505&quot;,&quot;BS7510&quot;,&quot;BS7511&quot;,&quot;BS7514&quot;,&quot;BS7515&quot;,&quot;BS7526&quot;,&quot;BS7540&quot;,&quot;BS7570&quot;,&quot;BS7630&quot;,&quot;BS7640&quot;,&quot;BS7650&quot;,&quot;BS7680&quot;,&quot;BS7785&quot;,&quot;BS3500&quot;,&quot;SC1 Classic&quot;,&quot;SC2 Sportive&quot;,&quot;195s-1&quot;,&quot;197s-1B&quot;,&quot;197s-1S&quot;,&quot;199s-1E8&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C30B&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row has-warn" id="p2-fc31s">
+  <div class="img"><img src="row-images/p2-fc31s.png" alt="p2-fc31s" /></div>
+  <div class="meta">
+    <h2>p2-fc31s <small>page 2</small> <span class="badge warn">警告</span></h2>
+    <p><strong>シリーズ</strong>: コンビパック</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">BS 5771 | BS 5774 | BS 5776 | BS 5791 | BS 5875 | BS 5876 | BS 5878 | BS 5885 | BS 5886 | BS 5887 | BS 5888 | BS 5895 | BS 5897</code></p><p><strong>抽出結果・本体</strong>: BS5771, BS5774, BS5776, BS5791, BS5875, BS5876, BS5878, BS5885, BS5886, BS5887, BS5888, BS5895, BS5897</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C31S</p>
+    <p class="notes">コンビパック / 網刃・内刃コンビパック</p>
+    <ul class="warn-list"><li>片方のページのみ（page2：page1早見表に未掲載の替刃）</li></ul>
+    
+    <label><input type="checkbox" data-row-id="p2-fc31s" data-fingerprint="{&quot;devices&quot;:[&quot;BS5771&quot;,&quot;BS5774&quot;,&quot;BS5776&quot;,&quot;BS5791&quot;,&quot;BS5875&quot;,&quot;BS5876&quot;,&quot;BS5878&quot;,&quot;BS5885&quot;,&quot;BS5886&quot;,&quot;BS5887&quot;,&quot;BS5888&quot;,&quot;BS5895&quot;,&quot;BS5897&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C31S&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row has-warn" id="p2-fc10b">
+  <div class="img"><img src="row-images/p2-fc10b.png" alt="p2-fc10b" /></div>
+  <div class="meta">
+    <h2>p2-fc10b <small>page 2</small> <span class="badge warn">警告</span></h2>
+    <p><strong>シリーズ</strong>: コンビパック</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">cruZer6 face | cruZer5 face | MG5050 | BS 1775 | 190 | 190s-1（-P/P2）</code></p><p><strong>抽出結果・本体</strong>: cruZer6 face, cruZer5 face, MG5050, BS1775, 190, 190s-1</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C10B</p>
+    <p class="notes">コンビパック / 網刃・内刃コンビパック</p>
+    <ul class="warn-list"><li>片方のページのみ（page2：page1早見表に未掲載の替刃）</li></ul>
+    
+    <label><input type="checkbox" data-row-id="p2-fc10b" data-fingerprint="{&quot;devices&quot;:[&quot;cruZer6 face&quot;,&quot;cruZer5 face&quot;,&quot;MG5050&quot;,&quot;BS1775&quot;,&quot;190&quot;,&quot;190s-1&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C10B&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row has-warn" id="p2-fc20s">
+  <div class="img"><img src="row-images/p2-fc20s.png" alt="p2-fc20s" /></div>
+  <div class="meta">
+    <h2>p2-fc20s <small>page 2</small> <span class="badge warn">警告</span></h2>
+    <p><strong>シリーズ</strong>: コンビパック</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">BS 2675 | BS 2865 | Z-50（B） | Z-50（R） | Z-50（S）</code></p><p><strong>抽出結果・本体</strong>: BS2675, BS2865, Z-50(B), Z-50(R), Z-50(S)</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C20S</p>
+    <p class="notes">コンビパック / 網刃・内刃コンビパック</p>
+    <ul class="warn-list"><li>片方のページのみ（page2：page1早見表に未掲載の替刃）</li></ul>
+    
+    <label><input type="checkbox" data-row-id="p2-fc20s" data-fingerprint="{&quot;devices&quot;:[&quot;BS2675&quot;,&quot;BS2865&quot;,&quot;Z-50(B)&quot;,&quot;Z-50(R)&quot;,&quot;Z-50(S)&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C20S&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row has-warn" id="p2-fc51b">
+  <div class="img"><img src="row-images/p2-fc51b.png" alt="p2-fc51b" /></div>
+  <div class="meta">
+    <h2>p2-fc51b <small>page 2</small> <span class="badge warn">警告</span></h2>
+    <p><strong>シリーズ</strong>: コンビパック</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">WF1s red | WF1s E1 white | WF1s blue | WF1s black | WF2s red | WF2s E2 white | WF2s blue | WF2s black（-BK/ CO）</code></p><p><strong>抽出結果・本体</strong>: WF1s, WF2s</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C51B</p>
+    <p class="notes">コンビパック / 網刃・内刃コンビパック</p>
+    <ul class="warn-list"><li>片方のページのみ（page2：page1早見表に未掲載の替刃）</li></ul>
+    
+    <label><input type="checkbox" data-row-id="p2-fc51b" data-fingerprint="{&quot;devices&quot;:[&quot;WF1s&quot;,&quot;WF2s&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C51B&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row has-warn" id="p2-fc64b">
+  <div class="img"><img src="row-images/p2-fc64b.png" alt="p2-fc64b" /></div>
+  <div class="meta">
+    <h2>p2-fc64b <small>page 2</small> <span class="badge warn">警告</span></h2>
+    <p><strong>シリーズ</strong>: Series 6</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">52-G02000s | 60-B1000s | 60-B1200s | 60-B4000cs | 60-B4200cs | 60-B7000cc | 60-B7200cc | 60-N1000s | 60-N1200s | 60-N4000cs | 60-N4200cs | 60-R4200cs | 60-R4500cs | 61-B4200cs | 61-B7200cc | 61-N1200s | 61-N7000cc | 61-N7200cc | 61-R4650cs | 62-B7200cc | 62-G7200cc | 62-S1200s | 62-S7650s</code></p><p><strong>抽出結果・本体</strong>: 52-G02000s, 60-B1000s, 60-B1200s, 60-B4000cs, 60-B4200cs, 60-B7000cc, 60-B7200cc, 60-N1000s, 60-N1200s, 60-N4000cs, 60-N4200cs, 60-R4200cs, 60-R4500cs, 61-B4200cs, 61-B7200cc, 61-N1200s, 61-N7000cc, 61-N7200cc, 61-R4650cs, 62-B7200cc, 62-G7200cc, 62-S1200s, 62-S7650s</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C64B（一体型）</p>
+    <p class="notes">Series 6 / 一体型カセット, ※F/C53Bが販売終了している場合、F/C64Bがご使用いただけます。-BSPや-SPの記載がある型番も対象です。</p>
+    <ul class="warn-list"><li>表記ゆれの可能性: 62-S7650cc（p1）と 62-S7650s（p2）。両方登録済み。同一機種か要確認</li></ul>
+    
+    <label><input type="checkbox" data-row-id="p2-fc64b" data-fingerprint="{&quot;devices&quot;:[&quot;52-G02000s&quot;,&quot;60-B1000s&quot;,&quot;60-B1200s&quot;,&quot;60-B4000cs&quot;,&quot;60-B4200cs&quot;,&quot;60-B7000cc&quot;,&quot;60-B7200cc&quot;,&quot;60-N1000s&quot;,&quot;60-N1200s&quot;,&quot;60-N4000cs&quot;,&quot;60-N4200cs&quot;,&quot;60-R4200cs&quot;,&quot;60-R4500cs&quot;,&quot;61-B4200cs&quot;,&quot;61-B7200cc&quot;,&quot;61-N1200s&quot;,&quot;61-N7000cc&quot;,&quot;61-N7200cc&quot;,&quot;61-R4650cs&quot;,&quot;62-B7200cc&quot;,&quot;62-G7200cc&quot;,&quot;62-S1200s&quot;,&quot;62-S7650s&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C64B&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row" id="p2-fc96m">
+  <div class="img"><img src="row-images/p2-fc96m.png" alt="p2-fc96m" /></div>
+  <div class="meta">
+    <h2>p2-fc96m <small>page 2</small> </h2>
+    <p><strong>シリーズ</strong>: Series 9</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">9030s（-C/C1） | 9040s | 9050cc（-E3） | 9070cc（-C） | 9075cc（-C/C1） | 9090cc（-C/E2/SP） | 9093s | 9095cc（-C/C1） | 9240s（-P） | 9242s | 9250cc（-P） | 9260s（-P） | 9280cc（-P） | 9290cc-E4 | 9291cc | 9292cc | 9293s | 9295cc（-P/SP） | 9296cc（-P） | 9297cc | 9299cc/9299s | 9310s（-V） | 9320s | 9340s（-V） | 9345s（-V） | 9350cc（-V） | 9350s（-MX） | 9355s（-TO） | 9359cc | 9360cc（-V） | 9365cc（-V） | 9370cc-SP | 9375cc（-V） | 9381cc（-V） | 9384cc（-V） | 9390cc（-V） | 9394cc（-V） | 9395cc（-V） | 9399s-SP | 9410s（-V） | 9415s（-V） | 9417s（-V） | 9419s（-V） | 9430s-V | 9435s-V | 9437s-V | 9450cc（-V） | 9455cc（-V） | 9457cc（-V） | 9465cc（-V） | 9466cc（-V） | 9467cc（-V） | 9475cc（-V） | 9476cc（-V） | 9477cc（-V） | 9480cc（-V） | 9486cc（-V） | 9487cc（-V） | 9515s | 9516s（-V） | 9517s（-V） | 9530s | 9535s | 9537s | 9551cc（-V） | 9555cc | 9556cc（-V） | 9560cc（-V） | 9566cc（-V/JAP） | 9567cc（-V） | 9575cc（-V） | 9576cc（-V） | 9577cc（-V/KG） | 9585cc | 9586cc（-V） | 9587cc（-V） | 9610s | 9615si | 9617s | 9650cc | 9655cce | 9657cc | 9660cc | 9660ccps | 9665cc | 9667cc | 9670cc | 9677cc | 9680cc | 9687cc</code></p><p><strong>抽出結果・本体</strong>: 9030s, 9040s, 9050cc, 9070cc, 9075cc, 9090cc, 9093s, 9095cc, 9240s, 9242s, 9250cc, 9260s, 9280cc, 9290cc-E4, 9291cc, 9292cc, 9293s, 9295cc, 9296cc, 9297cc, 9299cc, 9299s, 9310s, 9320s, 9340s, 9345s, 9350cc, 9350s, 9355s, 9359cc, 9360cc, 9365cc, 9370cc-SP, 9375cc, 9381cc, 9384cc, 9390cc, 9394cc, 9395cc, 9399s-SP, 9410s, 9415s, 9417s, 9419s, 9430s-V, 9435s-V, 9437s-V, 9450cc, 9455cc, 9457cc, 9465cc, 9466cc, 9467cc, 9475cc, 9476cc, 9477cc, 9480cc, 9486cc, 9487cc, 9515s, 9516s, 9517s, 9530s, 9535s, 9537s, 9551cc, 9555cc, 9556cc, 9560cc, 9566cc, 9567cc, 9575cc, 9576cc, 9577cc, 9585cc, 9586cc, 9587cc, 9610s, 9615si, 9617s, 9650cc, 9655cce, 9657cc, 9660cc, 9660ccps, 9665cc, 9667cc, 9670cc, 9677cc, 9680cc, 9687cc</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C96M（一体型）</p>
+    <p class="notes">Series 9 / 一体型カセット, 同一ラベルセル: F/C94M / F/C96M（本体リスト共通）, ※F/C92S/B/M、F/C94Mが販売終了している場合、F/C96Mがご使用いただけます。-BSPや-SPの記載がある型番も対象です。</p>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-fc96m" data-fingerprint="{&quot;devices&quot;:[&quot;9030s&quot;,&quot;9040s&quot;,&quot;9050cc&quot;,&quot;9070cc&quot;,&quot;9075cc&quot;,&quot;9090cc&quot;,&quot;9093s&quot;,&quot;9095cc&quot;,&quot;9240s&quot;,&quot;9242s&quot;,&quot;9250cc&quot;,&quot;9260s&quot;,&quot;9280cc&quot;,&quot;9290cc-E4&quot;,&quot;9291cc&quot;,&quot;9292cc&quot;,&quot;9293s&quot;,&quot;9295cc&quot;,&quot;9296cc&quot;,&quot;9297cc&quot;,&quot;9299cc&quot;,&quot;9299s&quot;,&quot;9310s&quot;,&quot;9320s&quot;,&quot;9340s&quot;,&quot;9345s&quot;,&quot;9350cc&quot;,&quot;9350s&quot;,&quot;9355s&quot;,&quot;9359cc&quot;,&quot;9360cc&quot;,&quot;9365cc&quot;,&quot;9370cc-SP&quot;,&quot;9375cc&quot;,&quot;9381cc&quot;,&quot;9384cc&quot;,&quot;9390cc&quot;,&quot;9394cc&quot;,&quot;9395cc&quot;,&quot;9399s-SP&quot;,&quot;9410s&quot;,&quot;9415s&quot;,&quot;9417s&quot;,&quot;9419s&quot;,&quot;9430s-V&quot;,&quot;9435s-V&quot;,&quot;9437s-V&quot;,&quot;9450cc&quot;,&quot;9455cc&quot;,&quot;9457cc&quot;,&quot;9465cc&quot;,&quot;9466cc&quot;,&quot;9467cc&quot;,&quot;9475cc&quot;,&quot;9476cc&quot;,&quot;9477cc&quot;,&quot;9480cc&quot;,&quot;9486cc&quot;,&quot;9487cc&quot;,&quot;9515s&quot;,&quot;9516s&quot;,&quot;9517s&quot;,&quot;9530s&quot;,&quot;9535s&quot;,&quot;9537s&quot;,&quot;9551cc&quot;,&quot;9555cc&quot;,&quot;9556cc&quot;,&quot;9560cc&quot;,&quot;9566cc&quot;,&quot;9567cc&quot;,&quot;9575cc&quot;,&quot;9576cc&quot;,&quot;9577cc&quot;,&quot;9585cc&quot;,&quot;9586cc&quot;,&quot;9587cc&quot;,&quot;9610s&quot;,&quot;9615si&quot;,&quot;9617s&quot;,&quot;9650cc&quot;,&quot;9655cce&quot;,&quot;9657cc&quot;,&quot;9660cc&quot;,&quot;9660ccps&quot;,&quot;9665cc&quot;,&quot;9667cc&quot;,&quot;9670cc&quot;,&quot;9677cc&quot;,&quot;9680cc&quot;,&quot;9687cc&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C96M&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row" id="p2-fc83m">
+  <div class="img"><img src="row-images/p2-fc83m.png" alt="p2-fc83m" /></div>
+  <div class="meta">
+    <h2>p2-fc83m <small>page 2</small> </h2>
+    <p><strong>シリーズ</strong>: Series 8</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">8320s | 8325s（-V） | 8340s（-V） | 8345s（-V） | 8350s（-V） | 8359s-SP | 8360cc | 8365cc | 8370cc（-V） | 8385cc | 8390cc（-V） | 8391cc（-V） | 8450cc | 8460cc（-V） | 8463cc（-V） | 8467cc（-V） | 8410s（-V） | 8413s（-V） | 8417s（-V） | 8510s（-V） | 8513s | 8517s（-V） | 8560cc（-V） | 8563cc（-V） | 8567cc（-V） | 8603se | 8613s | 8617s | 8663cc | 8667cc</code></p><p><strong>抽出結果・本体</strong>: 8320s, 8325s, 8340s, 8345s, 8350s, 8359s-SP, 8360cc, 8365cc, 8370cc, 8385cc, 8390cc, 8391cc, 8450cc, 8460cc, 8463cc, 8467cc, 8410s, 8413s, 8417s, 8510s, 8513s, 8517s, 8560cc, 8563cc, 8567cc, 8603se, 8613s, 8617s, 8663cc, 8667cc</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C83M（一体型）</p>
+    <p class="notes">Series 8 / 一体型カセット, ※-BSPや-SPの記載がある型番も対象です。</p>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-fc83m" data-fingerprint="{&quot;devices&quot;:[&quot;8320s&quot;,&quot;8325s&quot;,&quot;8340s&quot;,&quot;8345s&quot;,&quot;8350s&quot;,&quot;8359s-SP&quot;,&quot;8360cc&quot;,&quot;8365cc&quot;,&quot;8370cc&quot;,&quot;8385cc&quot;,&quot;8390cc&quot;,&quot;8391cc&quot;,&quot;8450cc&quot;,&quot;8460cc&quot;,&quot;8463cc&quot;,&quot;8467cc&quot;,&quot;8410s&quot;,&quot;8413s&quot;,&quot;8417s&quot;,&quot;8510s&quot;,&quot;8513s&quot;,&quot;8517s&quot;,&quot;8560cc&quot;,&quot;8563cc&quot;,&quot;8567cc&quot;,&quot;8603se&quot;,&quot;8613s&quot;,&quot;8617s&quot;,&quot;8663cc&quot;,&quot;8667cc&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C83M&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row" id="p2-fc75s">
+  <div class="img"><img src="row-images/p2-fc75s.png" alt="p2-fc75s" /></div>
+  <div class="meta">
+    <h2>p2-fc75s <small>page 2</small> </h2>
+    <p><strong>シリーズ</strong>: Series 7</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">70-B4200cs | 70-B4500cs | 70-N1000s | 70-N1200s | 70-N1200s-MX | 70-N4000cs | 70-N4200cs | 70-S4320cs | 70-S4530cs | 70-S7000cc | 70-S7001cc | 70-S7200cc | 70-S7201cc | 71-B7650cc | 71-N1500s | 71-N1500s-V | 71-N4500cs | 71-S7500cc | 71-S7501cc | 71-S7530cc | 72-C1500s | 72-C7500cc | 72-G7500cc | 72-G7530cc | 72-G7650cc | 72-N1500s | 73-S85010cc | 73-S85010s | 73-N85010cc | 73-N85010s</code></p><p><strong>抽出結果・本体</strong>: 70-B4200cs, 70-B4500cs, 70-N1000s, 70-N1200s, 70-N1200s-MX, 70-N4000cs, 70-N4200cs, 70-S4320cs, 70-S4530cs, 70-S7000cc, 70-S7001cc, 70-S7200cc, 70-S7201cc, 71-B7650cc, 71-N1500s, 71-N1500s-V, 71-N4500cs, 71-S7500cc, 71-S7501cc, 71-S7530cc, 72-C1500s, 72-C7500cc, 72-G7500cc, 72-G7530cc, 72-G7650cc, 72-N1500s, 73-S85010cc, 73-S85010s, 73-N85010cc, 73-N85010s</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C75S（一体型）</p>
+    <p class="notes">Series 7 / 一体型カセット, ※F/C73、F/C74が販売終了している場合、F/C75Sがご使用いただけます。-BSPや-SPの記載がある型番も対象です。</p>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-fc75s" data-fingerprint="{&quot;devices&quot;:[&quot;70-B4200cs&quot;,&quot;70-B4500cs&quot;,&quot;70-N1000s&quot;,&quot;70-N1200s&quot;,&quot;70-N1200s-MX&quot;,&quot;70-N4000cs&quot;,&quot;70-N4200cs&quot;,&quot;70-S4320cs&quot;,&quot;70-S4530cs&quot;,&quot;70-S7000cc&quot;,&quot;70-S7001cc&quot;,&quot;70-S7200cc&quot;,&quot;70-S7201cc&quot;,&quot;71-B7650cc&quot;,&quot;71-N1500s&quot;,&quot;71-N1500s-V&quot;,&quot;71-N4500cs&quot;,&quot;71-S7500cc&quot;,&quot;71-S7501cc&quot;,&quot;71-S7530cc&quot;,&quot;72-C1500s&quot;,&quot;72-C7500cc&quot;,&quot;72-G7500cc&quot;,&quot;72-G7530cc&quot;,&quot;72-G7650cc&quot;,&quot;72-N1500s&quot;,&quot;73-S85010cc&quot;,&quot;73-S85010s&quot;,&quot;73-N85010cc&quot;,&quot;73-N85010s&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C75S&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row" id="p2-fc55b">
+  <div class="img"><img src="row-images/p2-fc55b.png" alt="p2-fc55b" /></div>
+  <div class="meta">
+    <h2>p2-fc55b <small>page 2</small> </h2>
+    <p><strong>シリーズ</strong>: Series 5</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">50-B1000s | 50-B1200s | 50-M1000s | 50-M1200s | 50-M1200s-MX | 50-R1000s | 50-R1200s | 50-W1000s | 50-W1200s | 50-M4200cs | 50-M4500cs | 50-B7000cc（-V） | 51-B7200cc（-V） | 51-R7200cc（-V） | 51-M1200s（-V） | 51-M4500cs（-V） | 51-W1200s（-V） | 51-W7000cc（-V） | 52-A1200s | 52-A7000cc | 52-B7200cc | 52-M1200s | 52-M7500cc | 52-N7200cc | 52-R1200s | 53-A12000s | 53-A72000cc | 53-B12000s | 53-B52000s | 53-B70000cc | 53-N52000s | 53-N72000cc</code></p><p><strong>抽出結果・本体</strong>: 50-B1000s, 50-B1200s, 50-M1000s, 50-M1200s, 50-M1200s-MX, 50-R1000s, 50-R1200s, 50-W1000s, 50-W1200s, 50-M4200cs, 50-M4500cs, 50-B7000cc, 51-B7200cc, 51-R7200cc, 51-M1200s, 51-M4500cs, 51-W1200s, 51-W7000cc, 52-A1200s, 52-A7000cc, 52-B7200cc, 52-M1200s, 52-M7500cc, 52-N7200cc, 52-R1200s, 53-A12000s, 53-A72000cc, 53-B12000s, 53-B52000s, 53-B70000cc, 53-N52000s, 53-N72000cc</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C55B（一体型）</p>
+    <p class="notes">Series 5 / 一体型カセット, ※F/C53B、F/C54Bが販売終了している場合、F/C55Bがご使用いただけます。-BSPや-SPの記載がある型番も対象です。</p>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-fc55b" data-fingerprint="{&quot;devices&quot;:[&quot;50-B1000s&quot;,&quot;50-B1200s&quot;,&quot;50-M1000s&quot;,&quot;50-M1200s&quot;,&quot;50-M1200s-MX&quot;,&quot;50-R1000s&quot;,&quot;50-R1200s&quot;,&quot;50-W1000s&quot;,&quot;50-W1200s&quot;,&quot;50-M4200cs&quot;,&quot;50-M4500cs&quot;,&quot;50-B7000cc&quot;,&quot;51-B7200cc&quot;,&quot;51-R7200cc&quot;,&quot;51-M1200s&quot;,&quot;51-M4500cs&quot;,&quot;51-W1200s&quot;,&quot;51-W7000cc&quot;,&quot;52-A1200s&quot;,&quot;52-A7000cc&quot;,&quot;52-B7200cc&quot;,&quot;52-M1200s&quot;,&quot;52-M7500cc&quot;,&quot;52-N7200cc&quot;,&quot;52-R1200s&quot;,&quot;53-A12000s&quot;,&quot;53-A72000cc&quot;,&quot;53-B12000s&quot;,&quot;53-B52000s&quot;,&quot;53-B70000cc&quot;,&quot;53-N52000s&quot;,&quot;53-N72000cc&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C55B&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row" id="p2-fc32b-6">
+  <div class="img"><img src="row-images/p2-fc32b-6.png" alt="p2-fc32b-6" /></div>
+  <div class="meta">
+    <h2>p2-fc32b-6 <small>page 2</small> </h2>
+    <p><strong>シリーズ</strong>: Series 3</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">3000s | 3000s-BT | 3010s（各種） | 3020s（各種） | 3030s（各種） | 3040s（各種） | 3050cc（各種） | 310 | 320 | 320s-4（-P） | 320s-5（各種） | 320R-5 | 3250cc-R | 330s-4（-P） | 330s-5 | 340 | 340s-4 | 340s-5 | 345s-5 | 350cc（各種）</code></p><p><strong>抽出結果・本体</strong>: 3000s, 3000s-BT, 3010s, 3020s, 3030s, 3040s, 3050cc, 310, 320, 320s-4, 320s-5, 320R-5, 3250cc-R, 330s-4, 330s-5, 340, 340s-4, 340s-5, 345s-5, 350cc</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C32B-6（一体型）</p>
+    <p class="notes">Series 3 / 一体型カセット, ※(), ※-BSPや-SPの記載がある型番も対象です。</p>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-fc32b-6" data-fingerprint="{&quot;devices&quot;:[&quot;3000s&quot;,&quot;3000s-BT&quot;,&quot;3010s&quot;,&quot;3020s&quot;,&quot;3030s&quot;,&quot;3040s&quot;,&quot;3050cc&quot;,&quot;310&quot;,&quot;320&quot;,&quot;320s-4&quot;,&quot;320s-5&quot;,&quot;320R-5&quot;,&quot;3250cc-R&quot;,&quot;330s-4&quot;,&quot;330s-5&quot;,&quot;340&quot;,&quot;340s-4&quot;,&quot;340s-5&quot;,&quot;345s-5&quot;,&quot;350cc&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C32B-6&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row" id="p2-fc21b">
+  <div class="img"><img src="row-images/p2-fc21b.png" alt="p2-fc21b" /></div>
+  <div class="meta">
+    <h2>p2-fc21b <small>page 2</small> </h2>
+    <p><strong>シリーズ</strong>: Series 3</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">300s（各種） | 301s（各種） | 310s</code></p><p><strong>抽出結果・本体</strong>: 300s, 301s, 310s</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C21B（一体型）</p>
+    <p class="notes">Series 3 / 一体型カセット, ※(), ※-BSPや-SPの記載がある型番も対象です。</p>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-fc21b" data-fingerprint="{&quot;devices&quot;:[&quot;300s&quot;,&quot;301s&quot;,&quot;310s&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C21B&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row" id="p2-fc26b">
+  <div class="img"><img src="row-images/p2-fc26b.png" alt="p2-fc26b" /></div>
+  <div class="meta">
+    <h2>p2-fc26b <small>page 2</small> </h2>
+    <p><strong>シリーズ</strong>: その他シリーズ</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">M 1010-c | M 1011-c | M 1012-c | M 1013-c</code></p><p><strong>抽出結果・本体</strong>: M1010-c, M1011-c, M1012-c, M1013-c</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C26B（一体型）</p>
+    <p class="notes">その他シリーズ / 一体型カセット</p>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-fc26b" data-fingerprint="{&quot;devices&quot;:[&quot;M1010-c&quot;,&quot;M1011-c&quot;,&quot;M1012-c&quot;,&quot;M1013-c&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C26B&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row" id="p2-xt20">
+  <div class="img"><img src="row-images/p2-xt20.png" alt="p2-xt20" /></div>
+  <div class="meta">
+    <h2>p2-xt20 <small>page 2</small> </h2>
+    <p><strong>シリーズ</strong>: その他シリーズ</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">XT3000（-b/-c） | XT5000-b | XT5200 | XT5200-b | XT5300 | XT5300-b</code></p><p><strong>抽出結果・本体</strong>: XT3000, XT5000-b, XT5200, XT5200-b, XT5300, XT5300-b</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: XT20（一体型）</p>
+    <p class="notes">その他シリーズ / 一体型カセット, 同一ラベルセル: XT10 / XT20（本体リスト共通）</p>
+    
+    
+    <label><input type="checkbox" data-row-id="p2-xt20" data-fingerprint="{&quot;devices&quot;:[&quot;XT3000&quot;,&quot;XT5000-b&quot;,&quot;XT5200&quot;,&quot;XT5200-b&quot;,&quot;XT5300&quot;,&quot;XT5300-b&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;XT20&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+
+<section class="manual-section">
+  <h2>1ページ目・手入力データ（11）</h2>
+  <p class="notes">座標抽出は使わず page1-manual.csv をデータ源にしています。</p>
+  
+<section class="row has-warn is-manual" id="p1-nevo-b">
+  <div class="img"><em>画像なし</em></div>
+  <div class="meta">
+    <h2>p1-nevo-b <small>page 1</small> <span class="badge manual">手入力</span> <span class="badge warn">警告</span></h2>
+    <p><strong>シリーズ</strong>: NEVO</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">blade=NEVO-B | jan=4987176325716 | types=5799 | devices=NEVO15010C, NEVO15115C, NEVO11010C</code></p><p><strong>抽出結果・本体</strong>: NEVO15010C, NEVO15115C, NEVO11010C</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: NEVO-B</p>
+    <p class="notes">p1早見表（手入力 CSV）, タイプ番号: 5799</p>
+    <ul class="warn-list"><li>片方のページのみ（page1：page2互換表に未掲載の替刃）</li><li>片方のページのみ（page1）: NEVO15010C, NEVO15115C, NEVO11010C</li></ul>
+    
+    <label><input type="checkbox" data-row-id="p1-nevo-b" data-fingerprint="{&quot;devices&quot;:[&quot;NEVO15010C&quot;,&quot;NEVO15115C&quot;,&quot;NEVO11010C&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;NEVO-B&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row has-warn is-manual" id="p1-nevo-s">
+  <div class="img"><em>画像なし</em></div>
+  <div class="meta">
+    <h2>p1-nevo-s <small>page 1</small> <span class="badge manual">手入力</span> <span class="badge warn">警告</span></h2>
+    <p><strong>シリーズ</strong>: NEVO</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">blade=NEVO-S | jan=4987176325709 | types=5799 | devices=NEVO15000C, NEVO15105C, NEVO11000C</code></p><p><strong>抽出結果・本体</strong>: NEVO15000C, NEVO15105C, NEVO11000C</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: NEVO-S</p>
+    <p class="notes">p1早見表（手入力 CSV）, タイプ番号: 5799</p>
+    <ul class="warn-list"><li>片方のページのみ（page1：page2互換表に未掲載の替刃）</li><li>片方のページのみ（page1）: NEVO15000C, NEVO15105C, NEVO11000C</li></ul>
+    
+    <label><input type="checkbox" data-row-id="p1-nevo-s" data-fingerprint="{&quot;devices&quot;:[&quot;NEVO15000C&quot;,&quot;NEVO15105C&quot;,&quot;NEVO11000C&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;NEVO-S&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row has-changed is-manual" id="p1-fc96m">
+  <div class="img"><em>画像なし</em></div>
+  <div class="meta">
+    <h2>p1-fc96m <small>page 1</small> <span class="badge manual">手入力</span> <span class="badge changed">変更あり</span></h2>
+    <p><strong>シリーズ</strong>: Series 9</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">blade=F/C96M | jan=4987176269720 | types=5793 | devices=9687cc, 9680cc, 9677cc, 9670cc, 9667cc, 9665cc, 9660cc, 9660ccps, 9657cc, 9655cce, 9650cc, 9617s, 9615si, 9610s, 9577cc-KG, 9365cc, 9360cc, 9350cc（-V）, 9320s, 9310s（-V）</code></p><p><strong>抽出結果・本体</strong>: 9687cc, 9680cc, 9677cc, 9670cc, 9667cc, 9665cc, 9660cc, 9660ccps, 9657cc, 9655cce, 9650cc, 9617s, 9615si, 9610s, 9577cc, 9365cc, 9360cc, 9350cc, 9320s, 9310s</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C96M（一体型）</p>
+    <p class="notes">p1早見表（手入力 CSV）, タイプ番号: 5793, p1 9577cc-KG → 9577cc の variant に統合</p>
+    
+    
+    <div class="diff">
+      <p><span class="badge changed">変更あり</span></p>
+      <p><strong>変更前・本体</strong>: 9687cc, 9680cc, 9677cc, 9670cc, 9667cc, 9665cc, 9660cc, 9660ccps, 9657cc, 9655cce, 9650cc, 9617s, 9615si, 9610s, 9577cc-KG, 9365cc, 9360cc, 9350cc, 9320s, 9310s</p>
+      <p><strong>変更後・本体</strong>: 9687cc, 9680cc, 9677cc, 9670cc, 9667cc, 9665cc, 9660cc, 9660ccps, 9657cc, 9655cce, 9650cc, 9617s, 9615si, 9610s, 9577cc, 9365cc, 9360cc, 9350cc, 9320s, 9310s</p>
+      <p><strong>変更前・外/内/セット</strong>: — / — / F/C96M</p>
+      <p><strong>変更後・外/内/セット</strong>: — / — / F/C96M</p>
+    </div>
+
+    <label><input type="checkbox" data-row-id="p1-fc96m" data-fingerprint="{&quot;devices&quot;:[&quot;9687cc&quot;,&quot;9680cc&quot;,&quot;9677cc&quot;,&quot;9670cc&quot;,&quot;9667cc&quot;,&quot;9665cc&quot;,&quot;9660cc&quot;,&quot;9660ccps&quot;,&quot;9657cc&quot;,&quot;9655cce&quot;,&quot;9650cc&quot;,&quot;9617s&quot;,&quot;9615si&quot;,&quot;9610s&quot;,&quot;9577cc&quot;,&quot;9365cc&quot;,&quot;9360cc&quot;,&quot;9350cc&quot;,&quot;9320s&quot;,&quot;9310s&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C96M&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row is-manual" id="p1-fc83m">
+  <div class="img"><em>画像なし</em></div>
+  <div class="meta">
+    <h2>p1-fc83m <small>page 1</small> <span class="badge manual">手入力</span></h2>
+    <p><strong>シリーズ</strong>: Series 8</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">blade=F/C83M | jan=4210201199311 | types=5795 | devices=8667cc, 8663cc, 8617s, 8613s, 8603se</code></p><p><strong>抽出結果・本体</strong>: 8667cc, 8663cc, 8617s, 8613s, 8603se</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C83M（一体型）</p>
+    <p class="notes">p1早見表（手入力 CSV）, タイプ番号: 5795</p>
+    
+    
+    <label><input type="checkbox" data-row-id="p1-fc83m" data-fingerprint="{&quot;devices&quot;:[&quot;8667cc&quot;,&quot;8663cc&quot;,&quot;8617s&quot;,&quot;8613s&quot;,&quot;8603se&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C83M&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row is-manual" id="p1-fc75s">
+  <div class="img"><em>画像なし</em></div>
+  <div class="meta">
+    <h2>p1-fc75s <small>page 1</small> <span class="badge manual">手入力</span></h2>
+    <p><strong>シリーズ</strong>: Series 7</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">blade=F/C75S | jan=4987176338570 | types=5764 | devices=73-N85010cc, 73-S85010cc, 73-N85010s, 73-S85010s</code></p><p><strong>抽出結果・本体</strong>: 73-N85010cc, 73-S85010cc, 73-N85010s, 73-S85010s</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C75S（一体型）</p>
+    <p class="notes">p1早見表（手入力 CSV）, タイプ番号: 5764</p>
+    
+    
+    <label><input type="checkbox" data-row-id="p1-fc75s" data-fingerprint="{&quot;devices&quot;:[&quot;73-N85010cc&quot;,&quot;73-S85010cc&quot;,&quot;73-N85010s&quot;,&quot;73-S85010s&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C75S&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row has-warn is-manual" id="p1-fc64b">
+  <div class="img"><em>画像なし</em></div>
+  <div class="meta">
+    <h2>p1-fc64b <small>page 1</small> <span class="badge manual">手入力</span> <span class="badge warn">警告</span></h2>
+    <p><strong>シリーズ</strong>: Series 6</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">blade=F/C64B | jan=4987176189462 | types=5762 | devices=62-B7200cc, 62-S7650cc, 62-S1200s, 52-G02000s</code></p><p><strong>抽出結果・本体</strong>: 62-B7200cc, 62-S7650cc, 62-S1200s, 52-G02000s</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C64B（一体型）</p>
+    <p class="notes">p1早見表（手入力 CSV）, タイプ番号: 5762</p>
+    <ul class="warn-list"><li>片方のページのみ（page1）: 62-S7650cc</li><li>表記ゆれの可能性: 62-S7650cc（p1）と 62-S7650s（p2）。両方登録済み。同一機種か要確認</li></ul>
+    
+    <label><input type="checkbox" data-row-id="p1-fc64b" data-fingerprint="{&quot;devices&quot;:[&quot;62-B7200cc&quot;,&quot;62-S7650cc&quot;,&quot;62-S1200s&quot;,&quot;52-G02000s&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C64B&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row is-manual" id="p1-fc55b">
+  <div class="img"><em>画像なし</em></div>
+  <div class="meta">
+    <h2>p1-fc55b <small>page 1</small> <span class="badge manual">手入力</span></h2>
+    <p><strong>シリーズ</strong>: Series 5</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">blade=F/C55B | jan=4987176338549 | types=5762,5766 | devices=53-A72000cc, 53-B70000cc, 53-N72000cc, 53-A12000s, 53-B52000s, 53-B12000s, 53-N52000s, 52-A1200s, 52-M1200s, 52-R1200s</code></p><p><strong>抽出結果・本体</strong>: 53-A72000cc, 53-B70000cc, 53-N72000cc, 53-A12000s, 53-B52000s, 53-B12000s, 53-N52000s, 52-A1200s, 52-M1200s, 52-R1200s</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C55B（一体型）</p>
+    <p class="notes">p1早見表（手入力 CSV）, タイプ番号: 5762, 5766</p>
+    
+    
+    <label><input type="checkbox" data-row-id="p1-fc55b" data-fingerprint="{&quot;devices&quot;:[&quot;53-A72000cc&quot;,&quot;53-B70000cc&quot;,&quot;53-N72000cc&quot;,&quot;53-A12000s&quot;,&quot;53-B52000s&quot;,&quot;53-B12000s&quot;,&quot;53-N52000s&quot;,&quot;52-A1200s&quot;,&quot;52-M1200s&quot;,&quot;52-R1200s&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C55B&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row has-changed is-manual" id="p1-fc32b-6">
+  <div class="img"><em>画像なし</em></div>
+  <div class="meta">
+    <h2>p1-fc32b-6 <small>page 1</small> <span class="badge manual">手入力</span> <span class="badge changed">変更あり</span></h2>
+    <p><strong>シリーズ</strong>: Series 3</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">blade=F/C32B-6 | jan=4210201115731 | types=5415 | devices=3020s-B（-P1/EN）, 3020s-B, 3010s-BT, 3010s-SP, 3000s</code></p><p><strong>抽出結果・本体</strong>: 3020s, 3010s, 3000s</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C32B-6（一体型）</p>
+    <p class="notes">p1早見表（手入力 CSV）, タイプ番号: 5415, p1 3010s-BT → 3010s の variant に統合, p1 3010s-SP → 3010s の variant に統合, p1 3020s-B → 3020s の variant に統合</p>
+    
+    
+    <div class="diff">
+      <p><span class="badge changed">変更あり</span></p>
+      <p><strong>変更前・本体</strong>: 3020s-B, 3010s-BT, 3010s-SP, 3000s</p>
+      <p><strong>変更後・本体</strong>: 3020s, 3010s, 3000s</p>
+      <p><strong>変更前・外/内/セット</strong>: — / — / F/C32B-6</p>
+      <p><strong>変更後・外/内/セット</strong>: — / — / F/C32B-6</p>
+    </div>
+
+    <label><input type="checkbox" data-row-id="p1-fc32b-6" data-fingerprint="{&quot;devices&quot;:[&quot;3020s&quot;,&quot;3010s&quot;,&quot;3000s&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C32B-6&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row has-changed is-manual" id="p1-fc21b">
+  <div class="img"><em>画像なし</em></div>
+  <div class="meta">
+    <h2>p1-fc21b <small>page 1</small> <span class="badge manual">手入力</span> <span class="badge changed">変更あり</span></h2>
+    <p><strong>シリーズ</strong>: Series 3</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">blade=F/C21B | jan=4210201163787 | types=5408 | devices=300s-B, 300s-R, 310s, 301s</code></p><p><strong>抽出結果・本体</strong>: 300s, 310s, 301s</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C21B（一体型）</p>
+    <p class="notes">p1早見表（手入力 CSV）, タイプ番号: 5408, p1 300s-B → 300s の variant に統合, p1 300s-R → 300s の variant に統合</p>
+    
+    
+    <div class="diff">
+      <p><span class="badge changed">変更あり</span></p>
+      <p><strong>変更前・本体</strong>: 300s-B, 300s-R, 310s, 301s</p>
+      <p><strong>変更後・本体</strong>: 300s, 310s, 301s</p>
+      <p><strong>変更前・外/内/セット</strong>: — / — / F/C21B</p>
+      <p><strong>変更後・外/内/セット</strong>: — / — / F/C21B</p>
+    </div>
+
+    <label><input type="checkbox" data-row-id="p1-fc21b" data-fingerprint="{&quot;devices&quot;:[&quot;300s&quot;,&quot;310s&quot;,&quot;301s&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C21B&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row is-manual" id="p1-fc26b">
+  <div class="img"><em>画像なし</em></div>
+  <div class="meta">
+    <h2>p1-fc26b <small>page 1</small> <span class="badge manual">手入力</span></h2>
+    <p><strong>シリーズ</strong>: その他シリーズ</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">blade=F/C26B | jan=4210201416807 | types=5603 | devices=M-1010-c, M-1011-c, M-1012-c, M-1013-c</code></p><p><strong>抽出結果・本体</strong>: M1010-c, M1011-c, M1012-c, M1013-c</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: F/C26B（一体型）</p>
+    <p class="notes">p1早見表（手入力 CSV）, タイプ番号: 5603</p>
+    
+    
+    <label><input type="checkbox" data-row-id="p1-fc26b" data-fingerprint="{&quot;devices&quot;:[&quot;M1010-c&quot;,&quot;M1011-c&quot;,&quot;M1012-c&quot;,&quot;M1013-c&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;F/C26B&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+<section class="row has-warn has-changed is-manual" id="p1-xt20">
+  <div class="img"><em>画像なし</em></div>
+  <div class="meta">
+    <h2>p1-xt20 <small>page 1</small> <span class="badge manual">手入力</span> <span class="badge warn">警告</span> <span class="badge changed">変更あり</span></h2>
+    <p><strong>シリーズ</strong>: その他シリーズ</p>
+    <p><strong>PDFセル生テキスト</strong>: <code class="raw">blade=XT20 | jan=4987176134097 | types=5590 | devices=XT5300, XT5300-b, XT5000, XT5000-b, XT3000, XT3000-b, XT3000-c</code></p><p><strong>抽出結果・本体</strong>: XT5300, XT5300-b, XT5000, XT5000-b, XT3000</p>
+    <p><strong>外刃</strong>: —</p>
+    <p><strong>内刃</strong>: —</p>
+    <p><strong>セット刃</strong>: XT20（一体型）</p>
+    <p class="notes">p1早見表（手入力 CSV）, タイプ番号: 5590, p1 XT3000-b → XT3000 の variant に統合, p1 XT3000-c → XT3000 の variant に統合</p>
+    <ul class="warn-list"><li>片方のページのみ（page1）: XT5000</li></ul>
+    
+    <div class="diff">
+      <p><span class="badge changed">変更あり</span></p>
+      <p><strong>変更前・本体</strong>: XT5300, XT5300-b, XT5000, XT5000-b, XT3000, XT3000-b, XT3000-c</p>
+      <p><strong>変更後・本体</strong>: XT5300, XT5300-b, XT5000, XT5000-b, XT3000</p>
+      <p><strong>変更前・外/内/セット</strong>: — / — / XT20</p>
+      <p><strong>変更後・外/内/セット</strong>: — / — / XT20</p>
+    </div>
+
+    <label><input type="checkbox" data-row-id="p1-xt20" data-fingerprint="{&quot;devices&quot;:[&quot;XT5300&quot;,&quot;XT5300-b&quot;,&quot;XT5000&quot;,&quot;XT5000-b&quot;,&quot;XT3000&quot;],&quot;outer&quot;:[],&quot;inner&quot;:[],&quot;blade_set&quot;:[&quot;XT20&quot;]}" /> 確認OK</label>
+  </div>
+</section>
+
+</section>
+
+</main>
+<script>
+const STORAGE_KEY = "braun-shaver-review-checks-v2";
+const status = document.getElementById('status');
+
+function loadStore() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+  catch { return {}; }
+}
+function saveStore(store) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+}
+function persistChecks() {
+  const store = loadStore();
+  document.querySelectorAll('input[type=checkbox][data-row-id]').forEach(cb => {
+    const id = cb.dataset.rowId;
+    const fp = cb.dataset.fingerprint;
+    if (cb.checked) store[id] = { checked: true, fingerprint: fp };
+    else if (store[id]) delete store[id];
+  });
+  saveStore(store);
+  status.textContent = `保存済みチェック: ${Object.keys(store).length} 件`;
+}
+
+(function restoreChecks() {
+  const store = loadStore();
+  let kept = 0, dropped = 0;
+  document.querySelectorAll('input[type=checkbox][data-row-id]').forEach(cb => {
+    const prev = store[cb.dataset.rowId];
+    if (!prev || !prev.checked) return;
+    if (prev.fingerprint === cb.dataset.fingerprint) {
+      cb.checked = true;
+      kept += 1;
+    } else {
+      cb.checked = false;
+      dropped += 1;
+      delete store[cb.dataset.rowId];
+    }
+  });
+  saveStore(store);
+  status.textContent = `チェック引き継ぎ: ${kept} / 変更で解除: ${dropped}`;
+})();
+
+document.querySelectorAll('input[type=checkbox][data-row-id]').forEach(cb => {
+  cb.addEventListener('change', persistChecks);
+});
+document.getElementById('check-all').onclick = () => {
+  document.querySelectorAll('input[type=checkbox][data-row-id]').forEach(cb => cb.checked = true);
+  persistChecks();
+};
+document.getElementById('check-clear').onclick = () => {
+  document.querySelectorAll('input[type=checkbox][data-row-id]').forEach(cb => cb.checked = false);
+  persistChecks();
+};
+document.getElementById('export').onclick = () => {
+  const ids = [...document.querySelectorAll('input[type=checkbox][data-row-id]:checked')]
+    .map(cb => cb.dataset.rowId);
+  const blob = new Blob([JSON.stringify({ approved_row_ids: ids }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'approved-rows.json';
+  a.click();
+  status.textContent = `出力: ${ids.length} 件`;
+};
+</script>
+</body>
+</html>

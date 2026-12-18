@@ -33,6 +33,7 @@ const PRUNE = process.argv.includes("--prune");
 const ALIAS_TYPES = new Set([
   "model_number",
   "color_variant",
+  "variant",
   "retailer_sku",
   "other",
 ]);
@@ -64,7 +65,9 @@ type DeviceRow = {
   official_url: string | null;
   description: string | null;
   is_new_model: boolean;
+  has_variants: boolean;
 };
+
 
 type AliasRow = {
   device_brand: string;
@@ -254,6 +257,7 @@ function validateAndNormalize(raw: {
       official_url: emptyToNull(row.official_url),
       description: emptyToNull(row.description),
       is_new_model: parseBool(row.is_new_model, false),
+      has_variants: parseBool(row.has_variants, false),
     });
   });
 
@@ -528,53 +532,61 @@ async function planPrune(
   plannedAliasNorms: Set<string>,
   csvCategorySlugs: Set<string>,
 ): Promise<PrunePlan> {
-  const { data: dbDevices, error: dErr } = await supabase
-    .from("devices")
-    .select("id, brand, model_number, category_id");
-  if (dErr) throw new Error(`prune devices select: ${dErr.message}`);
+  const dbDevices = await fetchAllRows<{
+    id: string;
+    brand: string;
+    model_number: string;
+    category_id: string;
+  }>(supabase, "devices", "id, brand, model_number, category_id");
 
-  const { data: dbParts, error: pErr } = await supabase
-    .from("parts")
-    .select("id, brand, part_number, category_id");
-  if (pErr) throw new Error(`prune parts select: ${pErr.message}`);
+  const dbParts = await fetchAllRows<{
+    id: string;
+    brand: string;
+    part_number: string;
+    category_id: string;
+  }>(supabase, "parts", "id, brand, part_number, category_id");
 
-  const { data: dbAliases, error: aErr } = await supabase
-    .from("device_aliases")
-    .select("id, alias, device_id, normalized_alias");
-  if (aErr) throw new Error(`prune aliases select: ${aErr.message}`);
+  const dbAliases = await fetchAllRows<{
+    id: string;
+    alias: string;
+    device_id: string;
+    normalized_alias: string;
+  }>(supabase, "device_aliases", "id, alias, device_id, normalized_alias");
 
-  const { data: dbLinks, error: lErr } = await supabase
-    .from("device_parts")
-    .select("id, device_id, part_id");
-  if (lErr) throw new Error(`prune device_parts select: ${lErr.message}`);
+  const dbLinks = await fetchAllRows<{
+    id: string;
+    device_id: string;
+    part_id: string;
+  }>(supabase, "device_parts", "id, device_id, part_id");
 
-  const { data: dbCats, error: cErr } = await supabase
-    .from("categories")
-    .select("id, slug");
-  if (cErr) throw new Error(`prune categories select: ${cErr.message}`);
+  const dbCats = await fetchAllRows<{ id: string; slug: string }>(
+    supabase,
+    "categories",
+    "id, slug",
+  );
 
-  const devices = (dbDevices ?? []).filter(
+  const devices = dbDevices.filter(
     (d) => !csvDeviceKeys.has(deviceKey(d.brand, d.model_number)),
   );
-  const parts = (dbParts ?? []).filter(
+  const parts = dbParts.filter(
     (p) => !csvPartKeys.has(partKey(p.brand, p.part_number)),
   );
 
   const keepDeviceIds = new Set(
-    (dbDevices ?? [])
+    dbDevices
       .filter((d) => csvDeviceKeys.has(deviceKey(d.brand, d.model_number)))
       .map((d) => d.id),
   );
   const keepPartIds = new Set(
-    (dbParts ?? [])
+    dbParts
       .filter((p) => csvPartKeys.has(partKey(p.brand, p.part_number)))
       .map((p) => p.id),
   );
   const deviceIdByKey = new Map(
-    (dbDevices ?? []).map((d) => [deviceKey(d.brand, d.model_number), d.id]),
+    dbDevices.map((d) => [deviceKey(d.brand, d.model_number), d.id]),
   );
   const partIdByKey = new Map(
-    (dbParts ?? []).map((p) => [partKey(p.brand, p.part_number), p.id]),
+    dbParts.map((p) => [partKey(p.brand, p.part_number), p.id]),
   );
 
   const csvLinkIdKeys = new Set<string>();
@@ -589,31 +601,27 @@ async function planPrune(
   const prunePartIds = new Set(parts.map((p) => p.id));
 
   // device/part 削除で cascade されるリンクは一覧から外し、CSVに無い適合だけ明示削除
-  const deviceParts = (dbLinks ?? []).filter((l) => {
+  const deviceParts = dbLinks.filter((l) => {
     if (pruneDeviceIds.has(l.device_id) || prunePartIds.has(l.part_id)) {
       return false;
     }
     return !csvLinkIdKeys.has(`${l.device_id}::${l.part_id}`);
   });
 
-  const aliases = (dbAliases ?? []).filter((a) => {
+  const aliases = dbAliases.filter((a) => {
     if (pruneDeviceIds.has(a.device_id)) return false; // cascade
     if (!keepDeviceIds.has(a.device_id)) return true;
     return !plannedAliasNorms.has(a.normalized_alias);
   });
 
   const keepDeviceCatIds = new Set(
-    (dbDevices ?? [])
-      .filter((d) => keepDeviceIds.has(d.id))
-      .map((d) => d.category_id),
+    dbDevices.filter((d) => keepDeviceIds.has(d.id)).map((d) => d.category_id),
   );
   const keepPartCatIds = new Set(
-    (dbParts ?? [])
-      .filter((p) => keepPartIds.has(p.id))
-      .map((p) => p.category_id),
+    dbParts.filter((p) => keepPartIds.has(p.id)).map((p) => p.category_id),
   );
 
-  const categories = (dbCats ?? []).filter((cat) => {
+  const categories = dbCats.filter((cat) => {
     if (csvCategorySlugs.has(cat.slug)) return false;
     const stillUsed =
       keepDeviceCatIds.has(cat.id) || keepPartCatIds.has(cat.id);
@@ -674,15 +682,40 @@ async function applyPrune(supabase: SupabaseClient, plan: PrunePlan) {
   );
 }
 
+const FETCH_PAGE_SIZE = 1000;
+
+async function fetchAllRows<T extends Record<string, unknown>>(
+  supabase: SupabaseClient,
+  table: string,
+  columns: string,
+): Promise<T[]> {
+  const rows: T[] = [];
+  for (let from = 0; ; from += FETCH_PAGE_SIZE) {
+    const to = from + FETCH_PAGE_SIZE - 1;
+    const { data, error } = await supabase
+      .from(table)
+      .select(columns)
+      .order("id")
+      .range(from, to);
+    if (error) throw new Error(`${table} select failed: ${error.message}`);
+    const batch = (data ?? []) as unknown as T[];
+    rows.push(...batch);
+    if (batch.length < FETCH_PAGE_SIZE) break;
+  }
+  return rows;
+}
+
 async function fetchExistingDevices(
   supabase: SupabaseClient,
 ): Promise<Map<string, { id: string; slug: string }>> {
-  const { data, error } = await supabase
-    .from("devices")
-    .select("id, brand, model_number, slug");
-  if (error) throw new Error(`devices select failed: ${error.message}`);
+  const data = await fetchAllRows<{
+    id: string;
+    brand: string;
+    model_number: string;
+    slug: string;
+  }>(supabase, "devices", "id, brand, model_number, slug");
   const map = new Map<string, { id: string; slug: string }>();
-  for (const row of data ?? []) {
+  for (const row of data) {
     map.set(deviceKey(row.brand, row.model_number), {
       id: row.id,
       slug: row.slug,
@@ -694,12 +727,14 @@ async function fetchExistingDevices(
 async function fetchExistingParts(
   supabase: SupabaseClient,
 ): Promise<Map<string, { id: string; slug: string }>> {
-  const { data, error } = await supabase
-    .from("parts")
-    .select("id, brand, part_number, slug");
-  if (error) throw new Error(`parts select failed: ${error.message}`);
+  const data = await fetchAllRows<{
+    id: string;
+    brand: string;
+    part_number: string;
+    slug: string;
+  }>(supabase, "parts", "id, brand, part_number, slug");
   const map = new Map<string, { id: string; slug: string }>();
-  for (const row of data ?? []) {
+  for (const row of data) {
     map.set(partKey(row.brand, row.part_number), {
       id: row.id,
       slug: row.slug,
@@ -711,21 +746,23 @@ async function fetchExistingParts(
 async function fetchExistingAliases(
   supabase: SupabaseClient,
 ): Promise<Set<string>> {
-  const { data, error } = await supabase
-    .from("device_aliases")
-    .select("normalized_alias");
-  if (error) throw new Error(`device_aliases select failed: ${error.message}`);
-  return new Set((data ?? []).map((r) => r.normalized_alias));
+  const data = await fetchAllRows<{ normalized_alias: string }>(
+    supabase,
+    "device_aliases",
+    "normalized_alias",
+  );
+  return new Set(data.map((r) => r.normalized_alias));
 }
 
 async function fetchExistingDeviceParts(
   supabase: SupabaseClient,
 ): Promise<Set<string>> {
-  const { data, error } = await supabase
-    .from("device_parts")
-    .select("device_id, part_id");
-  if (error) throw new Error(`device_parts select failed: ${error.message}`);
-  return new Set((data ?? []).map((r) => `${r.device_id}::${r.part_id}`));
+  const data = await fetchAllRows<{ device_id: string; part_id: string }>(
+    supabase,
+    "device_parts",
+    "device_id, part_id",
+  );
+  return new Set(data.map((r) => `${r.device_id}::${r.part_id}`));
 }
 
 async function main() {
@@ -915,6 +952,7 @@ async function main() {
       official_url: device.official_url,
       description: device.description,
       is_new_model: device.is_new_model,
+      has_variants: device.has_variants,
       updated_at: new Date().toISOString(),
     };
 
@@ -1063,8 +1101,75 @@ async function main() {
     );
   }
 
+  // device_type_numbers / part_successors（任意 CSV）
+  let typeNumbersInsert = 0;
+  let successorsInsert = 0;
+  const typeNumberRows = readCsv("device_type_numbers.csv");
+  for (const row of typeNumberRows) {
+    const brand = row.brand?.trim() ?? "";
+    const type_number = row.type_number?.trim() ?? "";
+    const device_brand = row.device_brand?.trim() ?? "";
+    const device_model_number = row.device_model_number?.trim() ?? "";
+    const source_url = row.source_url?.trim() ?? "";
+    if (!brand || !type_number || !device_brand || !device_model_number || !source_url) {
+      continue;
+    }
+    const device = existingDevices.get(deviceKey(device_brand, device_model_number));
+    if (!device) continue;
+    const { error } = await supabase.from("device_type_numbers").upsert(
+      {
+        brand,
+        type_number,
+        device_id: device.id,
+        source_url,
+      },
+      { onConflict: "brand,type_number,device_id" },
+    );
+    if (error) {
+      throw new Error(`device_type_numbers upsert failed: ${error.message}`);
+    }
+    typeNumbersInsert += 1;
+  }
+
+  const successorRows = readCsv("part_successors.csv");
+  for (const row of successorRows) {
+    const old_part_number = row.old_part_number?.trim() ?? "";
+    const old_brand = row.old_brand?.trim() ?? "";
+    const successor_brand = row.successor_brand?.trim() ?? "";
+    const successor_part_number = row.successor_part_number?.trim() ?? "";
+    const source_url = row.source_url?.trim() ?? "";
+    const note = emptyToNull(row.note);
+    if (
+      !old_part_number ||
+      !old_brand ||
+      !successor_brand ||
+      !successor_part_number ||
+      !source_url
+    ) {
+      continue;
+    }
+    const successor = existingParts.get(
+      partKey(successor_brand, successor_part_number),
+    );
+    if (!successor) continue;
+    const { error } = await supabase.from("part_successors").upsert(
+      {
+        old_part_number,
+        old_brand,
+        successor_part_id: successor.id,
+        source_url,
+        note,
+      },
+      { onConflict: "old_brand,old_part_number,successor_part_id" },
+    );
+    if (error) {
+      throw new Error(`part_successors upsert failed: ${error.message}`);
+    }
+    successorsInsert += 1;
+  }
+
   console.log(
-    `done: devices +${devicesInsert}/~${devicesUpdate}, parts +${partsInsert}/~${partsUpdate}, aliases +${aliasesInsert}, device_parts +${devicePartsInsert}/~${devicePartsUpdate}`,
+    `done: devices +${devicesInsert}/~${devicesUpdate}, parts +${partsInsert}/~${partsUpdate}, aliases +${aliasesInsert}, device_parts +${devicePartsInsert}/~${devicePartsUpdate}, type_numbers ${typeNumbersInsert}, successors ${successorsInsert}`,
   );
   console.log("次に npm run export:catalog で静的 JSON を更新してください。");
 }

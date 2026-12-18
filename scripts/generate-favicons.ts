@@ -1,30 +1,95 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import sharp from "sharp";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const SOURCE = path.join(ROOT, "public/favicon-source.png");
+const SOURCE = path.join(ROOT, "data/sources/favicon.tiff");
 
 const OUTPUTS = {
   publicDir: path.join(ROOT, "public"),
   appDir: path.join(ROOT, "src/app"),
 } as const;
 
-type IconSpec = {
-  name: string;
-  size: number;
-  tightCrop: boolean;
-  sharpen: boolean;
-};
+/** 旧スマホケース時代の public ファビコン（App Router 規約へ一本化するため削除） */
+const LEGACY_PUBLIC_ICONS = [
+  "favicon.ico",
+  "favicon-16x16.png",
+  "favicon-32x32.png",
+  "favicon-source.png",
+  "apple-touch-icon.png",
+] as const;
 
-const ICON_SPECS: IconSpec[] = [
-  { name: "favicon-16x16.png", size: 16, tightCrop: true, sharpen: true },
-  { name: "favicon-32x32.png", size: 32, tightCrop: true, sharpen: true },
-  { name: "icon.png", size: 32, tightCrop: true, sharpen: true },
-  { name: "apple-touch-icon.png", size: 180, tightCrop: false, sharpen: false },
-  { name: "apple-icon.png", size: 180, tightCrop: false, sharpen: false },
-];
+const WHITE = { r: 255, g: 255, b: 255, alpha: 1 } as const;
+const TRANSPARENT = { r: 0, g: 0, b: 0, alpha: 0 } as const;
+
+type Bg = typeof WHITE | typeof TRANSPARENT;
+
+/**
+ * 非正方形なら中央配置＋余白で正方形化（切り抜かない）。
+ * 正方形ならそのまま。
+ */
+async function toSquare(
+  source: Buffer,
+  background: Bg,
+): Promise<{ buffer: Buffer; side: number }> {
+  const meta = await sharp(source).metadata();
+  const width = meta.width ?? 0;
+  const height = meta.height ?? 0;
+  if (!width || !height) {
+    throw new Error("Source image has no dimensions");
+  }
+
+  const side = Math.max(width, height);
+  if (width === height) {
+    return {
+      buffer: await sharp(source).ensureAlpha().png().toBuffer(),
+      side,
+    };
+  }
+
+  const left = Math.floor((side - width) / 2);
+  const top = Math.floor((side - height) / 2);
+
+  const buffer = await sharp({
+    create: {
+      width: side,
+      height: side,
+      channels: 4,
+      background,
+    },
+  })
+    .composite([{ input: await sharp(source).ensureAlpha().png().toBuffer(), left, top }])
+    .png()
+    .toBuffer();
+
+  return { buffer, side };
+}
+
+async function renderPng(
+  squareSource: Buffer,
+  size: number,
+  options: { background: Bg; flatten: boolean; sharpen: boolean },
+): Promise<Buffer> {
+  let pipeline = sharp(squareSource).resize(size, size, {
+    fit: "contain",
+    background: options.background,
+    kernel: sharp.kernel.lanczos3,
+  });
+
+  if (options.flatten) {
+    pipeline = pipeline.flatten({ background: options.background });
+  }
+
+  if (options.sharpen) {
+    pipeline = pipeline.sharpen({ sigma: 0.8, m1: 0.5, m2: 0.25, x1: 2, y2: 10 });
+  }
+
+  if (options.flatten) {
+    return pipeline.png({ compressionLevel: 9 }).toBuffer();
+  }
+  return pipeline.ensureAlpha().png({ compressionLevel: 9 }).toBuffer();
+}
 
 function createIcoFromPngs(
   images: Array<{ size: number; data: Buffer }>,
@@ -61,99 +126,81 @@ function createIcoFromPngs(
   return Buffer.concat([header, ...entries, ...payloads]);
 }
 
-async function buildSquareSource(
-  source: Buffer,
-  tightCrop: boolean,
-): Promise<Buffer> {
-  const image = sharp(source);
-  const { width = 0, height = 0 } = await image.metadata();
-  const side = Math.min(width, height);
-  const left = Math.floor((width - side) / 2);
-  const top = Math.floor((height - side) / 2);
-
-  let pipeline = sharp(source).extract({ left, top, width: side, height: side });
-
-  if (tightCrop) {
-    const inset = Math.floor(side * 0.12);
-    const croppedSide = side - inset * 2;
-    pipeline = pipeline.extract({
-      left: inset,
-      top: inset,
-      width: croppedSide,
-      height: croppedSide,
-    });
+async function removeIfExists(filePath: string): Promise<void> {
+  try {
+    await unlink(filePath);
+    console.log(`Removed legacy: ${path.relative(ROOT, filePath)}`);
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    if (code !== "ENOENT") throw error;
   }
-
-  return pipeline.ensureAlpha().png().toBuffer();
-}
-
-async function renderIcon(
-  source: Buffer,
-  { size, tightCrop, sharpen }: Pick<IconSpec, "size" | "tightCrop" | "sharpen">,
-): Promise<Buffer> {
-  const square = await buildSquareSource(source, tightCrop);
-  let pipeline = sharp(square).resize(size, size, {
-    fit: "contain",
-    background: { r: 198, g: 92, b: 44, alpha: 1 },
-    kernel: sharp.kernel.lanczos3,
-  });
-
-  if (sharpen) {
-    pipeline = pipeline.sharpen({ sigma: 0.8, m1: 0.5, m2: 0.25, x1: 2, y2: 10 });
-  }
-
-  return pipeline.ensureAlpha().png({ compressionLevel: 9 }).toBuffer();
 }
 
 async function main() {
-  const source = await readFile(SOURCE);
+  const source = await sharp(SOURCE).ensureAlpha().png().toBuffer();
+  const { buffer: squareTransparent } = await toSquare(source, TRANSPARENT);
+  const { buffer: squareWhite } = await toSquare(source, WHITE);
+
   await mkdir(OUTPUTS.publicDir, { recursive: true });
   await mkdir(OUTPUTS.appDir, { recursive: true });
 
-  const rendered = new Map<string, Buffer>();
-
-  for (const spec of ICON_SPECS) {
-    const png = await renderIcon(source, spec);
-    rendered.set(spec.name, png);
+  for (const name of LEGACY_PUBLIC_ICONS) {
+    await removeIfExists(path.join(OUTPUTS.publicDir, name));
   }
 
-  const publicFiles = ["favicon-16x16.png", "favicon-32x32.png", "apple-touch-icon.png"] as const;
-  for (const name of publicFiles) {
-    const png = rendered.get(name);
-    if (!png) throw new Error(`Missing rendered icon: ${name}`);
-    await writeFile(path.join(OUTPUTS.publicDir, name), png);
-  }
-
-  const iconPng = rendered.get("icon.png");
-  const applePng = rendered.get("apple-icon.png");
-  if (!iconPng || !applePng) throw new Error("Missing app icon renders");
-
-  await writeFile(path.join(OUTPUTS.appDir, "icon.png"), iconPng);
-  await writeFile(path.join(OUTPUTS.appDir, "apple-icon.png"), applePng);
+  // App Router 規約
+  const icon512 = await renderPng(squareTransparent, 512, {
+    background: TRANSPARENT,
+    flatten: false,
+    sharpen: false,
+  });
+  const apple180 = await renderPng(squareWhite, 180, {
+    background: WHITE,
+    flatten: true,
+    sharpen: false,
+  });
 
   const icoSizes = [16, 32, 48] as const;
   const icoImages = await Promise.all(
     icoSizes.map(async (size) => ({
       size,
-      data: await renderIcon(source, {
-        size,
-        tightCrop: size <= 32,
+      data: await renderPng(squareTransparent, size, {
+        background: TRANSPARENT,
+        flatten: false,
         sharpen: size <= 32,
       }),
     })),
   );
-
   const ico = createIcoFromPngs(icoImages);
-  await writeFile(path.join(OUTPUTS.publicDir, "favicon.ico"), ico);
+
   await writeFile(path.join(OUTPUTS.appDir, "favicon.ico"), ico);
+  await writeFile(path.join(OUTPUTS.appDir, "icon.png"), icon512);
+  await writeFile(path.join(OUTPUTS.appDir, "apple-icon.png"), apple180);
+
+  // PWA（manifest.ts から参照）
+  const pwa192 = await renderPng(squareTransparent, 192, {
+    background: TRANSPARENT,
+    flatten: false,
+    sharpen: false,
+  });
+  const pwa512 = await renderPng(squareTransparent, 512, {
+    background: TRANSPARENT,
+    flatten: false,
+    sharpen: false,
+  });
+  await writeFile(path.join(OUTPUTS.publicDir, "icon-192.png"), pwa192);
+  await writeFile(path.join(OUTPUTS.publicDir, "icon-512.png"), pwa512);
+
+  // 可読性確認用プレビュー（gitignore 対象外の一時出力は /tmp）
+  await writeFile("/tmp/favicon-check-16.png", icoImages[0].data);
+  await writeFile("/tmp/favicon-check-32.png", icoImages[1].data);
 
   console.log("Generated favicon assets:");
-  for (const name of [...publicFiles, "favicon.ico"]) {
-    console.log(`  public/${name}`);
-  }
-  console.log("  src/app/favicon.ico");
-  console.log("  src/app/icon.png");
-  console.log("  src/app/apple-icon.png");
+  console.log("  src/app/favicon.ico (16/32/48)");
+  console.log("  src/app/icon.png (512x512)");
+  console.log("  src/app/apple-icon.png (180x180, white bg)");
+  console.log("  public/icon-192.png");
+  console.log("  public/icon-512.png");
 }
 
 main().catch((error) => {

@@ -78,6 +78,9 @@ export type CatalogDevice = {
   official_url: string | null;
   description: string | null;
   is_new_model: boolean;
+  has_variants?: boolean;
+  /** ブラウン等の本体タイプ番号 */
+  type_numbers?: string[];
   created_at: string;
   updated_at: string;
   category: Pick<Category, "id" | "slug" | "name"> | null;
@@ -152,9 +155,13 @@ export type SearchIndex = {
   generated_at: string;
   alias_to_device_id: Record<string, string>;
   part_number_to_part_id: Record<string, string>;
+  /** タイプ番号（正規化済み）→ device_id 一覧 */
+  type_number_to_device_ids?: Record<string, string[]>;
+  /** 旧品番（正規化済み）→ 後継 part_id 一覧 */
+  successor_part_number_to_part_ids?: Record<string, string[]>;
 };
 
-export type SearchMatchKind = "exact" | "prefix" | "partial";
+export type SearchMatchKind = "exact" | "prefix" | "partial" | "variant_fallback" | "type_number";
 
 export type DeviceSearchHit = {
   kind: "device";
@@ -168,7 +175,14 @@ export type PartSearchHit = {
   part: CatalogPart;
 };
 
-export type SearchHit = DeviceSearchHit | PartSearchHit;
+export type SuccessorSearchHit = {
+  kind: "successor";
+  match: SearchMatchKind;
+  old_part_number: string;
+  successor: CatalogPart;
+};
+
+export type SearchHit = DeviceSearchHit | PartSearchHit | SuccessorSearchHit;
 
 /** export が書き出す正規化 JSON（devices は part_links のみ） */
 type CatalogFilePartLink = {
@@ -516,9 +530,24 @@ function rankNormalizedKeys(
   return [...exact, ...prefix, ...partial];
 }
 
+function stripHyphenSuffixes(raw: string): string[] {
+  const parts = raw
+    .normalize("NFKC")
+    .trim()
+    .split(/-+/)
+    .filter(Boolean);
+  if (parts.length <= 1) return [];
+  const out: string[] = [];
+  for (let i = parts.length - 1; i >= 1; i--) {
+    out.push(parts.slice(0, i).join("-"));
+  }
+  return out;
+}
+
 /**
  * 型番検索。完全一致 → 前方一致 → 部分一致の順。
- * 本体エイリアスで 0 件なら部品品番でも同様に検索する。
+ * 4桁数字はタイプ番号としても検索。
+ * 本体エイリアスで 0 件なら has_variants フォールバック、部品品番、後継品番の順。
  */
 export function searchByModelNumber(query: string): SearchHit[] {
   const trimmed = query.trim();
@@ -526,6 +555,27 @@ export function searchByModelNumber(query: string): SearchHit[] {
 
   const deviceNeedle = normalizeModelNumber(trimmed);
   const partNeedle = normalizePartNumber(trimmed);
+
+  // タイプ番号（数字4桁）
+  if (/^\d{4}$/.test(trimmed)) {
+    const ids =
+      searchIndex.type_number_to_device_ids?.[deviceNeedle] ??
+      searchIndex.type_number_to_device_ids?.[trimmed] ??
+      [];
+    const typeHits: DeviceSearchHit[] = [];
+    const seen = new Set<string>();
+    for (const id of ids) {
+      if (seen.has(id)) continue;
+      const device = devicesById.get(id);
+      if (device) {
+        typeHits.push({ kind: "device", match: "type_number", device });
+        seen.add(id);
+      }
+    }
+    if (typeHits.length > 0) {
+      return typeHits;
+    }
+  }
 
   const deviceHits: DeviceSearchHit[] = [];
   for (const ranked of rankNormalizedKeys(
@@ -542,6 +592,17 @@ export function searchByModelNumber(query: string): SearchHit[] {
     return deviceHits;
   }
 
+  // has_variants フォールバック: 3010s-BT → 3010s
+  for (const candidate of stripHyphenSuffixes(trimmed)) {
+    const needle = normalizeModelNumber(candidate);
+    const id = searchIndex.alias_to_device_id[needle];
+    if (!id) continue;
+    const device = devicesById.get(id);
+    if (device?.has_variants) {
+      return [{ kind: "device", match: "variant_fallback", device }];
+    }
+  }
+
   const partHits: PartSearchHit[] = [];
   for (const ranked of rankNormalizedKeys(
     partNeedle,
@@ -553,5 +614,25 @@ export function searchByModelNumber(query: string): SearchHit[] {
     }
   }
 
-  return partHits;
+  if (partHits.length > 0) {
+    return partHits;
+  }
+
+  // 後継品（parts 未登録の旧品番でも案内）
+  const successorIds =
+    searchIndex.successor_part_number_to_part_ids?.[partNeedle] ?? [];
+  const successorHits: SuccessorSearchHit[] = [];
+  for (const id of successorIds) {
+    const successor = partsById.get(id);
+    if (successor) {
+      successorHits.push({
+        kind: "successor",
+        match: "exact",
+        old_part_number: trimmed,
+        successor,
+      });
+    }
+  }
+
+  return successorHits;
 }

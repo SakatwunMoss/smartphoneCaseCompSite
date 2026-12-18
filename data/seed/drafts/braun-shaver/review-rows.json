@@ -1,0 +1,2678 @@
+[
+  {
+    "row_id": "p2-fc94m",
+    "page": 2,
+    "series": "Series 9",
+    "devices": [
+      "9030s",
+      "9040s",
+      "9050cc",
+      "9070cc",
+      "9075cc",
+      "9090cc",
+      "9093s",
+      "9095cc",
+      "9240s",
+      "9242s",
+      "9250cc",
+      "9260s",
+      "9280cc",
+      "9290cc-E4",
+      "9291cc",
+      "9292cc",
+      "9293s",
+      "9295cc",
+      "9296cc",
+      "9297cc",
+      "9299cc",
+      "9299s",
+      "9310s",
+      "9320s",
+      "9340s",
+      "9345s",
+      "9350cc",
+      "9350s",
+      "9355s",
+      "9359cc",
+      "9360cc",
+      "9365cc",
+      "9370cc-SP",
+      "9375cc",
+      "9381cc",
+      "9384cc",
+      "9390cc",
+      "9394cc",
+      "9395cc",
+      "9399s-SP",
+      "9410s",
+      "9415s",
+      "9417s",
+      "9419s",
+      "9430s-V",
+      "9435s-V",
+      "9437s-V",
+      "9450cc",
+      "9455cc",
+      "9457cc",
+      "9465cc",
+      "9466cc",
+      "9467cc",
+      "9475cc",
+      "9476cc",
+      "9477cc",
+      "9480cc",
+      "9486cc",
+      "9487cc",
+      "9515s",
+      "9516s",
+      "9517s",
+      "9530s",
+      "9535s",
+      "9537s",
+      "9551cc",
+      "9555cc",
+      "9556cc",
+      "9560cc",
+      "9566cc",
+      "9567cc",
+      "9575cc",
+      "9576cc",
+      "9577cc",
+      "9585cc",
+      "9586cc",
+      "9587cc",
+      "9610s",
+      "9615si",
+      "9617s",
+      "9650cc",
+      "9655cce",
+      "9657cc",
+      "9660cc",
+      "9660ccps",
+      "9665cc",
+      "9667cc",
+      "9670cc",
+      "9677cc",
+      "9680cc",
+      "9687cc"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C94M"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      28.135999999999996,
+      76.40399999999988,
+      570.0,
+      157.43999999999994
+    ],
+    "image_rel": "row-images/p2-fc94m.png",
+    "notes": [
+      "Series 9 / 一体型カセット",
+      "同一ラベルセル: F/C94M / F/C96M（本体リスト共通）",
+      "※F/C92S/B/M、F/C94Mが販売終了している場合、F/C96Mがご使用いただけます。-BSPや-SPの記載がある型番も対象です。"
+    ],
+    "warnings": [
+      "片方のページのみ（page2：page1早見表に未掲載の替刃）"
+    ],
+    "estimated_device_count": 91,
+    "changed": false,
+    "previous_devices": [
+      "9030s",
+      "9040s",
+      "9050cc",
+      "9070cc",
+      "9075cc",
+      "9090cc",
+      "9093s",
+      "9095cc",
+      "9240s",
+      "9242s",
+      "9250cc",
+      "9260s",
+      "9280cc",
+      "9290cc-E4",
+      "9291cc",
+      "9292cc",
+      "9293s",
+      "9295cc",
+      "9296cc",
+      "9297cc",
+      "9299cc",
+      "9299s",
+      "9310s",
+      "9320s",
+      "9340s",
+      "9345s",
+      "9350cc",
+      "9350s",
+      "9355s",
+      "9359cc",
+      "9360cc",
+      "9365cc",
+      "9370cc-SP",
+      "9375cc",
+      "9381cc",
+      "9384cc",
+      "9390cc",
+      "9394cc",
+      "9395cc",
+      "9399s-SP",
+      "9410s",
+      "9415s",
+      "9417s",
+      "9419s",
+      "9430s-V",
+      "9435s-V",
+      "9437s-V",
+      "9450cc",
+      "9455cc",
+      "9457cc",
+      "9465cc",
+      "9466cc",
+      "9467cc",
+      "9475cc",
+      "9476cc",
+      "9477cc",
+      "9480cc",
+      "9486cc",
+      "9487cc",
+      "9515s",
+      "9516s",
+      "9517s",
+      "9530s",
+      "9535s",
+      "9537s",
+      "9551cc",
+      "9555cc",
+      "9556cc",
+      "9560cc",
+      "9566cc",
+      "9567cc",
+      "9575cc",
+      "9576cc",
+      "9577cc",
+      "9585cc",
+      "9586cc",
+      "9587cc",
+      "9610s",
+      "9615si",
+      "9617s",
+      "9650cc",
+      "9655cce",
+      "9657cc",
+      "9660cc",
+      "9660ccps",
+      "9665cc",
+      "9667cc",
+      "9670cc",
+      "9677cc",
+      "9680cc",
+      "9687cc"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C94M"
+    ],
+    "raw_cell_text": "9030s（-C/C1） | 9040s | 9050cc（-E3） | 9070cc（-C） | 9075cc（-C/C1） | 9090cc（-C/E2/SP） | 9093s | 9095cc（-C/C1） | 9240s（-P） | 9242s | 9250cc（-P） | 9260s（-P） | 9280cc（-P） | 9290cc-E4 | 9291cc | 9292cc | 9293s | 9295cc（-P/SP） | 9296cc（-P） | 9297cc | 9299cc/9299s | 9310s（-V） | 9320s | 9340s（-V） | 9345s（-V） | 9350cc（-V） | 9350s（-MX） | 9355s（-TO） | 9359cc | 9360cc（-V） | 9365cc（-V） | 9370cc-SP | 9375cc（-V） | 9381cc（-V） | 9384cc（-V） | 9390cc（-V） | 9394cc（-V） | 9395cc（-V） | 9399s-SP | 9410s（-V） | 9415s（-V） | 9417s（-V） | 9419s（-V） | 9430s-V | 9435s-V | 9437s-V | 9450cc（-V） | 9455cc（-V） | 9457cc（-V） | 9465cc（-V） | 9466cc（-V） | 9467cc（-V） | 9475cc（-V） | 9476cc（-V） | 9477cc（-V） | 9480cc（-V） | 9486cc（-V） | 9487cc（-V） | 9515s | 9516s（-V） | 9517s（-V） | 9530s | 9535s | 9537s | 9551cc（-V） | 9555cc | 9556cc（-V） | 9560cc（-V） | 9566cc（-V/JAP） | 9567cc（-V） | 9575cc（-V） | 9576cc（-V） | 9577cc（-V/KG） | 9585cc | 9586cc（-V） | 9587cc（-V） | 9610s | 9615si | 9617s | 9650cc | 9655cce | 9657cc | 9660cc | 9660ccps | 9665cc | 9667cc | 9670cc | 9677cc | 9680cc | 9687cc",
+    "manual": false
+  },
+  {
+    "row_id": "p2-fc96m",
+    "page": 2,
+    "series": "Series 9",
+    "devices": [
+      "9030s",
+      "9040s",
+      "9050cc",
+      "9070cc",
+      "9075cc",
+      "9090cc",
+      "9093s",
+      "9095cc",
+      "9240s",
+      "9242s",
+      "9250cc",
+      "9260s",
+      "9280cc",
+      "9290cc-E4",
+      "9291cc",
+      "9292cc",
+      "9293s",
+      "9295cc",
+      "9296cc",
+      "9297cc",
+      "9299cc",
+      "9299s",
+      "9310s",
+      "9320s",
+      "9340s",
+      "9345s",
+      "9350cc",
+      "9350s",
+      "9355s",
+      "9359cc",
+      "9360cc",
+      "9365cc",
+      "9370cc-SP",
+      "9375cc",
+      "9381cc",
+      "9384cc",
+      "9390cc",
+      "9394cc",
+      "9395cc",
+      "9399s-SP",
+      "9410s",
+      "9415s",
+      "9417s",
+      "9419s",
+      "9430s-V",
+      "9435s-V",
+      "9437s-V",
+      "9450cc",
+      "9455cc",
+      "9457cc",
+      "9465cc",
+      "9466cc",
+      "9467cc",
+      "9475cc",
+      "9476cc",
+      "9477cc",
+      "9480cc",
+      "9486cc",
+      "9487cc",
+      "9515s",
+      "9516s",
+      "9517s",
+      "9530s",
+      "9535s",
+      "9537s",
+      "9551cc",
+      "9555cc",
+      "9556cc",
+      "9560cc",
+      "9566cc",
+      "9567cc",
+      "9575cc",
+      "9576cc",
+      "9577cc",
+      "9585cc",
+      "9586cc",
+      "9587cc",
+      "9610s",
+      "9615si",
+      "9617s",
+      "9650cc",
+      "9655cce",
+      "9657cc",
+      "9660cc",
+      "9660ccps",
+      "9665cc",
+      "9667cc",
+      "9670cc",
+      "9677cc",
+      "9680cc",
+      "9687cc"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C96M"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      28.135999999999996,
+      76.40399999999988,
+      570.0,
+      157.43999999999994
+    ],
+    "image_rel": "row-images/p2-fc96m.png",
+    "notes": [
+      "Series 9 / 一体型カセット",
+      "同一ラベルセル: F/C94M / F/C96M（本体リスト共通）",
+      "※F/C92S/B/M、F/C94Mが販売終了している場合、F/C96Mがご使用いただけます。-BSPや-SPの記載がある型番も対象です。"
+    ],
+    "warnings": [],
+    "estimated_device_count": 91,
+    "changed": false,
+    "previous_devices": [
+      "9030s",
+      "9040s",
+      "9050cc",
+      "9070cc",
+      "9075cc",
+      "9090cc",
+      "9093s",
+      "9095cc",
+      "9240s",
+      "9242s",
+      "9250cc",
+      "9260s",
+      "9280cc",
+      "9290cc-E4",
+      "9291cc",
+      "9292cc",
+      "9293s",
+      "9295cc",
+      "9296cc",
+      "9297cc",
+      "9299cc",
+      "9299s",
+      "9310s",
+      "9320s",
+      "9340s",
+      "9345s",
+      "9350cc",
+      "9350s",
+      "9355s",
+      "9359cc",
+      "9360cc",
+      "9365cc",
+      "9370cc-SP",
+      "9375cc",
+      "9381cc",
+      "9384cc",
+      "9390cc",
+      "9394cc",
+      "9395cc",
+      "9399s-SP",
+      "9410s",
+      "9415s",
+      "9417s",
+      "9419s",
+      "9430s-V",
+      "9435s-V",
+      "9437s-V",
+      "9450cc",
+      "9455cc",
+      "9457cc",
+      "9465cc",
+      "9466cc",
+      "9467cc",
+      "9475cc",
+      "9476cc",
+      "9477cc",
+      "9480cc",
+      "9486cc",
+      "9487cc",
+      "9515s",
+      "9516s",
+      "9517s",
+      "9530s",
+      "9535s",
+      "9537s",
+      "9551cc",
+      "9555cc",
+      "9556cc",
+      "9560cc",
+      "9566cc",
+      "9567cc",
+      "9575cc",
+      "9576cc",
+      "9577cc",
+      "9585cc",
+      "9586cc",
+      "9587cc",
+      "9610s",
+      "9615si",
+      "9617s",
+      "9650cc",
+      "9655cce",
+      "9657cc",
+      "9660cc",
+      "9660ccps",
+      "9665cc",
+      "9667cc",
+      "9670cc",
+      "9677cc",
+      "9680cc",
+      "9687cc"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C96M"
+    ],
+    "raw_cell_text": "9030s（-C/C1） | 9040s | 9050cc（-E3） | 9070cc（-C） | 9075cc（-C/C1） | 9090cc（-C/E2/SP） | 9093s | 9095cc（-C/C1） | 9240s（-P） | 9242s | 9250cc（-P） | 9260s（-P） | 9280cc（-P） | 9290cc-E4 | 9291cc | 9292cc | 9293s | 9295cc（-P/SP） | 9296cc（-P） | 9297cc | 9299cc/9299s | 9310s（-V） | 9320s | 9340s（-V） | 9345s（-V） | 9350cc（-V） | 9350s（-MX） | 9355s（-TO） | 9359cc | 9360cc（-V） | 9365cc（-V） | 9370cc-SP | 9375cc（-V） | 9381cc（-V） | 9384cc（-V） | 9390cc（-V） | 9394cc（-V） | 9395cc（-V） | 9399s-SP | 9410s（-V） | 9415s（-V） | 9417s（-V） | 9419s（-V） | 9430s-V | 9435s-V | 9437s-V | 9450cc（-V） | 9455cc（-V） | 9457cc（-V） | 9465cc（-V） | 9466cc（-V） | 9467cc（-V） | 9475cc（-V） | 9476cc（-V） | 9477cc（-V） | 9480cc（-V） | 9486cc（-V） | 9487cc（-V） | 9515s | 9516s（-V） | 9517s（-V） | 9530s | 9535s | 9537s | 9551cc（-V） | 9555cc | 9556cc（-V） | 9560cc（-V） | 9566cc（-V/JAP） | 9567cc（-V） | 9575cc（-V） | 9576cc（-V） | 9577cc（-V/KG） | 9585cc | 9586cc（-V） | 9587cc（-V） | 9610s | 9615si | 9617s | 9650cc | 9655cce | 9657cc | 9660cc | 9660ccps | 9665cc | 9667cc | 9670cc | 9677cc | 9680cc | 9687cc",
+    "manual": false
+  },
+  {
+    "row_id": "p2-fc83m",
+    "page": 2,
+    "series": "Series 8",
+    "devices": [
+      "8320s",
+      "8325s",
+      "8340s",
+      "8345s",
+      "8350s",
+      "8359s-SP",
+      "8360cc",
+      "8365cc",
+      "8370cc",
+      "8385cc",
+      "8390cc",
+      "8391cc",
+      "8450cc",
+      "8460cc",
+      "8463cc",
+      "8467cc",
+      "8410s",
+      "8413s",
+      "8417s",
+      "8510s",
+      "8513s",
+      "8517s",
+      "8560cc",
+      "8563cc",
+      "8567cc",
+      "8603se",
+      "8613s",
+      "8617s",
+      "8663cc",
+      "8667cc"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C83M"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      28.135000000000005,
+      185.46000000000004,
+      570.0,
+      212.58500000000004
+    ],
+    "image_rel": "row-images/p2-fc83m.png",
+    "notes": [
+      "Series 8 / 一体型カセット",
+      "※-BSPや-SPの記載がある型番も対象です。"
+    ],
+    "warnings": [],
+    "estimated_device_count": 30,
+    "changed": false,
+    "previous_devices": [
+      "8320s",
+      "8325s",
+      "8340s",
+      "8345s",
+      "8350s",
+      "8359s-SP",
+      "8360cc",
+      "8365cc",
+      "8370cc",
+      "8385cc",
+      "8390cc",
+      "8391cc",
+      "8450cc",
+      "8460cc",
+      "8463cc",
+      "8467cc",
+      "8410s",
+      "8413s",
+      "8417s",
+      "8510s",
+      "8513s",
+      "8517s",
+      "8560cc",
+      "8563cc",
+      "8567cc",
+      "8603se",
+      "8613s",
+      "8617s",
+      "8663cc",
+      "8667cc"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C83M"
+    ],
+    "raw_cell_text": "8320s | 8325s（-V） | 8340s（-V） | 8345s（-V） | 8350s（-V） | 8359s-SP | 8360cc | 8365cc | 8370cc（-V） | 8385cc | 8390cc（-V） | 8391cc（-V） | 8450cc | 8460cc（-V） | 8463cc（-V） | 8467cc（-V） | 8410s（-V） | 8413s（-V） | 8417s（-V） | 8510s（-V） | 8513s | 8517s（-V） | 8560cc（-V） | 8563cc（-V） | 8567cc（-V） | 8603se | 8613s | 8617s | 8663cc | 8667cc",
+    "manual": false
+  },
+  {
+    "row_id": "p2-fc70s-3z-s7",
+    "page": 2,
+    "series": "Series 7",
+    "devices": [
+      "720",
+      "720s-3",
+      "720s-4",
+      "720s-5",
+      "720s-6",
+      "740s-6",
+      "750cc",
+      "750cc-3",
+      "750cc-4",
+      "750cc-5",
+      "750cc-6",
+      "750cc-7",
+      "760cc",
+      "760cc-3",
+      "760cc-4",
+      "760cc-5",
+      "760cc-6",
+      "760cc-7",
+      "765ccE5",
+      "765cc-3E6",
+      "765cc-4E7",
+      "765cc-5E8",
+      "765cc-6E9",
+      "765cc-7E1",
+      "7720s",
+      "7760cc",
+      "7840s",
+      "7842s",
+      "7855s",
+      "7850cc",
+      "7865cc",
+      "7867cc",
+      "7880cc",
+      "7893s",
+      "7897cc",
+      "7898cc",
+      "7899cc",
+      "790cc",
+      "790cc-3",
+      "790cc-4",
+      "790cc-5",
+      "790cc-6",
+      "790cc-7"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C70S-3Z"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      28.135000000000005,
+      241.03199999999993,
+      339.55199999999996,
+      313.03599999999994
+    ],
+    "image_rel": "row-images/p2-fc70s-3z-s7.png",
+    "notes": [
+      "Series 7 / 一体型カセット",
+      "※F/C73、F/C74が販売終了している場合、F/C75Sがご使用いただけます。-BSPや-SPの記載がある型番も対象です。"
+    ],
+    "warnings": [
+      "片方のページのみ（page2：page1早見表に未掲載の替刃）"
+    ],
+    "estimated_device_count": 43,
+    "changed": false,
+    "previous_devices": [
+      "720",
+      "720s-3",
+      "720s-4",
+      "720s-5",
+      "720s-6",
+      "740s-6",
+      "750cc",
+      "750cc-3",
+      "750cc-4",
+      "750cc-5",
+      "750cc-6",
+      "750cc-7",
+      "760cc",
+      "760cc-3",
+      "760cc-4",
+      "760cc-5",
+      "760cc-6",
+      "760cc-7",
+      "765ccE5",
+      "765cc-3E6",
+      "765cc-4E7",
+      "765cc-5E8",
+      "765cc-6E9",
+      "765cc-7E1",
+      "7720s",
+      "7760cc",
+      "7840s",
+      "7842s",
+      "7855s",
+      "7850cc",
+      "7865cc",
+      "7867cc",
+      "7880cc",
+      "7893s",
+      "7897cc",
+      "7898cc",
+      "7899cc",
+      "790cc",
+      "790cc-3",
+      "790cc-4",
+      "790cc-5",
+      "790cc-6",
+      "790cc-7"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C70S-3Z"
+    ],
+    "raw_cell_text": "720 | 720s-3 | 720s-4 | 720s-5 | 720s-6 | 740s-6 | 750cc | 750cc-3（-P） | 750cc-4 | 750cc-5（-P） | 750cc-6 | 750cc-7（-C/SP/SP1） | 760cc | 760cc-3 | 760cc-4 | 760cc-5（-P） | 760cc-6 | 760cc-7（-C） | 765ccE5 | 765cc-3E6 | 765cc-4E7 | 765cc-5E8（-P） | 765cc-6E9 | 765cc-7E1 | 7720s（-P） | 7760cc | 7840s（-P/SP） | 7842s（-P） | 7855s（-P） | 7850cc（-SP/SP1） | 7865cc | 7867cc | 7880cc | 7893s（-SP/SP1） | 7897cc | 7898cc（-P） | 7899cc（-P） | 790cc（-P） | 790cc-3 | 790cc-4 | 790cc-5（-P） | 790cc-6 | 790cc-7（-SP/P/F/C）",
+    "manual": false
+  },
+  {
+    "row_id": "p2-fc75s",
+    "page": 2,
+    "series": "Series 7",
+    "devices": [
+      "70-B4200cs",
+      "70-B4500cs",
+      "70-N1000s",
+      "70-N1200s",
+      "70-N1200s-MX",
+      "70-N4000cs",
+      "70-N4200cs",
+      "70-S4320cs",
+      "70-S4530cs",
+      "70-S7000cc",
+      "70-S7001cc",
+      "70-S7200cc",
+      "70-S7201cc",
+      "71-B7650cc",
+      "71-N1500s",
+      "71-N1500s-V",
+      "71-N4500cs",
+      "71-S7500cc",
+      "71-S7501cc",
+      "71-S7530cc",
+      "72-C1500s",
+      "72-C7500cc",
+      "72-G7500cc",
+      "72-G7530cc",
+      "72-G7650cc",
+      "72-N1500s",
+      "73-S85010cc",
+      "73-S85010s",
+      "73-N85010cc",
+      "73-N85010s"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C75S"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      339.55199999999996,
+      241.03300000000002,
+      570.0,
+      322.366
+    ],
+    "image_rel": "row-images/p2-fc75s.png",
+    "notes": [
+      "Series 7 / 一体型カセット",
+      "※F/C73、F/C74が販売終了している場合、F/C75Sがご使用いただけます。-BSPや-SPの記載がある型番も対象です。"
+    ],
+    "warnings": [],
+    "estimated_device_count": 30,
+    "changed": false,
+    "previous_devices": [
+      "70-B4200cs",
+      "70-B4500cs",
+      "70-N1000s",
+      "70-N1200s",
+      "70-N1200s-MX",
+      "70-N4000cs",
+      "70-N4200cs",
+      "70-S4320cs",
+      "70-S4530cs",
+      "70-S7000cc",
+      "70-S7001cc",
+      "70-S7200cc",
+      "70-S7201cc",
+      "71-B7650cc",
+      "71-N1500s",
+      "71-N1500s-V",
+      "71-N4500cs",
+      "71-S7500cc",
+      "71-S7501cc",
+      "71-S7530cc",
+      "72-C1500s",
+      "72-C7500cc",
+      "72-G7500cc",
+      "72-G7530cc",
+      "72-G7650cc",
+      "72-N1500s",
+      "73-S85010cc",
+      "73-S85010s",
+      "73-N85010cc",
+      "73-N85010s"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C75S"
+    ],
+    "raw_cell_text": "70-B4200cs | 70-B4500cs | 70-N1000s | 70-N1200s | 70-N1200s-MX | 70-N4000cs | 70-N4200cs | 70-S4320cs | 70-S4530cs | 70-S7000cc | 70-S7001cc | 70-S7200cc | 70-S7201cc | 71-B7650cc | 71-N1500s | 71-N1500s-V | 71-N4500cs | 71-S7500cc | 71-S7501cc | 71-S7530cc | 72-C1500s | 72-C7500cc | 72-G7500cc | 72-G7530cc | 72-G7650cc | 72-N1500s | 73-S85010cc | 73-S85010s | 73-N85010cc | 73-N85010s",
+    "manual": false
+  },
+  {
+    "row_id": "p2-fc70b-3",
+    "page": 2,
+    "series": "Series 7",
+    "devices": [
+      "720s-7",
+      "740s-7",
+      "790cc-4LDE",
+      "790cc-5LDE",
+      "790cc-7LDE",
+      "790cc BOSS"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C70B-3"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      28.135000000000005,
+      313.03599999999994,
+      339.55199999999996,
+      331.036
+    ],
+    "image_rel": "row-images/p2-fc70b-3.png",
+    "notes": [
+      "Series 7 / 一体型カセット",
+      "※F/C73、F/C74が販売終了している場合、F/C75Sがご使用いただけます。-BSPや-SPの記載がある型番も対象です。"
+    ],
+    "warnings": [
+      "片方のページのみ（page2：page1早見表に未掲載の替刃）"
+    ],
+    "estimated_device_count": 6,
+    "changed": false,
+    "previous_devices": [
+      "720s-7",
+      "740s-7",
+      "790cc-4LDE",
+      "790cc-5LDE",
+      "790cc-7LDE",
+      "790cc BOSS"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C70B-3"
+    ],
+    "raw_cell_text": "720s-7（-C） | 740s-7（-SP） | 790cc-4LDE（-SP） | 790cc-5LDE | 790cc-7LDE（-C） | 790cc BOSS",
+    "manual": false
+  },
+  {
+    "row_id": "p2-fc64b",
+    "page": 2,
+    "series": "Series 6",
+    "devices": [
+      "52-G02000s",
+      "60-B1000s",
+      "60-B1200s",
+      "60-B4000cs",
+      "60-B4200cs",
+      "60-B7000cc",
+      "60-B7200cc",
+      "60-N1000s",
+      "60-N1200s",
+      "60-N4000cs",
+      "60-N4200cs",
+      "60-R4200cs",
+      "60-R4500cs",
+      "61-B4200cs",
+      "61-B7200cc",
+      "61-N1200s",
+      "61-N7000cc",
+      "61-N7200cc",
+      "61-R4650cs",
+      "62-B7200cc",
+      "62-G7200cc",
+      "62-S1200s",
+      "62-S7650s"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C64B"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      28.135999999999996,
+      359.625,
+      570.0,
+      377.625
+    ],
+    "image_rel": "row-images/p2-fc64b.png",
+    "notes": [
+      "Series 6 / 一体型カセット",
+      "※F/C53Bが販売終了している場合、F/C64Bがご使用いただけます。-BSPや-SPの記載がある型番も対象です。"
+    ],
+    "warnings": [
+      "表記ゆれの可能性: 62-S7650cc（p1）と 62-S7650s（p2）。両方登録済み。同一機種か要確認"
+    ],
+    "estimated_device_count": 23,
+    "changed": false,
+    "previous_devices": [
+      "52-G02000s",
+      "60-B1000s",
+      "60-B1200s",
+      "60-B4000cs",
+      "60-B4200cs",
+      "60-B7000cc",
+      "60-B7200cc",
+      "60-N1000s",
+      "60-N1200s",
+      "60-N4000cs",
+      "60-N4200cs",
+      "60-R4200cs",
+      "60-R4500cs",
+      "61-B4200cs",
+      "61-B7200cc",
+      "61-N1200s",
+      "61-N7000cc",
+      "61-N7200cc",
+      "61-R4650cs",
+      "62-B7200cc",
+      "62-G7200cc",
+      "62-S1200s",
+      "62-S7650s"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C64B"
+    ],
+    "raw_cell_text": "52-G02000s | 60-B1000s | 60-B1200s | 60-B4000cs | 60-B4200cs | 60-B7000cc | 60-B7200cc | 60-N1000s | 60-N1200s | 60-N4000cs | 60-N4200cs | 60-R4200cs | 60-R4500cs | 61-B4200cs | 61-B7200cc | 61-N1200s | 61-N7000cc | 61-N7200cc | 61-R4650cs | 62-B7200cc | 62-G7200cc | 62-S1200s | 62-S7650s",
+    "manual": false
+  },
+  {
+    "row_id": "p2-fc52b",
+    "page": 2,
+    "series": "Series 5",
+    "devices": [
+      "5030s",
+      "5040s",
+      "5140s",
+      "5145s",
+      "5147s",
+      "5160s-E5"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C52B"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      28.135999999999996,
+      406.805,
+      223.98899999999998,
+      424.805
+    ],
+    "image_rel": "row-images/p2-fc52b.png",
+    "notes": [
+      "Series 5 / 一体型カセット",
+      "※F/C53B、F/C54Bが販売終了している場合、F/C55Bがご使用いただけます。-BSPや-SPの記載がある型番も対象です。"
+    ],
+    "warnings": [
+      "片方のページのみ（page2：page1早見表に未掲載の替刃）"
+    ],
+    "estimated_device_count": 6,
+    "changed": false,
+    "previous_devices": [
+      "5030s",
+      "5040s",
+      "5140s",
+      "5145s",
+      "5147s",
+      "5160s-E5"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C52B"
+    ],
+    "raw_cell_text": "5030s（-SP） | 5040s（-P） | 5140s | 5145s | 5147s（-P/-TO） | 5160s-E5",
+    "manual": false
+  },
+  {
+    "row_id": "p2-fc55b",
+    "page": 2,
+    "series": "Series 5",
+    "devices": [
+      "50-B1000s",
+      "50-B1200s",
+      "50-M1000s",
+      "50-M1200s",
+      "50-M1200s-MX",
+      "50-R1000s",
+      "50-R1200s",
+      "50-W1000s",
+      "50-W1200s",
+      "50-M4200cs",
+      "50-M4500cs",
+      "50-B7000cc",
+      "51-B7200cc",
+      "51-R7200cc",
+      "51-M1200s",
+      "51-M4500cs",
+      "51-W1200s",
+      "51-W7000cc",
+      "52-A1200s",
+      "52-A7000cc",
+      "52-B7200cc",
+      "52-M1200s",
+      "52-M7500cc",
+      "52-N7200cc",
+      "52-R1200s",
+      "53-A12000s",
+      "53-A72000cc",
+      "53-B12000s",
+      "53-B52000s",
+      "53-B70000cc",
+      "53-N52000s",
+      "53-N72000cc"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C55B"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      223.98899999999998,
+      406.805,
+      570.0,
+      451.868
+    ],
+    "image_rel": "row-images/p2-fc55b.png",
+    "notes": [
+      "Series 5 / 一体型カセット",
+      "※F/C53B、F/C54Bが販売終了している場合、F/C55Bがご使用いただけます。-BSPや-SPの記載がある型番も対象です。"
+    ],
+    "warnings": [],
+    "estimated_device_count": 32,
+    "changed": false,
+    "previous_devices": [
+      "50-B1000s",
+      "50-B1200s",
+      "50-M1000s",
+      "50-M1200s",
+      "50-M1200s-MX",
+      "50-R1000s",
+      "50-R1200s",
+      "50-W1000s",
+      "50-W1200s",
+      "50-M4200cs",
+      "50-M4500cs",
+      "50-B7000cc",
+      "51-B7200cc",
+      "51-R7200cc",
+      "51-M1200s",
+      "51-M4500cs",
+      "51-W1200s",
+      "51-W7000cc",
+      "52-A1200s",
+      "52-A7000cc",
+      "52-B7200cc",
+      "52-M1200s",
+      "52-M7500cc",
+      "52-N7200cc",
+      "52-R1200s",
+      "53-A12000s",
+      "53-A72000cc",
+      "53-B12000s",
+      "53-B52000s",
+      "53-B70000cc",
+      "53-N52000s",
+      "53-N72000cc"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C55B"
+    ],
+    "raw_cell_text": "50-B1000s | 50-B1200s | 50-M1000s | 50-M1200s | 50-M1200s-MX | 50-R1000s | 50-R1200s | 50-W1000s | 50-W1200s | 50-M4200cs | 50-M4500cs | 50-B7000cc（-V） | 51-B7200cc（-V） | 51-R7200cc（-V） | 51-M1200s（-V） | 51-M4500cs（-V） | 51-W1200s（-V） | 51-W7000cc（-V） | 52-A1200s | 52-A7000cc | 52-B7200cc | 52-M1200s | 52-M7500cc | 52-N7200cc | 52-R1200s | 53-A12000s | 53-A72000cc | 53-B12000s | 53-B52000s | 53-B70000cc | 53-N52000s | 53-N72000cc",
+    "manual": false
+  },
+  {
+    "row_id": "p2-fc52s",
+    "page": 2,
+    "series": "Series 5",
+    "devices": [
+      "5070ccE1",
+      "5090cc",
+      "5190cc",
+      "5195cc",
+      "5197cc",
+      "5197cc-SP"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C52S"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      28.135999999999996,
+      424.805,
+      223.98899999999998,
+      442.83
+    ],
+    "image_rel": "row-images/p2-fc52s.png",
+    "notes": [
+      "Series 5 / 一体型カセット",
+      "※F/C53B、F/C54Bが販売終了している場合、F/C55Bがご使用いただけます。-BSPや-SPの記載がある型番も対象です。"
+    ],
+    "warnings": [
+      "片方のページのみ（page2：page1早見表に未掲載の替刃）"
+    ],
+    "estimated_device_count": 6,
+    "changed": false,
+    "previous_devices": [
+      "5070ccE1",
+      "5090cc",
+      "5190cc",
+      "5195cc",
+      "5197cc",
+      "5197cc-SP"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C52S"
+    ],
+    "raw_cell_text": "5070ccE1（-EP） | 5090cc（-P/SP/SP2） | 5190cc | 5195cc | 5197cc（-P） | 5197cc-SP",
+    "manual": false
+  },
+  {
+    "row_id": "p2-fc32b-6",
+    "page": 2,
+    "series": "Series 3",
+    "devices": [
+      "3000s",
+      "3000s-BT",
+      "3010s",
+      "3020s",
+      "3030s",
+      "3040s",
+      "3050cc",
+      "310",
+      "320",
+      "320s-4",
+      "320s-5",
+      "320R-5",
+      "3250cc-R",
+      "330s-4",
+      "330s-5",
+      "340",
+      "340s-4",
+      "340s-5",
+      "345s-5",
+      "350cc"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C32B-6"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      28.135000000000005,
+      475.234,
+      299.483,
+      511.234
+    ],
+    "image_rel": "row-images/p2-fc32b-6.png",
+    "notes": [
+      "Series 3 / 一体型カセット",
+      "※()",
+      "※-BSPや-SPの記載がある型番も対象です。"
+    ],
+    "warnings": [],
+    "estimated_device_count": 20,
+    "changed": false,
+    "previous_devices": [
+      "3000s",
+      "3000s-BT",
+      "3010s",
+      "3020s",
+      "3030s",
+      "3040s",
+      "3050cc",
+      "310",
+      "320",
+      "320s-4",
+      "320s-5",
+      "320R-5",
+      "3250cc-R",
+      "330s-4",
+      "330s-5",
+      "340",
+      "340s-4",
+      "340s-5",
+      "345s-5",
+      "350cc"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C32B-6"
+    ],
+    "raw_cell_text": "3000s | 3000s-BT | 3010s（各種） | 3020s（各種） | 3030s（各種） | 3040s（各種） | 3050cc（各種） | 310 | 320 | 320s-4（-P） | 320s-5（各種） | 320R-5 | 3250cc-R | 330s-4（-P） | 330s-5 | 340 | 340s-4 | 340s-5 | 345s-5 | 350cc（各種）",
+    "manual": false
+  },
+  {
+    "row_id": "p2-fc32s-6",
+    "page": 2,
+    "series": "Series 3",
+    "devices": [
+      "330",
+      "360",
+      "360s-5",
+      "370E6",
+      "390cc",
+      "390cc-4",
+      "390cc-5",
+      "3080s",
+      "3088s-i",
+      "3090cc"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C32S-6"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      299.483,
+      475.234,
+      477.54799999999994,
+      511.234
+    ],
+    "image_rel": "row-images/p2-fc32s-6.png",
+    "notes": [
+      "Series 3 / 一体型カセット",
+      "※()",
+      "※-BSPや-SPの記載がある型番も対象です。"
+    ],
+    "warnings": [
+      "片方のページのみ（page2：page1早見表に未掲載の替刃）"
+    ],
+    "estimated_device_count": 10,
+    "changed": false,
+    "previous_devices": [
+      "330",
+      "360",
+      "360s-5",
+      "370E6",
+      "390cc",
+      "390cc-4",
+      "390cc-5",
+      "3080s",
+      "3088s-i",
+      "3090cc"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C32S-6"
+    ],
+    "raw_cell_text": "330 | 360 | 360s-5 | 370E6 | 390cc（-P） | 390cc-4（-P） | 390cc-5 | 3080s（各種） | 3088s-i | 3090cc",
+    "manual": false
+  },
+  {
+    "row_id": "p2-fc21b",
+    "page": 2,
+    "series": "Series 3",
+    "devices": [
+      "300s",
+      "301s",
+      "310s"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C21B"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      477.54799999999994,
+      475.234,
+      570.0,
+      502.233
+    ],
+    "image_rel": "row-images/p2-fc21b.png",
+    "notes": [
+      "Series 3 / 一体型カセット",
+      "※()",
+      "※-BSPや-SPの記載がある型番も対象です。"
+    ],
+    "warnings": [],
+    "estimated_device_count": 3,
+    "changed": false,
+    "previous_devices": [
+      "300s",
+      "301s",
+      "310s"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C21B"
+    ],
+    "raw_cell_text": "300s（各種） | 301s（各種） | 310s",
+    "manual": false
+  },
+  {
+    "row_id": "p2-fc26b",
+    "page": 2,
+    "series": "その他シリーズ",
+    "devices": [
+      "M1010-c",
+      "M1011-c",
+      "M1012-c",
+      "M1013-c"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C26B"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      370.88,
+      538.872,
+      468.80699999999996,
+      574.9
+    ],
+    "image_rel": "row-images/p2-fc26b.png",
+    "notes": [
+      "その他シリーズ / 一体型カセット"
+    ],
+    "warnings": [],
+    "estimated_device_count": 4,
+    "changed": false,
+    "previous_devices": [
+      "M1010-c",
+      "M1011-c",
+      "M1012-c",
+      "M1013-c"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C26B"
+    ],
+    "raw_cell_text": "M 1010-c | M 1011-c | M 1012-c | M 1013-c",
+    "manual": false
+  },
+  {
+    "row_id": "p2-xt10",
+    "page": 2,
+    "series": "その他シリーズ",
+    "devices": [
+      "XT3000",
+      "XT5000-b",
+      "XT5200",
+      "XT5200-b",
+      "XT5300",
+      "XT5300-b"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "XT10"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      468.80699999999996,
+      538.872,
+      570.0,
+      583.874
+    ],
+    "image_rel": "row-images/p2-xt10.png",
+    "notes": [
+      "その他シリーズ / 一体型カセット",
+      "同一ラベルセル: XT10 / XT20（本体リスト共通）"
+    ],
+    "warnings": [
+      "片方のページのみ（page2：page1早見表に未掲載の替刃）"
+    ],
+    "estimated_device_count": 6,
+    "changed": false,
+    "previous_devices": [
+      "XT3000",
+      "XT5000-b",
+      "XT5200",
+      "XT5200-b",
+      "XT5300",
+      "XT5300-b"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "XT10"
+    ],
+    "raw_cell_text": "XT3000（-b/-c） | XT5000-b | XT5200 | XT5200-b | XT5300 | XT5300-b",
+    "manual": false
+  },
+  {
+    "row_id": "p2-xt20",
+    "page": 2,
+    "series": "その他シリーズ",
+    "devices": [
+      "XT3000",
+      "XT5000-b",
+      "XT5200",
+      "XT5200-b",
+      "XT5300",
+      "XT5300-b"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "XT20"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      468.80699999999996,
+      538.872,
+      570.0,
+      583.874
+    ],
+    "image_rel": "row-images/p2-xt20.png",
+    "notes": [
+      "その他シリーズ / 一体型カセット",
+      "同一ラベルセル: XT10 / XT20（本体リスト共通）"
+    ],
+    "warnings": [],
+    "estimated_device_count": 6,
+    "changed": false,
+    "previous_devices": [
+      "XT3000",
+      "XT5000-b",
+      "XT5200",
+      "XT5200-b",
+      "XT5300",
+      "XT5300-b"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "XT20"
+    ],
+    "raw_cell_text": "XT3000（-b/-c） | XT5000-b | XT5200 | XT5200-b | XT5300 | XT5300-b",
+    "manual": false
+  },
+  {
+    "row_id": "p2-fc70s-3z-other",
+    "page": 2,
+    "series": "その他シリーズ",
+    "devices": [
+      "BS9565",
+      "BS9566",
+      "BS9581",
+      "BS9585",
+      "BS9591E3",
+      "BS9595",
+      "BS9781",
+      "BS9782",
+      "BS9785",
+      "BS9791E4",
+      "BS9795"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C70S-3Z"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      28.132999999999996,
+      538.873,
+      370.88,
+      556.873
+    ],
+    "image_rel": "row-images/p2-fc70s-3z-other.png",
+    "notes": [
+      "その他シリーズ / 一体型カセット"
+    ],
+    "warnings": [
+      "片方のページのみ（page2：page1早見表に未掲載の替刃）"
+    ],
+    "estimated_device_count": 11,
+    "changed": false,
+    "previous_devices": [
+      "BS9565",
+      "BS9566",
+      "BS9581",
+      "BS9585",
+      "BS9591E3",
+      "BS9595",
+      "BS9781",
+      "BS9782",
+      "BS9785",
+      "BS9791E4",
+      "BS9795"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C70S-3Z"
+    ],
+    "raw_cell_text": "BS 9565 | BS 9566 | BS 9581 | BS 9585 | BS 9591E3 | BS 9595 | BS 9781 | BS 9782 | BS 9785 | BS 9791E4 | BS 9795",
+    "manual": false
+  },
+  {
+    "row_id": "p2-fc40b",
+    "page": 2,
+    "series": "その他シリーズ",
+    "devices": [
+      "CT4s"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C40B"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      28.135000000000005,
+      565.873,
+      142.536,
+      583.873
+    ],
+    "image_rel": "row-images/p2-fc40b.png",
+    "notes": [
+      "その他シリーズ / 一体型カセット"
+    ],
+    "warnings": [
+      "片方のページのみ（page2：page1早見表に未掲載の替刃）"
+    ],
+    "estimated_device_count": 1,
+    "changed": false,
+    "previous_devices": [
+      "CT4s"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C40B"
+    ],
+    "raw_cell_text": "CT4s",
+    "manual": false
+  },
+  {
+    "row_id": "p2-fc40s",
+    "page": 2,
+    "series": "その他シリーズ",
+    "devices": [
+      "CT6cc",
+      "CT3ccE9"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C40S"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      142.536,
+      565.873,
+      256.821,
+      583.873
+    ],
+    "image_rel": "row-images/p2-fc40s.png",
+    "notes": [
+      "その他シリーズ / 一体型カセット"
+    ],
+    "warnings": [
+      "片方のページのみ（page2：page1早見表に未掲載の替刃）"
+    ],
+    "estimated_device_count": 2,
+    "changed": false,
+    "previous_devices": [
+      "CT6cc",
+      "CT3ccE9"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C40S"
+    ],
+    "raw_cell_text": "CT6cc | CT3ccE9",
+    "manual": false
+  },
+  {
+    "row_id": "p2-fc25b",
+    "page": 2,
+    "series": "その他シリーズ",
+    "devices": [
+      "M1000-c",
+      "M1001"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C25B"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      256.821,
+      565.873,
+      370.88,
+      583.874
+    ],
+    "image_rel": "row-images/p2-fc25b.png",
+    "notes": [
+      "その他シリーズ / 一体型カセット"
+    ],
+    "warnings": [
+      "片方のページのみ（page2：page1早見表に未掲載の替刃）"
+    ],
+    "estimated_device_count": 2,
+    "changed": false,
+    "previous_devices": [
+      "M1000-c",
+      "M1001"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C25B"
+    ],
+    "raw_cell_text": "M 1000-c | M 1001",
+    "manual": false
+  },
+  {
+    "row_id": "p2-fc51s-4",
+    "page": 2,
+    "series": "コンビパック",
+    "devices": [
+      "530s-4",
+      "530s-4E8",
+      "550",
+      "550cc-4E7",
+      "560",
+      "570ccE6",
+      "570s-4",
+      "590cc",
+      "590cc-4",
+      "BS8374",
+      "BS8377",
+      "BS8385",
+      "BS8581",
+      "BS8585",
+      "BS8590",
+      "BS8595",
+      "BS8781",
+      "BS8783",
+      "BS8785",
+      "BS8790",
+      "BS8795",
+      "BS8985",
+      "BS8986",
+      "BS8987",
+      "BS8990",
+      "BS8991",
+      "BS8995"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C51S-4"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      28.135000000000005,
+      613.526,
+      297.831,
+      658.524
+    ],
+    "image_rel": "row-images/p2-fc51s-4.png",
+    "notes": [
+      "コンビパック / 網刃・内刃コンビパック"
+    ],
+    "warnings": [
+      "片方のページのみ（page2：page1早見表に未掲載の替刃）"
+    ],
+    "estimated_device_count": 27,
+    "changed": false,
+    "previous_devices": [
+      "530s-4",
+      "530s-4E8",
+      "550",
+      "550cc-4E7",
+      "560",
+      "570ccE6",
+      "570s-4",
+      "590cc",
+      "590cc-4",
+      "BS8374",
+      "BS8377",
+      "BS8385",
+      "BS8581",
+      "BS8585",
+      "BS8590",
+      "BS8595",
+      "BS8781",
+      "BS8783",
+      "BS8785",
+      "BS8790",
+      "BS8795",
+      "BS8985",
+      "BS8986",
+      "BS8987",
+      "BS8990",
+      "BS8991",
+      "BS8995"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C51S-4"
+    ],
+    "raw_cell_text": "530s-4（-P） | 530s-4E8（-P） | 550 | 550cc-4E7 | 560 | 570ccE6 | 570s-4 | 590cc | 590cc-4 | BS 8374 | BS 8377 | BS 8385 | BS 8581 | BS 8585 | BS 8590 | BS 8595 | BS 8781 | BS 8783 | BS 8785 | BS 8790 | BS 8795 | BS 8985 | BS 8986 | BS 8987 | BS 8990 | BS 8991 | BS 8995",
+    "manual": false
+  },
+  {
+    "row_id": "p2-fc31b",
+    "page": 2,
+    "series": "コンビパック",
+    "devices": [
+      "BS3500",
+      "BS5000",
+      "BS5300",
+      "BS5302",
+      "BS5313",
+      "BS5314",
+      "BS5315",
+      "BS5316",
+      "BS5413",
+      "BS5414",
+      "BS5415",
+      "BS5416",
+      "BS5417",
+      "BS5418",
+      "BS5427",
+      "BS5441",
+      "BS5442",
+      "BS5455",
+      "BS5510",
+      "BS5515",
+      "BS5530",
+      "BS5550",
+      "BS5610",
+      "BS5611",
+      "BS5612",
+      "BS5613",
+      "BS5614",
+      "BS5691",
+      "BS5761",
+      "BS5763",
+      "BS5765",
+      "BS5770",
+      "BS5771",
+      "BS5774",
+      "BS5775",
+      "BS5776",
+      "BS5790",
+      "BS5791",
+      "BS5795",
+      "BS5874",
+      "BS5875",
+      "BS5876",
+      "BS5877",
+      "BS5878",
+      "BS5884",
+      "BS5885",
+      "BS5886",
+      "BS5887",
+      "BS5888",
+      "BS5895",
+      "BS5897",
+      "BS6510",
+      "BS6512",
+      "BS6515",
+      "BS6520",
+      "BS6521",
+      "BS6525",
+      "BS6550"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C31B"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      297.831,
+      613.526,
+      570.0,
+      703.537
+    ],
+    "image_rel": "row-images/p2-fc31b.png",
+    "notes": [
+      "コンビパック / 網刃・内刃コンビパック"
+    ],
+    "warnings": [
+      "片方のページのみ（page2：page1早見表に未掲載の替刃）"
+    ],
+    "estimated_device_count": 58,
+    "changed": false,
+    "previous_devices": [
+      "BS3500",
+      "BS5000",
+      "BS5300",
+      "BS5302",
+      "BS5313",
+      "BS5314",
+      "BS5315",
+      "BS5316",
+      "BS5413",
+      "BS5414",
+      "BS5415",
+      "BS5416",
+      "BS5417",
+      "BS5418",
+      "BS5427",
+      "BS5441",
+      "BS5442",
+      "BS5455",
+      "BS5510",
+      "BS5515",
+      "BS5530",
+      "BS5550",
+      "BS5610",
+      "BS5611",
+      "BS5612",
+      "BS5613",
+      "BS5614",
+      "BS5691",
+      "BS5761",
+      "BS5763",
+      "BS5765",
+      "BS5770",
+      "BS5771",
+      "BS5774",
+      "BS5775",
+      "BS5776",
+      "BS5790",
+      "BS5791",
+      "BS5795",
+      "BS5874",
+      "BS5875",
+      "BS5876",
+      "BS5877",
+      "BS5878",
+      "BS5884",
+      "BS5885",
+      "BS5886",
+      "BS5887",
+      "BS5888",
+      "BS5895",
+      "BS5897",
+      "BS6510",
+      "BS6512",
+      "BS6515",
+      "BS6520",
+      "BS6521",
+      "BS6525",
+      "BS6550"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C31B"
+    ],
+    "raw_cell_text": "BS 3500 | BS 5000 | BS 5300 | BS 5302 | BS 5313 | BS 5314 | BS 5315 | BS 5316 | BS 5413 | BS 5414 | BS 5415 | BS 5416 | BS 5417 | BS 5418 | BS 5427 | BS 5441 | BS 5442 | BS 5455 | BS 5510 | BS 5515 | BS 5530 | BS 5550 | BS 5610 | BS 5611 | BS 5612 | BS 5613 | BS 5614 | BS 5691 | BS 5761 | BS 5763 | BS 5765 | BS 5770 | BS 5771 | BS 5774 | BS 5775 | BS 5776 | BS 5790 | BS 5791 | BS 5795 | BS 5874 | BS 5875 | BS 5876 | BS 5877 | BS 5878 | BS 5884 | BS 5885 | BS 5886 | BS 5887 | BS 5888 | BS 5895 | BS 5897 | BS 6510 | BS 6512 | BS 6515 | BS 6520 | BS 6521 | BS 6525 | BS 6550",
+    "manual": false
+  },
+  {
+    "row_id": "p2-fc30b",
+    "page": 2,
+    "series": "コンビパック",
+    "devices": [
+      "BS4735",
+      "BS4736",
+      "BS4739",
+      "BS4746",
+      "BS4747",
+      "BS4776",
+      "BS4846",
+      "BS4876",
+      "BS7497",
+      "BS7505",
+      "BS7510",
+      "BS7511",
+      "BS7514",
+      "BS7515",
+      "BS7526",
+      "BS7540",
+      "BS7570",
+      "BS7630",
+      "BS7640",
+      "BS7650",
+      "BS7680",
+      "BS7785",
+      "BS3500",
+      "SC1 Classic",
+      "SC2 Sportive",
+      "195s-1",
+      "197s-1B",
+      "197s-1S",
+      "199s-1E8"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C30B"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      28.135000000000005,
+      658.525,
+      297.831,
+      703.526
+    ],
+    "image_rel": "row-images/p2-fc30b.png",
+    "notes": [
+      "コンビパック / 網刃・内刃コンビパック"
+    ],
+    "warnings": [
+      "片方のページのみ（page2：page1早見表に未掲載の替刃）"
+    ],
+    "estimated_device_count": 29,
+    "changed": false,
+    "previous_devices": [
+      "BS4735",
+      "BS4736",
+      "BS4739",
+      "BS4746",
+      "BS4747",
+      "BS4776",
+      "BS4846",
+      "BS4876",
+      "BS7497",
+      "BS7505",
+      "BS7510",
+      "BS7511",
+      "BS7514",
+      "BS7515",
+      "BS7526",
+      "BS7540",
+      "BS7570",
+      "BS7630",
+      "BS7640",
+      "BS7650",
+      "BS7680",
+      "BS7785",
+      "BS3500",
+      "SC1 Classic",
+      "SC2 Sportive",
+      "195s-1",
+      "197s-1B",
+      "197s-1S",
+      "199s-1E8"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C30B"
+    ],
+    "raw_cell_text": "BS 4735 | BS 4736 | BS 4739 | BS 4746 | BS 4747 | BS 4776 | BS 4846 | BS 4876 | BS 7497 | BS 7505 | BS 7510 | BS 7511 | BS 7514 | BS 7515 | BS 7526 | BS 7540 | BS 7570 | BS 7630 | BS 7640 | BS 7650 | BS 7680 | BS 7785 | BS 3500 | SC1 Classic | SC2 Sportive | 195s-1 | 197s-1B | 197s-1S（-CS/SP） | 199s-1E8",
+    "manual": false
+  },
+  {
+    "row_id": "p2-fc31s",
+    "page": 2,
+    "series": "コンビパック",
+    "devices": [
+      "BS5771",
+      "BS5774",
+      "BS5776",
+      "BS5791",
+      "BS5875",
+      "BS5876",
+      "BS5878",
+      "BS5885",
+      "BS5886",
+      "BS5887",
+      "BS5888",
+      "BS5895",
+      "BS5897"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C31S"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      28.135000000000005,
+      703.527,
+      297.818,
+      730.528
+    ],
+    "image_rel": "row-images/p2-fc31s.png",
+    "notes": [
+      "コンビパック / 網刃・内刃コンビパック"
+    ],
+    "warnings": [
+      "片方のページのみ（page2：page1早見表に未掲載の替刃）"
+    ],
+    "estimated_device_count": 13,
+    "changed": false,
+    "previous_devices": [
+      "BS5771",
+      "BS5774",
+      "BS5776",
+      "BS5791",
+      "BS5875",
+      "BS5876",
+      "BS5878",
+      "BS5885",
+      "BS5886",
+      "BS5887",
+      "BS5888",
+      "BS5895",
+      "BS5897"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C31S"
+    ],
+    "raw_cell_text": "BS 5771 | BS 5774 | BS 5776 | BS 5791 | BS 5875 | BS 5876 | BS 5878 | BS 5885 | BS 5886 | BS 5887 | BS 5888 | BS 5895 | BS 5897",
+    "manual": false
+  },
+  {
+    "row_id": "p2-fc10b",
+    "page": 2,
+    "series": "コンビパック",
+    "devices": [
+      "cruZer6 face",
+      "cruZer5 face",
+      "MG5050",
+      "BS1775",
+      "190",
+      "190s-1"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C10B"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      297.818,
+      712.539,
+      432.28700000000003,
+      748.536
+    ],
+    "image_rel": "row-images/p2-fc10b.png",
+    "notes": [
+      "コンビパック / 網刃・内刃コンビパック"
+    ],
+    "warnings": [
+      "片方のページのみ（page2：page1早見表に未掲載の替刃）"
+    ],
+    "estimated_device_count": 6,
+    "changed": false,
+    "previous_devices": [
+      "cruZer6 face",
+      "cruZer5 face",
+      "MG5050",
+      "BS1775",
+      "190",
+      "190s-1"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C10B"
+    ],
+    "raw_cell_text": "cruZer6 face | cruZer5 face | MG5050 | BS 1775 | 190 | 190s-1（-P/P2）",
+    "manual": false
+  },
+  {
+    "row_id": "p2-fc20s",
+    "page": 2,
+    "series": "コンビパック",
+    "devices": [
+      "BS2675",
+      "BS2865",
+      "Z-50(B)",
+      "Z-50(R)",
+      "Z-50(S)"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C20S"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      432.28700000000003,
+      712.539,
+      570.0,
+      739.537
+    ],
+    "image_rel": "row-images/p2-fc20s.png",
+    "notes": [
+      "コンビパック / 網刃・内刃コンビパック"
+    ],
+    "warnings": [
+      "片方のページのみ（page2：page1早見表に未掲載の替刃）"
+    ],
+    "estimated_device_count": 5,
+    "changed": false,
+    "previous_devices": [
+      "BS2675",
+      "BS2865",
+      "Z-50(B)",
+      "Z-50(R)",
+      "Z-50(S)"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C20S"
+    ],
+    "raw_cell_text": "BS 2675 | BS 2865 | Z-50（B） | Z-50（R） | Z-50（S）",
+    "manual": false
+  },
+  {
+    "row_id": "p2-fc51b",
+    "page": 2,
+    "series": "コンビパック",
+    "devices": [
+      "WF1s",
+      "WF2s"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C51B"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      28.135000000000005,
+      730.526,
+      297.818,
+      748.526
+    ],
+    "image_rel": "row-images/p2-fc51b.png",
+    "notes": [
+      "コンビパック / 網刃・内刃コンビパック"
+    ],
+    "warnings": [
+      "片方のページのみ（page2：page1早見表に未掲載の替刃）"
+    ],
+    "estimated_device_count": 8,
+    "changed": false,
+    "previous_devices": [
+      "WF1s",
+      "WF2s"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C51B"
+    ],
+    "raw_cell_text": "WF1s red | WF1s E1 white | WF1s blue | WF1s black | WF2s red | WF2s E2 white | WF2s blue | WF2s black（-BK/ CO）",
+    "manual": false
+  },
+  {
+    "row_id": "p1-nevo-b",
+    "page": 1,
+    "series": "NEVO",
+    "devices": [
+      "NEVO15010C",
+      "NEVO15115C",
+      "NEVO11010C"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "NEVO-B"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "image_rel": "",
+    "notes": [
+      "p1早見表（手入力 CSV）",
+      "タイプ番号: 5799"
+    ],
+    "warnings": [
+      "片方のページのみ（page1：page2互換表に未掲載の替刃）",
+      "片方のページのみ（page1）: NEVO15010C, NEVO15115C, NEVO11010C"
+    ],
+    "estimated_device_count": 3,
+    "changed": false,
+    "previous_devices": [
+      "NEVO15010C",
+      "NEVO15115C",
+      "NEVO11010C"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "NEVO-B"
+    ],
+    "raw_cell_text": "blade=NEVO-B | jan=4987176325716 | types=5799 | devices=NEVO15010C, NEVO15115C, NEVO11010C",
+    "manual": true
+  },
+  {
+    "row_id": "p1-nevo-s",
+    "page": 1,
+    "series": "NEVO",
+    "devices": [
+      "NEVO15000C",
+      "NEVO15105C",
+      "NEVO11000C"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "NEVO-S"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "image_rel": "",
+    "notes": [
+      "p1早見表（手入力 CSV）",
+      "タイプ番号: 5799"
+    ],
+    "warnings": [
+      "片方のページのみ（page1：page2互換表に未掲載の替刃）",
+      "片方のページのみ（page1）: NEVO15000C, NEVO15105C, NEVO11000C"
+    ],
+    "estimated_device_count": 3,
+    "changed": false,
+    "previous_devices": [
+      "NEVO15000C",
+      "NEVO15105C",
+      "NEVO11000C"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "NEVO-S"
+    ],
+    "raw_cell_text": "blade=NEVO-S | jan=4987176325709 | types=5799 | devices=NEVO15000C, NEVO15105C, NEVO11000C",
+    "manual": true
+  },
+  {
+    "row_id": "p1-fc96m",
+    "page": 1,
+    "series": "Series 9",
+    "devices": [
+      "9687cc",
+      "9680cc",
+      "9677cc",
+      "9670cc",
+      "9667cc",
+      "9665cc",
+      "9660cc",
+      "9660ccps",
+      "9657cc",
+      "9655cce",
+      "9650cc",
+      "9617s",
+      "9615si",
+      "9610s",
+      "9577cc",
+      "9365cc",
+      "9360cc",
+      "9350cc",
+      "9320s",
+      "9310s"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C96M"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "image_rel": "",
+    "notes": [
+      "p1早見表（手入力 CSV）",
+      "タイプ番号: 5793",
+      "p1 9577cc-KG → 9577cc の variant に統合"
+    ],
+    "warnings": [],
+    "estimated_device_count": 20,
+    "changed": true,
+    "previous_devices": [
+      "9687cc",
+      "9680cc",
+      "9677cc",
+      "9670cc",
+      "9667cc",
+      "9665cc",
+      "9660cc",
+      "9660ccps",
+      "9657cc",
+      "9655cce",
+      "9650cc",
+      "9617s",
+      "9615si",
+      "9610s",
+      "9577cc-KG",
+      "9365cc",
+      "9360cc",
+      "9350cc",
+      "9320s",
+      "9310s"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C96M"
+    ],
+    "raw_cell_text": "blade=F/C96M | jan=4987176269720 | types=5793 | devices=9687cc, 9680cc, 9677cc, 9670cc, 9667cc, 9665cc, 9660cc, 9660ccps, 9657cc, 9655cce, 9650cc, 9617s, 9615si, 9610s, 9577cc-KG, 9365cc, 9360cc, 9350cc（-V）, 9320s, 9310s（-V）",
+    "manual": true
+  },
+  {
+    "row_id": "p1-fc83m",
+    "page": 1,
+    "series": "Series 8",
+    "devices": [
+      "8667cc",
+      "8663cc",
+      "8617s",
+      "8613s",
+      "8603se"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C83M"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "image_rel": "",
+    "notes": [
+      "p1早見表（手入力 CSV）",
+      "タイプ番号: 5795"
+    ],
+    "warnings": [],
+    "estimated_device_count": 5,
+    "changed": false,
+    "previous_devices": [
+      "8667cc",
+      "8663cc",
+      "8617s",
+      "8613s",
+      "8603se"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C83M"
+    ],
+    "raw_cell_text": "blade=F/C83M | jan=4210201199311 | types=5795 | devices=8667cc, 8663cc, 8617s, 8613s, 8603se",
+    "manual": true
+  },
+  {
+    "row_id": "p1-fc75s",
+    "page": 1,
+    "series": "Series 7",
+    "devices": [
+      "73-N85010cc",
+      "73-S85010cc",
+      "73-N85010s",
+      "73-S85010s"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C75S"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "image_rel": "",
+    "notes": [
+      "p1早見表（手入力 CSV）",
+      "タイプ番号: 5764"
+    ],
+    "warnings": [],
+    "estimated_device_count": 4,
+    "changed": false,
+    "previous_devices": [
+      "73-N85010cc",
+      "73-S85010cc",
+      "73-N85010s",
+      "73-S85010s"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C75S"
+    ],
+    "raw_cell_text": "blade=F/C75S | jan=4987176338570 | types=5764 | devices=73-N85010cc, 73-S85010cc, 73-N85010s, 73-S85010s",
+    "manual": true
+  },
+  {
+    "row_id": "p1-fc64b",
+    "page": 1,
+    "series": "Series 6",
+    "devices": [
+      "62-B7200cc",
+      "62-S7650cc",
+      "62-S1200s",
+      "52-G02000s"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C64B"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "image_rel": "",
+    "notes": [
+      "p1早見表（手入力 CSV）",
+      "タイプ番号: 5762"
+    ],
+    "warnings": [
+      "片方のページのみ（page1）: 62-S7650cc",
+      "表記ゆれの可能性: 62-S7650cc（p1）と 62-S7650s（p2）。両方登録済み。同一機種か要確認"
+    ],
+    "estimated_device_count": 4,
+    "changed": false,
+    "previous_devices": [
+      "62-B7200cc",
+      "62-S7650cc",
+      "62-S1200s",
+      "52-G02000s"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C64B"
+    ],
+    "raw_cell_text": "blade=F/C64B | jan=4987176189462 | types=5762 | devices=62-B7200cc, 62-S7650cc, 62-S1200s, 52-G02000s",
+    "manual": true
+  },
+  {
+    "row_id": "p1-fc55b",
+    "page": 1,
+    "series": "Series 5",
+    "devices": [
+      "53-A72000cc",
+      "53-B70000cc",
+      "53-N72000cc",
+      "53-A12000s",
+      "53-B52000s",
+      "53-B12000s",
+      "53-N52000s",
+      "52-A1200s",
+      "52-M1200s",
+      "52-R1200s"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C55B"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "image_rel": "",
+    "notes": [
+      "p1早見表（手入力 CSV）",
+      "タイプ番号: 5762, 5766"
+    ],
+    "warnings": [],
+    "estimated_device_count": 10,
+    "changed": false,
+    "previous_devices": [
+      "53-A72000cc",
+      "53-B70000cc",
+      "53-N72000cc",
+      "53-A12000s",
+      "53-B52000s",
+      "53-B12000s",
+      "53-N52000s",
+      "52-A1200s",
+      "52-M1200s",
+      "52-R1200s"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C55B"
+    ],
+    "raw_cell_text": "blade=F/C55B | jan=4987176338549 | types=5762,5766 | devices=53-A72000cc, 53-B70000cc, 53-N72000cc, 53-A12000s, 53-B52000s, 53-B12000s, 53-N52000s, 52-A1200s, 52-M1200s, 52-R1200s",
+    "manual": true
+  },
+  {
+    "row_id": "p1-fc32b-6",
+    "page": 1,
+    "series": "Series 3",
+    "devices": [
+      "3020s",
+      "3010s",
+      "3000s"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C32B-6"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "image_rel": "",
+    "notes": [
+      "p1早見表（手入力 CSV）",
+      "タイプ番号: 5415",
+      "p1 3010s-BT → 3010s の variant に統合",
+      "p1 3010s-SP → 3010s の variant に統合",
+      "p1 3020s-B → 3020s の variant に統合"
+    ],
+    "warnings": [],
+    "estimated_device_count": 5,
+    "changed": true,
+    "previous_devices": [
+      "3020s-B",
+      "3010s-BT",
+      "3010s-SP",
+      "3000s"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C32B-6"
+    ],
+    "raw_cell_text": "blade=F/C32B-6 | jan=4210201115731 | types=5415 | devices=3020s-B（-P1/EN）, 3020s-B, 3010s-BT, 3010s-SP, 3000s",
+    "manual": true
+  },
+  {
+    "row_id": "p1-fc21b",
+    "page": 1,
+    "series": "Series 3",
+    "devices": [
+      "300s",
+      "310s",
+      "301s"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C21B"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "image_rel": "",
+    "notes": [
+      "p1早見表（手入力 CSV）",
+      "タイプ番号: 5408",
+      "p1 300s-B → 300s の variant に統合",
+      "p1 300s-R → 300s の variant に統合"
+    ],
+    "warnings": [],
+    "estimated_device_count": 4,
+    "changed": true,
+    "previous_devices": [
+      "300s-B",
+      "300s-R",
+      "310s",
+      "301s"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C21B"
+    ],
+    "raw_cell_text": "blade=F/C21B | jan=4210201163787 | types=5408 | devices=300s-B, 300s-R, 310s, 301s",
+    "manual": true
+  },
+  {
+    "row_id": "p1-fc26b",
+    "page": 1,
+    "series": "その他シリーズ",
+    "devices": [
+      "M1010-c",
+      "M1011-c",
+      "M1012-c",
+      "M1013-c"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "F/C26B"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "image_rel": "",
+    "notes": [
+      "p1早見表（手入力 CSV）",
+      "タイプ番号: 5603"
+    ],
+    "warnings": [],
+    "estimated_device_count": 4,
+    "changed": false,
+    "previous_devices": [
+      "M1010-c",
+      "M1011-c",
+      "M1012-c",
+      "M1013-c"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "F/C26B"
+    ],
+    "raw_cell_text": "blade=F/C26B | jan=4210201416807 | types=5603 | devices=M-1010-c, M-1011-c, M-1012-c, M-1013-c",
+    "manual": true
+  },
+  {
+    "row_id": "p1-xt20",
+    "page": 1,
+    "series": "その他シリーズ",
+    "devices": [
+      "XT5300",
+      "XT5300-b",
+      "XT5000",
+      "XT5000-b",
+      "XT3000"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "XT20"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "image_rel": "",
+    "notes": [
+      "p1早見表（手入力 CSV）",
+      "タイプ番号: 5590",
+      "p1 XT3000-b → XT3000 の variant に統合",
+      "p1 XT3000-c → XT3000 の variant に統合"
+    ],
+    "warnings": [
+      "片方のページのみ（page1）: XT5000"
+    ],
+    "estimated_device_count": 7,
+    "changed": true,
+    "previous_devices": [
+      "XT5300",
+      "XT5300-b",
+      "XT5000",
+      "XT5000-b",
+      "XT3000",
+      "XT3000-b",
+      "XT3000-c"
+    ],
+    "previous_outer": [],
+    "previous_inner": [],
+    "previous_blade_set": [
+      "XT20"
+    ],
+    "raw_cell_text": "blade=XT20 | jan=4987176134097 | types=5590 | devices=XT5300, XT5300-b, XT5000, XT5000-b, XT3000, XT3000-b, XT3000-c",
+    "manual": true
+  }
+]
