@@ -1,75 +1,101 @@
 import type { MetadataRoute } from "next";
 
-import { getAllCatalogPhones, getCatalogGeneratedAt } from "@/lib/catalog";
+import {
+  getAllCategories,
+  getAllDevices,
+  getAllParts,
+  getCatalogGeneratedAt,
+} from "@/lib/catalog";
 import { columns } from "@/lib/columns";
-
-const BASE_URL = "https://smartphone-case-comp-site.vercel.app";
+import { SITE_URL } from "@/lib/site";
 
 /** 静的ページ用の固定 lastModified（コンテンツ大きく変えたら更新する） */
-const STATIC_LAST_MODIFIED = new Date("2026-03-01T00:00:00.000Z");
+const STATIC_LAST_MODIFIED = new Date("2026-03-18T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const phones = getAllCatalogPhones();
+  const devices = getAllDevices();
+  const parts = getAllParts();
+  const categories = getAllCategories();
   const catalogGeneratedAt = new Date(getCatalogGeneratedAt());
 
   const staticPages: MetadataRoute.Sitemap = [
     {
-      url: BASE_URL,
+      url: SITE_URL,
       lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: "daily",
       priority: 1,
     },
     {
-      url: `${BASE_URL}/diagnose`,
-      lastModified: STATIC_LAST_MODIFIED,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/columns`,
+      url: `${SITE_URL}/search`,
       lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
-      url: `${BASE_URL}/about`,
+      url: `${SITE_URL}/guide`,
+      lastModified: STATIC_LAST_MODIFIED,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${SITE_URL}/columns`,
+      lastModified: STATIC_LAST_MODIFIED,
+      changeFrequency: "weekly",
+      priority: 0.6,
+    },
+    {
+      url: `${SITE_URL}/about`,
       lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
-      url: `${BASE_URL}/contact`,
+      url: `${SITE_URL}/contact`,
       lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
-      url: `${BASE_URL}/privacy-policy`,
-      lastModified: STATIC_LAST_MODIFIED,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${BASE_URL}/tokushoho`,
+      url: `${SITE_URL}/privacy-policy`,
       lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: "yearly",
       priority: 0.3,
     },
   ];
 
-  const phonePages: MetadataRoute.Sitemap = phones.map((phone) => ({
-    url: `${BASE_URL}/phones/${phone.id}`,
+  const categoryPages: MetadataRoute.Sitemap = categories.map((category) => ({
+    url: `${SITE_URL}/categories/${category.slug}`,
+    lastModified: catalogGeneratedAt,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  const devicePages: MetadataRoute.Sitemap = devices.map((device) => ({
+    url: `${SITE_URL}/models/${device.slug}`,
+    lastModified: catalogGeneratedAt,
+    changeFrequency: "weekly",
+    priority: 0.7,
+  }));
+
+  const partPages: MetadataRoute.Sitemap = parts.map((part) => ({
+    url: `${SITE_URL}/parts/${part.slug}`,
     lastModified: catalogGeneratedAt,
     changeFrequency: "weekly",
     priority: 0.7,
   }));
 
   const columnPages: MetadataRoute.Sitemap = columns.map((column) => ({
-    url: `${BASE_URL}/columns/${column.slug}`,
+    url: `${SITE_URL}/columns/${column.slug}`,
     lastModified: new Date(column.updatedAt),
     changeFrequency: "monthly",
-    priority: 0.6,
+    priority: 0.5,
   }));
 
-  return [...staticPages, ...phonePages, ...columnPages];
+  return [
+    ...staticPages,
+    ...categoryPages,
+    ...devicePages,
+    ...partPages,
+    ...columnPages,
+  ];
 }

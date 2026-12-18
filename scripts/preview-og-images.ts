@@ -3,6 +3,8 @@ import { join } from "path";
 import { createClient } from "@supabase/supabase-js";
 import { unparse } from "papaparse";
 
+import { SITE_URL } from "../src/lib/site";
+
 type TableName = "phones" | "cases";
 
 type RowToFetch = {
@@ -76,7 +78,7 @@ async function fetchOgImage(
     const response = await fetch(url, {
       headers: {
         "User-Agent":
-          "Mozilla/5.0 (compatible; PhoneCaseCompareBot/1.0; +https://smartphone-case-comp-site.vercel.app)",
+          `Mozilla/5.0 (compatible; PhoneCaseCompareBot/1.0; +${SITE_URL})`,
         Accept: "text/html,application/xhtml+xml",
       },
       redirect: "follow",

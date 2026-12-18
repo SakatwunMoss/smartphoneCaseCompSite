@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { buildPageMetadata } from "@/lib/metadata";
+import { SITE_NAME } from "@/lib/site";
 import { ContactForm } from "./ContactForm";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "お問い合わせ",
-  description: "Phone Case Compareへのお問い合わせ",
+  description: `${SITE_NAME}へのお問い合わせ`,
   path: "/contact",
 });
-
 export default function ContactPage() {
   return (
     <div className="flex flex-1 flex-col px-6 py-10">

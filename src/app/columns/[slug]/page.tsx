@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
-import { getPhone } from "@/lib/catalog";
+import { getDevice } from "@/lib/catalog";
 import { columns, getColumnBySlug } from "@/lib/columns";
 import { buildArticleJsonLd } from "@/lib/json-ld";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -58,9 +58,9 @@ export default async function ColumnDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const relatedPhones = column.relatedPhoneIds
-    .map((id) => getPhone(id))
-    .filter((phone): phone is NonNullable<typeof phone> => phone != null);
+  const relatedDevices = column.relatedDeviceSlugs
+    .map((deviceSlug) => getDevice(deviceSlug))
+    .filter((device): device is NonNullable<typeof device> => device != null);
 
   return (
     <div className="flex flex-1 flex-col px-6 py-10">
@@ -78,80 +78,30 @@ export default async function ColumnDetailPage({ params }: PageProps) {
           <h1 className="mb-4 text-3xl font-semibold tracking-tight text-gray-900">
             {column.title}
           </h1>
-          <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-gray-500">
-            <div className="flex gap-2">
-              <dt className="font-medium text-gray-400">著者</dt>
-              <dd>{column.author}</dd>
-            </div>
-            <div className="flex gap-2">
-              <dt className="font-medium text-gray-400">公開日</dt>
-              <dd>
-                <time dateTime={column.publishedAt}>
-                  {formatDate(column.publishedAt)}
-                </time>
-              </dd>
-            </div>
-            <div className="flex gap-2">
-              <dt className="font-medium text-gray-400">更新日</dt>
-              <dd>
-                <time dateTime={column.updatedAt}>
-                  {formatDate(column.updatedAt)}
-                </time>
-              </dd>
-            </div>
-          </dl>
+          <p className="text-sm text-gray-500">
+            {formatDate(column.publishedAt)} · {column.author}
+          </p>
         </header>
 
-        <div className="space-y-5 text-sm leading-relaxed text-gray-600">
-          {column.body.map((block, index) => {
-            if (block.startsWith("### ")) {
-              return (
-                <h2
-                  key={index}
-                  className="pt-2 text-lg font-medium text-gray-900"
-                >
-                  {block.slice(4)}
-                </h2>
-              );
-            }
-
-            // 簡易 Markdown リンク: [label](/path)
-            const linkMatch = block.match(
-              /^(.*)\[([^\]]+)\]\(([^)]+)\)(.*)$/,
-            );
-            if (linkMatch) {
-              const [, before, label, href, after] = linkMatch;
-              return (
-                <p key={index}>
-                  {before}
-                  <Link
-                    href={href}
-                    className="font-medium text-orange-600 underline-offset-2 hover:underline"
-                  >
-                    {label}
-                  </Link>
-                  {after}
-                </p>
-              );
-            }
-
-            return <p key={index}>{block}</p>;
-          })}
+        <div className="space-y-4 text-sm leading-relaxed text-gray-700">
+          {column.body.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
         </div>
 
-        {relatedPhones.length > 0 ? (
-          <section className="mt-12 border-t border-gray-200 pt-8">
-            <h2 className="mb-3 text-lg font-medium text-gray-900">
-              関連機種のケースを見る
+        {relatedDevices.length > 0 ? (
+          <section className="mt-10 border-t border-gray-200 pt-8">
+            <h2 className="mb-4 text-lg font-medium text-gray-900">
+              関連する本体
             </h2>
-            <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-              {relatedPhones.map((phone) => (
-                <li key={phone.id}>
+            <ul className="space-y-2">
+              {relatedDevices.map((device) => (
+                <li key={device.id}>
                   <Link
-                    href={`/phones/${phone.id}`}
-                    className="font-medium text-orange-600 underline-offset-2 hover:underline"
+                    href={`/models/${device.slug}`}
+                    className="text-orange-600 underline-offset-2 hover:underline"
                   >
-                    {phone.name}
+                    {device.name}
                   </Link>
                 </li>
               ))}

@@ -4,10 +4,11 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { Suspense } from "react";
 
-import { DiagnoseFloatingCta } from "@/components/DiagnoseFloatingCta";
 import { Footer } from "@/components/Footer";
 import { GoogleAnalyticsPageView } from "@/components/GoogleAnalytics";
 import { Header } from "@/components/Header";
+import { HOME_DESCRIPTION, HOME_TITLE } from "@/lib/metadata";
+import { SITE_CATCH, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -24,28 +25,23 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 const ADSENSE_CLIENT = "ca-pub-7938835154204291";
 
 export const metadata: Metadata = {
-  // 相対パスの OG / Twitter 画像などを絶対 URL に解決する
-  metadataBase: new URL("https://smartphone-case-comp-site.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default:
-      "スマホケース比較｜機種別に楽天・Yahoo!の対応ケースを探せる | Phone Case Compare",
-    template: "%s | Phone Case Compare",
+    default: HOME_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "iPhone 17/18、Pixel、Galaxy、AQUOSなど対応機種別に、楽天市場・Yahoo!ショッピングのスマホケースを価格比較。好み診断であなたに合うケースも探せます。",
+  description: HOME_DESCRIPTION,
   openGraph: {
-    title:
-      "スマホケース比較｜機種別に楽天・Yahoo!の対応ケースを探せる | Phone Case Compare",
-    description:
-      "iPhone 17/18、Pixel、Galaxy、AQUOSなど対応機種別に、楽天市場・Yahoo!ショッピングのスマホケースを価格比較。好み診断であなたに合うケースも探せます。",
-    url: "https://smartphone-case-comp-site.vercel.app",
-    siteName: "Phone Case Compare",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
     images: [
       {
-        url: "/images/og-image.png",
+        url: "/images/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Phone Case Compare",
+        alt: `${SITE_NAME} — ${SITE_CATCH}`,
       },
     ],
     locale: "ja_JP",
@@ -53,11 +49,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title:
-      "スマホケース比較｜機種別に楽天・Yahoo!の対応ケースを探せる | Phone Case Compare",
-    description:
-      "iPhone 17/18、Pixel、Galaxy、AQUOSなど対応機種別に、楽天市場・Yahoo!ショッピングのスマホケースを価格比較。好み診断であなたに合うケースも探せます。",
-    images: ["/images/og-image.png"],
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: ["/images/og-image.jpg"],
   },
   icons: {
     icon: [
@@ -115,7 +109,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         {children}
         <Footer />
-        <DiagnoseFloatingCta />
         <Analytics />
       </body>
     </html>

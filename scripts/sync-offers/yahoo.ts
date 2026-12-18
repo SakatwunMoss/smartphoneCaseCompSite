@@ -1,14 +1,23 @@
-/** Yahoo!ショッピング商品検索API v3 からスマホケース商品を取得する */
+/**
+ * Yahoo!ショッピング商品検索API v3 から替刃オファーを取得する。
+ *
+ * JAN 検索: jan_code パラメータ（公式）。
+ * キーワード検索: query。
+ * カテゴリ: genre_category_id=38088（メンズシェーバー替刃、アクセサリー）。
+ *
+ * 価格: price（通常税込。taxExcludePrice は税抜）。
+ * 送料: shipping.code 2=送料無料 / 3=条件付き送料無料 → 2 のみ無料扱い。
+ */
+
+import {
+  YAHOO_PAGE_GAP_MS,
+  YAHOO_SHAVER_BLADE_GENRE_ID,
+} from "./config";
 
 const ENDPOINT =
   "https://shopping.yahooapis.jp/ShoppingWebService/V3/itemSearch";
 
-/** iPhone用ケースのジャンルID */
-const IPHONE_CASE_GENRE_ID = "49333";
-
-const EXCLUDE_KEYWORDS = ["本体", "SIMフリー", "白ロム"] as const;
-
-export interface MarketplaceOffer {
+export interface PartMarketplaceOffer {
   source: "yahoo";
   item_code: string;
   name: string;
@@ -18,6 +27,8 @@ export interface MarketplaceOffer {
   image_url: string | null;
   review_count: number | null;
   review_rate: number | null;
+  is_shipping_free: boolean | null;
+  jan_code: string | null;
 }
 
 interface YahooBrand {
@@ -26,6 +37,7 @@ interface YahooBrand {
 
 interface YahooSeller {
   name?: string;
+  sellerId?: string;
 }
 
 interface YahooImage {
@@ -35,13 +47,21 @@ interface YahooImage {
 
 interface YahooExImage {
   url?: string;
-  width?: number;
-  height?: number;
 }
 
 interface YahooReview {
   count?: number;
   rate?: number;
+}
+
+interface YahooShipping {
+  code?: number;
+  name?: string;
+}
+
+interface YahooPriceLabel {
+  taxable?: boolean;
+  discount?: { price?: number };
 }
 
 interface YahooHit {
@@ -50,50 +70,52 @@ interface YahooHit {
   brand?: YahooBrand;
   seller?: YahooSeller;
   price?: number;
+  taxExcludePrice?: number;
+  priceLabel?: YahooPriceLabel;
   url?: string;
-  affiliateUrl?: string;
   image?: YahooImage;
   exImage?: YahooExImage;
   review?: YahooReview;
+  shipping?: YahooShipping;
+  janCode?: string;
 }
 
 interface YahooSearchResponse {
   hits?: YahooHit[];
+  totalResultsAvailable?: number;
   Error?: { Message?: string };
   error?: { message?: string };
   Message?: string;
   "Error/Message"?: string;
 }
 
-function isIrrelevantItem(itemName: string): boolean {
-  return EXCLUDE_KEYWORDS.some((kw) => itemName.includes(kw));
-}
-
-function isIPhoneKeyword(keyword: string): boolean {
-  return /iphone/i.test(keyword);
-}
-
-function mapHit(hit: YahooHit): MarketplaceOffer | null {
-  const url = hit.affiliateUrl || hit.url;
+function mapHit(hit: YahooHit): PartMarketplaceOffer | null {
+  const url = hit.url;
   if (!hit.code || !hit.name || hit.price == null || !url) {
     return null;
   }
 
-  if (isIrrelevantItem(hit.name)) {
-    return null;
-  }
+  // code はストア内一意。全体一意にするため sellerId を前置
+  const sellerId = hit.seller?.sellerId?.trim();
+  const itemCode = sellerId ? `${sellerId}_${hit.code}` : hit.code;
+
+  // shipping.code: 1=設定なし, 2=送料無料, 3=条件付き送料無料
+  const shippingCode = hit.shipping?.code;
+  const isShippingFree =
+    shippingCode === 2 ? true : shippingCode == null ? null : false;
 
   return {
     source: "yahoo",
-    item_code: hit.code,
+    item_code: itemCode,
     name: hit.name,
     brand: hit.brand?.name ?? hit.seller?.name ?? null,
     price: hit.price,
     url,
-    // image.medium は 146x146。image_size=300 指定時の exImage を優先する
     image_url: hit.exImage?.url ?? hit.image?.medium ?? null,
     review_count: hit.review?.count ?? null,
     review_rate: hit.review?.rate ?? null,
+    is_shipping_free: isShippingFree,
+    jan_code: hit.janCode?.trim() || null,
   };
 }
 
@@ -128,30 +150,39 @@ function getCredentials() {
   };
 }
 
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
+}
+
+export type YahooSearchMode = "jan" | "keyword";
+
 async function fetchPage(
-  keyword: string,
+  mode: YahooSearchMode,
+  query: string,
   start: number,
-): Promise<MarketplaceOffer[]> {
+): Promise<{ offers: PartMarketplaceOffer[]; rawCount: number }> {
   const { clientId, affiliateType, affiliateId } = getCredentials();
 
   const params = new URLSearchParams({
     appid: clientId,
-    query: keyword,
     results: "30",
     start: String(start),
-    // デフォルトの medium(146) より大きいサムネを exImage で取得
     image_size: "300",
     affiliate_type: affiliateType,
     affiliate_id: affiliateId,
+    genre_category_id: YAHOO_SHAVER_BLADE_GENRE_ID,
+    in_stock: "true",
+    condition: "new",
   });
 
-  // iPhone機種のみジャンルで絞り込み（Androidはkeywordのみ）
-  if (isIPhoneKeyword(keyword)) {
-    params.set("genre_category_id", IPHONE_CASE_GENRE_ID);
+  if (mode === "jan") {
+    params.set("jan_code", query);
+  } else {
+    params.set("query", query);
   }
 
-  // appid はクエリのみ。User-Agent に AppID を重ねると
-  // 「Authentication parameters ... conflicted」(401) になる
   const response = await fetch(`${ENDPOINT}?${params.toString()}`);
 
   let data: YahooSearchResponse;
@@ -189,42 +220,37 @@ async function fetchPage(
   }
 
   const hits = Array.isArray(data.hits) ? data.hits : [];
-  const offers: MarketplaceOffer[] = [];
-
+  const offers: PartMarketplaceOffer[] = [];
   for (const hit of hits) {
     const offer = mapHit(hit);
     if (offer) offers.push(offer);
   }
 
-  return offers;
+  return { offers, rawCount: hits.length };
 }
 
 /**
- * キーワードでYahoo!ショッピングを検索し、ケース商品を最大60件返す。
- * iPhone系キーワードの場合は genre_category_id=49333 で絞り込む。
+ * Yahoo!ショッピングを検索し、最大60件返す。
  */
-function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => {
-    setTimeout(resolve, ms);
-  });
-}
-
 export async function fetchYahooOffers(
-  keyword: string,
-): Promise<MarketplaceOffer[]> {
-  // 1クエリ/秒の制限を意識してページは直列＋間隔
-  const page1 = await fetchPage(keyword, 1);
-  await sleep(1100);
-  const page2 = await fetchPage(keyword, 31);
+  query: string,
+  mode: YahooSearchMode = "keyword",
+): Promise<{ offers: PartMarketplaceOffer[]; rawCount: number; pages: number }> {
+  const page1 = await fetchPage(mode, query, 1);
+  await sleep(YAHOO_PAGE_GAP_MS);
+  const page2 = await fetchPage(mode, query, 31);
 
   const seen = new Set<string>();
-  const result: MarketplaceOffer[] = [];
-
-  for (const offer of [...page1, ...page2]) {
+  const result: PartMarketplaceOffer[] = [];
+  for (const offer of [...page1.offers, ...page2.offers]) {
     if (seen.has(offer.item_code)) continue;
     seen.add(offer.item_code);
     result.push(offer);
   }
 
-  return result;
+  return {
+    offers: result,
+    rawCount: page1.rawCount + page2.rawCount,
+    pages: 2,
+  };
 }

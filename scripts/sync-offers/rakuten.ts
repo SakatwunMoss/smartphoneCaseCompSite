@@ -1,16 +1,25 @@
-/** 楽天市場商品検索APIからスマホケース商品を取得する */
+/**
+ * 楽天市場商品検索API（IchibaItem/Search 2026-07-01）から替刃オファーを取得する。
+ *
+ * JAN 専用パラメータは公式に無いため、keyword に JAN 文字列を渡して検索する。
+ * ジャンルはメンズシェーバー用替え刃（509422）を指定する。
+ *
+ * 価格: itemPrice。taxFlag=0 税込 / 1 税別 → 税別のときは 10% 加算して税込化する。
+ * 送料: postageFlag=0 送料込み(無料扱い) / 1 送料別。
+ */
+
+import { SITE_URL_AS_REFERER } from "../../src/lib/site";
+import {
+  RAKUTEN_PAGE_GAP_MS,
+  RAKUTEN_SHAVER_BLADE_GENRE_ID,
+} from "./config";
 
 const ENDPOINT =
   "https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260701";
 
-/** スマホケースのジャンルID */
-const GENRE_ID = "560271";
+const DEFAULT_REFERER = SITE_URL_AS_REFERER;
 
-const DEFAULT_REFERER = "https://smartphone-case-comp-site.vercel.app/";
-
-const EXCLUDE_KEYWORDS = ["本体", "SIMフリー", "白ロム", "ジャンク"] as const;
-
-export interface MarketplaceOffer {
+export interface PartMarketplaceOffer {
   source: "rakuten";
   item_code: string;
   name: string;
@@ -20,6 +29,9 @@ export interface MarketplaceOffer {
   image_url: string | null;
   review_count: number | null;
   review_rate: number | null;
+  is_shipping_free: boolean | null;
+  /** レスポンスに含まれる JAN（あれば）。照合用 */
+  jan_code: string | null;
 }
 
 interface RakutenImageUrl {
@@ -29,8 +41,11 @@ interface RakutenImageUrl {
 interface RakutenItem {
   itemCode?: string;
   itemName?: string;
+  itemCaption?: string;
   shopName?: string;
   itemPrice?: number;
+  taxFlag?: number;
+  postageFlag?: number;
   itemUrl?: string;
   affiliateUrl?: string;
   mediumImageUrls?: RakutenImageUrl[];
@@ -44,37 +59,39 @@ interface RakutenItemWrapper {
 
 interface RakutenSearchResponse {
   Items?: RakutenItemWrapper[];
+  count?: number;
   error?: string;
   error_description?: string;
   errors?: { errorMessage?: string };
+  message?: string;
 }
 
-function isIrrelevantItem(itemName: string): boolean {
-  return EXCLUDE_KEYWORDS.some((kw) => itemName.includes(kw));
-}
-
-/**
- * mediumImageUrls は通常 `_ex=128x128`。
- * サムネサーバはサイズ指定を差し替え可能なので、表示用に 300x300 へ上げる。
- */
 function upgradeRakutenImageUrl(url: string): string {
   return url.replace(/_ex=\d+x\d+/i, "_ex=300x300");
 }
 
-function mapItem(item: RakutenItem): MarketplaceOffer | null {
+function toTaxIncludedPrice(itemPrice: number, taxFlag: number | undefined): number {
+  // taxFlag: 0=税込, 1=税別
+  if (taxFlag === 1) {
+    return Math.round(itemPrice * 1.1);
+  }
+  return itemPrice;
+}
+
+function extractJanFromText(text: string): string | null {
+  const m = text.match(/(?:^|\D)(\d{13})(?:\D|$)/);
+  return m?.[1] ?? null;
+}
+
+function mapItem(item: RakutenItem): PartMarketplaceOffer | null {
   const url = item.affiliateUrl || item.itemUrl;
-  if (
-    !item.itemCode ||
-    !item.itemName ||
-    item.itemPrice == null ||
-    !url
-  ) {
+  if (!item.itemCode || !item.itemName || item.itemPrice == null || !url) {
     return null;
   }
 
-  if (isIrrelevantItem(item.itemName)) {
-    return null;
-  }
+  const caption = item.itemCaption ?? "";
+  const jan =
+    extractJanFromText(item.itemName) || extractJanFromText(caption);
 
   const rawImage = item.mediumImageUrls?.[0]?.imageUrl ?? null;
 
@@ -83,11 +100,14 @@ function mapItem(item: RakutenItem): MarketplaceOffer | null {
     item_code: item.itemCode,
     name: item.itemName,
     brand: item.shopName ?? null,
-    price: item.itemPrice,
+    price: toTaxIncludedPrice(item.itemPrice, item.taxFlag),
     url,
     image_url: rawImage ? upgradeRakutenImageUrl(rawImage) : null,
     review_count: item.reviewCount ?? null,
     review_rate: item.reviewAverage ?? null,
+    // postageFlag: 0=送料込み/無料, 1=送料別
+    is_shipping_free: item.postageFlag === 0,
+    jan_code: jan,
   };
 }
 
@@ -99,7 +119,6 @@ function getCredentials() {
     );
   }
 
-  // 新エンドポイント（UUID形式のアプリID）では accessKey が必須
   const accessKey = process.env.RAKUTEN_ACCESS_KEY;
   if (!accessKey) {
     throw new Error(
@@ -135,11 +154,13 @@ function parseRetryAfterSeconds(message: string): number {
   return 1;
 }
 
+export type RakutenSearchMode = "jan" | "keyword";
+
 async function fetchPage(
   keyword: string,
   page: number,
   attempt = 1,
-): Promise<MarketplaceOffer[]> {
+): Promise<{ offers: PartMarketplaceOffer[]; rawCount: number }> {
   const { applicationId, accessKey, affiliateId, referer, origin } =
     getCredentials();
 
@@ -148,7 +169,7 @@ async function fetchPage(
     accessKey,
     affiliateId,
     keyword,
-    genreId: GENRE_ID,
+    genreId: RAKUTEN_SHAVER_BLADE_GENRE_ID,
     hits: "30",
     page: String(page),
     format: "json",
@@ -158,7 +179,7 @@ async function fetchPage(
     headers: {
       Referer: referer,
       Origin: origin,
-      "User-Agent": "phone-case-compare/0.1",
+      "User-Agent": "koukan-buhin/0.1",
     },
   });
 
@@ -169,10 +190,11 @@ async function fetchPage(
       message?: string;
     };
   } catch {
-    throw new Error(`楽天APIのJSONパースに失敗しました (HTTP ${response.status})`);
+    throw new Error(
+      `楽天APIのJSONパースに失敗しました (HTTP ${response.status})`,
+    );
   }
 
-  // レート制限: 指定秒数待ってリトライ（最大3回）
   if (response.status === 429 && attempt < 3) {
     const waitSec = parseRetryAfterSeconds(
       data.message || JSON.stringify(data),
@@ -192,7 +214,7 @@ async function fetchPage(
   }
 
   const items = Array.isArray(data.Items) ? data.Items : [];
-  const offers: MarketplaceOffer[] = [];
+  const offers: PartMarketplaceOffer[] = [];
 
   for (const wrapper of items) {
     const item = wrapper.Item ?? (wrapper as unknown as RakutenItem);
@@ -200,29 +222,34 @@ async function fetchPage(
     if (offer) offers.push(offer);
   }
 
-  return offers;
+  return { offers, rawCount: items.length };
 }
 
 /**
- * キーワードで楽天市場を検索し、ケース商品を最大60件返す。
+ * 楽天市場を検索し、最大60件返す。
+ * mode=jan のときは keyword に JAN を渡す（公式に JAN 専用パラメータは無い）。
  */
 export async function fetchRakutenOffers(
-  keyword: string,
-): Promise<MarketplaceOffer[]> {
-  // ページ間に間隔を空けて 429 を回避
-  const page1 = await fetchPage(keyword, 1);
-  await sleep(1200);
-  const page2 = await fetchPage(keyword, 2);
+  query: string,
+  mode: RakutenSearchMode = "keyword",
+): Promise<{ offers: PartMarketplaceOffer[]; rawCount: number; pages: number }> {
+  // 楽天商品検索APIに JAN 専用パラメータは無いため、mode に関わらず keyword に渡す
+  void mode;
+  const page1 = await fetchPage(query, 1);
+  await sleep(RAKUTEN_PAGE_GAP_MS);
+  const page2 = await fetchPage(query, 2);
 
-  // item_code で重複排除（ページまたぎで同じ商品が返ることがある）
   const seen = new Set<string>();
-  const result: MarketplaceOffer[] = [];
-
-  for (const offer of [...page1, ...page2]) {
+  const result: PartMarketplaceOffer[] = [];
+  for (const offer of [...page1.offers, ...page2.offers]) {
     if (seen.has(offer.item_code)) continue;
     seen.add(offer.item_code);
     result.push(offer);
   }
 
-  return result;
+  return {
+    offers: result,
+    rawCount: page1.rawCount + page2.rawCount,
+    pages: 2,
+  };
 }

@@ -13,6 +13,8 @@ on:
 
 # push では起動しない（JSON bot commit が同期を再トリガーしない）
 # ※ [skip ci] は付けない（Vercel の自動デプロイまで止まってしまうため）
+# 注意: このワークフローは main にマージされて初めて新処理で動く。
+#       マージまでは main の旧ワークフローが動き続ける。
 
 permissions:
   contents: write
@@ -20,7 +22,7 @@ permissions:
 jobs:
   sync-offers:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
@@ -38,12 +40,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Sync offers
+      - name: Sync part offers
         run: npm run sync:offers:ci
         env:
           RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}
           RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
           RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
+          RAKUTEN_REFERER: https://koukan-buhin.com/
+          NEXT_PUBLIC_SITE_URL: https://koukan-buhin.com
           YAHOO_CLIENT_ID: ${{ secrets.YAHOO_CLIENT_ID }}
           VC_SID: ${{ secrets.VC_SID }}
           VC_PID: ${{ secrets.VC_PID }}
@@ -57,20 +61,20 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
 
-      - name: Commit and push catalog.json
+      - name: Commit and push catalog.json / search-index.json
         if: ${{ (github.event.inputs.dry_run || 'false') != 'true' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/catalog.json
+          git add src/data/catalog.json src/data/search-index.json
           if git diff --staged --quiet; then
-            echo "No changes in catalog.json"
+            echo "No changes in catalog.json / search-index.json"
             exit 0
           fi
           # [skip ci] は使わない（Vercel デプロイを止めないため）。
           # 本 workflow は schedule / workflow_dispatch のみなので push では再起動しない。
           git commit -m "$(cat <<'EOF'
-          chore(data): refresh catalog.json after offers sync
+          chore(data): refresh catalog after part offers sync
 
           EOF
           )"
