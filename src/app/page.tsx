@@ -26,15 +26,19 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const HERO_ALT = `${SITE_NAME} — ${SITE_CATCH}`;
+/** 画像内の文言と同じ意味（アクセシビリティ・SEO用） */
+const HERO_ALT = `${SITE_NAME} ${SITE_CATCH}`;
 
 /** data/sources/hero_new.tiff から生成（npm run assets:hero） */
 const HERO_DESKTOP_WEBP = "/images/hero-desktop.webp";
 const HERO_MOBILE_WEBP = "/images/hero-mobile.webp";
+/** public/images/hero-dims.json（desktop）— 縦横比ヒント用。実表示は w-full h-auto */
+const HERO_WIDTH = 1493;
+const HERO_HEIGHT = 640;
 
 function HeroPicture() {
   return (
-    <picture className="absolute inset-0 block h-full w-full">
+    <picture className="block w-full">
       <source
         media="(max-width: 767px)"
         srcSet="/images/hero-mobile.avif"
@@ -58,10 +62,11 @@ function HeroPicture() {
       <Image
         src={HERO_DESKTOP_WEBP}
         alt={HERO_ALT}
-        fill
+        width={HERO_WIDTH}
+        height={HERO_HEIGHT}
         priority
         sizes="100vw"
-        className="object-cover object-center"
+        className="h-auto w-full"
       />
     </picture>
   );
@@ -77,34 +82,29 @@ export default function Home() {
     <div className="flex flex-1 flex-col">
       <section
         aria-labelledby="hero-heading"
-        className="relative isolate overflow-hidden bg-stone-900"
+        className="bg-stone-900"
       >
-        <div className="absolute inset-0">
-          <HeroPicture />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/10"
-          />
-        </div>
+        {/* 画像は切り抜かず幅100%・縦横比維持。文字は重ねず下に配置 */}
+        <HeroPicture />
 
-        <div className="relative mx-auto flex min-h-[min(72vw,440px)] w-full max-w-3xl flex-col justify-end px-6 pb-10 pt-24 text-center sm:min-h-[480px] sm:pb-14 sm:pt-28">
-          <p className="mb-2 text-sm font-semibold tracking-wide text-orange-200 sm:text-base">
+        <div className="mx-auto w-full max-w-3xl px-5 pb-8 pt-5 text-center sm:px-6 sm:pb-10 sm:pt-7 md:pb-12 md:pt-8">
+          <p className="mb-1.5 text-sm font-semibold tracking-wide text-orange-200 sm:mb-2 sm:text-base">
             {SITE_NAME}
           </p>
           <h1
             id="hero-heading"
-            className="mb-3 text-3xl font-semibold tracking-tight text-white drop-shadow sm:text-4xl"
+            className="mb-2 text-[1.65rem] font-semibold leading-snug tracking-tight text-white sm:mb-3 sm:text-4xl sm:leading-tight"
           >
             {SITE_CATCH}
           </h1>
-          <p className="mx-auto mb-6 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
+          <p className="mx-auto mb-5 max-w-xl text-[0.8125rem] leading-relaxed text-white/85 sm:mb-6 sm:text-base sm:leading-relaxed">
             本体の型番を入れるだけで、純正の替刃・替えブラシとショップ別の価格を確認できます。
           </p>
           <ModelSearchForm
             autoFocus
             className="mx-auto w-full max-w-xl rounded-xl bg-white/95 p-3 shadow-lg backdrop-blur"
           />
-          <p className="mt-4 text-sm text-white/75">
+          <p className="mt-3 text-sm text-white/75 sm:mt-4">
             型番の場所がわからない方は{" "}
             <Link
               href="/guide"
