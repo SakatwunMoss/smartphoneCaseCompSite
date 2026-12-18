@@ -10,16 +10,39 @@ const ENDPOINT =
 const OUTPUT_DIR = path.join(import.meta.dirname, "output");
 const OUTPUT_FILE = path.join(OUTPUT_DIR, "yahoo-response.json");
 
-function hasField(obj: any, field: string): boolean {
-  return obj != null && Object.prototype.hasOwnProperty.call(obj, field);
+function hasField(obj: object, field: string): boolean {
+  return Object.prototype.hasOwnProperty.call(obj, field);
 }
 
-function formatPresence(obj: any, field: string): string {
+function formatPresence(obj: object, field: string): string {
   if (!hasField(obj, field)) return "なし（フィールド欠落）";
-  const value = obj[field];
+  const value = (obj as Record<string, unknown>)[field];
   if (value == null || value === "") return "あり（値は空）";
-  return `あり（値: ${value}）`;
+  return `あり（値: ${String(value)}）`;
 }
+
+type YahooHit = {
+  name?: string;
+  price?: number | string;
+  url?: string;
+  affiliateUrl?: string;
+  janCode?: string;
+  storeName?: string;
+  storeId?: string;
+  seller?: { name?: string; sellerId?: string };
+  store?: { name?: string; id?: string };
+  [key: string]: unknown;
+};
+
+type YahooResponse = {
+  totalResultsAvailable?: number;
+  hits?: YahooHit[];
+  Error?: { Message?: string };
+  error?: { message?: string };
+  Message?: string;
+  "Error/Message"?: string;
+  [key: string]: unknown;
+};
 
 async function main() {
   const clientId = process.env.YAHOO_CLIENT_ID;
@@ -64,9 +87,9 @@ async function main() {
     process.exit(1);
   }
 
-  let data: any;
+  let data: YahooResponse;
   try {
-    data = await response.json();
+    data = (await response.json()) as YahooResponse;
   } catch {
     console.error(
       `エラー: JSONのパースに失敗しました (HTTP ${response.status})`,
@@ -102,7 +125,7 @@ async function main() {
   const count = data.totalResultsAvailable ?? data.hits?.length ?? 0;
   console.log(`\nヒット件数: ${count}`);
 
-  const hits: any[] = Array.isArray(data.hits) ? data.hits : [];
+  const hits: YahooHit[] = Array.isArray(data.hits) ? data.hits : [];
   const sample = hits.slice(0, 3);
 
   if (sample.length === 0) {

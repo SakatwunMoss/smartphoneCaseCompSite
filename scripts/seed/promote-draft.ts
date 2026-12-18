@@ -1,0 +1,256 @@
+/**
+ * 確認済みドラフト行を data/seed/*.csv にマージする。
+ *
+ * 使い方:
+ *   npx tsx scripts/seed/promote-draft.ts \
+ *     --draft data/seed/drafts/panasonic-shaver \
+ *     --approved data/seed/drafts/panasonic-shaver/approved-rows.json
+ *
+ * approved JSON 形式:
+ *   { "approved_row_ids": ["p2-t40-r0", "p1-coord-r3", ...] }
+ *
+ * またはカンマ区切り:
+ *   --ids p2-t40-r0,p1-coord-r3
+ *
+ * 動作:
+ *   - 指定 row_id に紐づく device_parts（および参照先 device/part）だけを seed に upsert
+ *   - verified=true / verified_at=実行日時 を付与
+ *   - seed 本体の他行は維持
+ */
+
+import { existsSync, readFileSync, writeFileSync } from "fs";
+import { resolve } from "path";
+import Papa from "papaparse";
+
+type CsvRow = Record<string, string>;
+
+const SEED_DIR = resolve(process.cwd(), "data/seed");
+
+function readCsv(path: string): CsvRow[] {
+  if (!existsSync(path)) return [];
+  const text = readFileSync(path, "utf-8");
+  const parsed = Papa.parse<CsvRow>(text, {
+    header: true,
+    skipEmptyLines: true,
+    transformHeader: (h) => h.trim(),
+  });
+  if (parsed.errors.length > 0) {
+    throw new Error(`${path}: ${parsed.errors[0].message}`);
+  }
+  return parsed.data;
+}
+
+function writeCsv(path: string, rows: CsvRow[], fieldnames: string[]) {
+  const csv = Papa.unparse(rows, { columns: fieldnames, quotes: false });
+  writeFileSync(path, `${csv}\n`, "utf-8");
+}
+
+function deviceKey(brand: string, model: string) {
+  return `${brand}::${model}`;
+}
+
+function partKey(brand: string, part: string) {
+  return `${brand}::${part}`;
+}
+
+function linkKey(row: CsvRow) {
+  return [
+    row.device_brand,
+    row.device_model_number,
+    row.part_brand,
+    row.part_number,
+    row.role,
+  ].join("::");
+}
+
+function parseArgs(argv: string[]) {
+  let draft = "data/seed/drafts/panasonic-shaver";
+  let approved: string | null = null;
+  let ids: string[] = [];
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === "--draft") draft = argv[++i];
+    else if (a === "--approved") approved = argv[++i];
+    else if (a === "--ids") ids = argv[++i].split(",").map((s) => s.trim()).filter(Boolean);
+  }
+  return { draft: resolve(process.cwd(), draft), approved, ids };
+}
+
+function loadApprovedIds(approvedPath: string | null, ids: string[]): Set<string> {
+  const out = new Set(ids);
+  if (approvedPath) {
+    const path = resolve(process.cwd(), approvedPath);
+    if (!existsSync(path)) {
+      throw new Error(`approved ファイルがありません: ${path}`);
+    }
+    const raw = JSON.parse(readFileSync(path, "utf-8")) as {
+      approved_row_ids?: string[];
+    };
+    for (const id of raw.approved_row_ids ?? []) {
+      out.add(id);
+    }
+  }
+  if (out.size === 0) {
+    throw new Error(
+      "--approved JSON か --ids で確認済み draft_row_id を指定してください",
+    );
+  }
+  return out;
+}
+
+function upsertByKey(
+  existing: CsvRow[],
+  incoming: CsvRow[],
+  keyFn: (row: CsvRow) => string,
+): { rows: CsvRow[]; inserted: number; updated: number } {
+  const map = new Map<string, CsvRow>();
+  for (const row of existing) {
+    map.set(keyFn(row), { ...row });
+  }
+  let inserted = 0;
+  let updated = 0;
+  for (const row of incoming) {
+    const key = keyFn(row);
+    if (map.has(key)) {
+      map.set(key, { ...map.get(key), ...row });
+      updated += 1;
+    } else {
+      map.set(key, { ...row });
+      inserted += 1;
+    }
+  }
+  return { rows: [...map.values()], inserted, updated };
+}
+
+function main() {
+  const { draft, approved, ids } = parseArgs(process.argv.slice(2));
+  const approvedIds = loadApprovedIds(approved, ids);
+  const now = new Date().toISOString();
+
+  const draftDevices = readCsv(resolve(draft, "devices.csv"));
+  const draftParts = readCsv(resolve(draft, "parts.csv"));
+  const draftLinks = readCsv(resolve(draft, "device_parts.csv"));
+
+  const selectedLinks = draftLinks.filter((row) =>
+    approvedIds.has(row.draft_row_id),
+  );
+  if (selectedLinks.length === 0) {
+    throw new Error(
+      `指定 ID に一致する device_parts がありません（draft_row_id を確認）`,
+    );
+  }
+
+  const missing = [...approvedIds].filter(
+    (id) => !draftLinks.some((r) => r.draft_row_id === id),
+  );
+  if (missing.length > 0) {
+    console.warn(
+      `警告: draft に存在しない row_id: ${missing.slice(0, 20).join(", ")}`,
+    );
+  }
+
+  const neededDevices = new Set(
+    selectedLinks.map((r) => deviceKey(r.device_brand, r.device_model_number)),
+  );
+  const neededParts = new Set(
+    selectedLinks.map((r) => partKey(r.part_brand, r.part_number)),
+  );
+
+  const devicesToMerge = draftDevices
+    .filter((d) => neededDevices.has(deviceKey(d.brand, d.model_number)))
+    .map((d) => {
+      const rest = { ...d };
+      delete rest.draft_row_ids;
+      return rest;
+    });
+
+  const partsToMerge = draftParts.filter((p) =>
+    neededParts.has(partKey(p.brand, p.part_number)),
+  );
+
+  const linksToMerge = selectedLinks.map((row) => {
+    const rest = { ...row };
+    delete rest.draft_row_id;
+    return {
+      ...rest,
+      verified: "true",
+      verified_at: now,
+    };
+  });
+
+  const seedDevicesPath = resolve(SEED_DIR, "devices.csv");
+  const seedPartsPath = resolve(SEED_DIR, "parts.csv");
+  const seedLinksPath = resolve(SEED_DIR, "device_parts.csv");
+
+  const deviceFields = [
+    "category_slug",
+    "brand",
+    "model_number",
+    "name",
+    "release_year",
+    "image_url",
+    "official_url",
+    "description",
+    "is_new_model",
+  ];
+  const partFields = [
+    "category_slug",
+    "brand",
+    "part_number",
+    "name",
+    "part_type",
+    "authenticity",
+    "replacement_interval_text",
+    "replacement_interval_months",
+    "list_price",
+    "is_discontinued",
+    "interchange_group",
+    "official_url",
+    "image_url",
+  ];
+  const linkFields = [
+    "device_brand",
+    "device_model_number",
+    "part_brand",
+    "part_number",
+    "role",
+    "source_url",
+    "verified",
+    "verified_at",
+    "note",
+    "sort_order",
+  ];
+
+  const devicesMerged = upsertByKey(
+    readCsv(seedDevicesPath),
+    devicesToMerge,
+    (r) => deviceKey(r.brand, r.model_number),
+  );
+  const partsMerged = upsertByKey(
+    readCsv(seedPartsPath),
+    partsToMerge,
+    (r) => partKey(r.brand, r.part_number),
+  );
+  const linksMerged = upsertByKey(
+    readCsv(seedLinksPath),
+    linksToMerge,
+    linkKey,
+  );
+
+  writeCsv(seedDevicesPath, devicesMerged.rows, deviceFields);
+  writeCsv(seedPartsPath, partsMerged.rows, partFields);
+  writeCsv(seedLinksPath, linksMerged.rows, linkFields);
+
+  console.log(`approved row_ids: ${approvedIds.size}`);
+  console.log(
+    `device_parts selected: ${selectedLinks.length} (unique links merged: +${linksMerged.inserted}/~${linksMerged.updated})`,
+  );
+  console.log(
+    `devices: +${devicesMerged.inserted}/~${devicesMerged.updated}`,
+  );
+  console.log(`parts: +${partsMerged.inserted}/~${partsMerged.updated}`);
+  console.log(`verified_at: ${now}`);
+  console.log("次: npm run seed:import:dry → npm run seed:import → npm run export:catalog");
+}
+
+main();

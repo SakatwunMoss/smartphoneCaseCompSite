@@ -1,18 +1,5 @@
 {
-  "generated_at": "2026-12-18T01:21:27.318Z",
-  "alias_to_device_id": {
-    "eslv9n": "f53d7ff8-f31c-497f-b2c1-02c3b0023bd6",
-    "series99395cc": "dc4703f6-00de-4e75-a123-0ac97227d864",
-    "ewdl23": "9ae6fe94-93fe-4ecb-8702-2dea7b63e67e",
-    "eslv9ns": "f53d7ff8-f31c-497f-b2c1-02c3b0023bd6",
-    "9395cc": "dc4703f6-00de-4e75-a123-0ac97227d864",
-    "ewdl23w": "9ae6fe94-93fe-4ecb-8702-2dea7b63e67e"
-  },
-  "part_number_to_part_id": {
-    "f/c94m": "c61f0ee0-4494-4e48-8d69-53f27a3ca238",
-    "es9087": "0605958b-129a-475d-b40d-3733c7b3aa47",
-    "es9068": "cb248b6b-2cf5-4bdc-8894-ff8d8b490e1e",
-    "es9013": "174a1995-aff9-41f1-907e-e38c21b045bf",
-    "wew0972w": "57b82c8f-16f7-4f98-96f3-12e7b3be4326"
-  }
+  "generated_at": "2026-12-18T00:00:00.000Z",
+  "alias_to_device_id": {},
+  "part_number_to_part_id": {}
 }

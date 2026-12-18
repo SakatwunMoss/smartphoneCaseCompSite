@@ -1,6 +1,1 @@
-category_slug,brand,part_number,name,part_type,authenticity,replacement_interval_text,replacement_interval_months,official_url,image_url
-shaver,Panasonic,ES9087,ラムダッシュ 外刃 ES9087,outer_blade,genuine,約1年,12,https://example.com/dummy-official/es9087,
-shaver,Panasonic,ES9068,ラムダッシュ 内刃 ES9068,inner_blade,genuine,約1年,12,https://example.com/dummy-official/es9068,
-shaver,Panasonic,ES9013,ラムダッシュ セット刃 ES9013,blade_set,genuine,約1年,12,https://example.com/dummy-official/es9013,
-shaver,Braun,F/C94M,ブラウン シリーズ9 替刃 F/C94M,blade_set,genuine,約18か月,18,https://example.com/dummy-official/fc94m,
-toothbrush,Panasonic,WEW0972-W,ドルツ 替えブラシ 密集極細毛 WEW0972-W,brush_head,genuine,約3か月,3,https://example.com/dummy-official/wew0972,
+category_slug,brand,part_number,name,part_type,authenticity,replacement_interval_text,replacement_interval_months,list_price,is_discontinued,interchange_group,official_url,image_url

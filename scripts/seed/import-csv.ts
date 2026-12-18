@@ -59,6 +59,7 @@ type DeviceRow = {
   image_url: string | null;
   official_url: string | null;
   description: string | null;
+  is_new_model: boolean;
 };
 
 type AliasRow = {
@@ -77,6 +78,9 @@ type PartRow = {
   authenticity: string;
   replacement_interval_text: string | null;
   replacement_interval_months: number | null;
+  list_price: number | null;
+  is_discontinued: boolean;
+  interchange_group: string | null;
   official_url: string | null;
   image_url: string | null;
 };
@@ -89,6 +93,7 @@ type DevicePartRow = {
   role: string;
   source_url: string;
   verified: boolean;
+  verified_at: string | null;
   note: string | null;
   sort_order: number;
 };
@@ -243,6 +248,7 @@ function validateAndNormalize(raw: {
       image_url: emptyToNull(row.image_url),
       official_url: emptyToNull(row.official_url),
       description: emptyToNull(row.description),
+      is_new_model: parseBool(row.is_new_model, false),
     });
   });
 
@@ -306,6 +312,9 @@ function validateAndNormalize(raw: {
       replacement_interval_months: parseOptionalInt(
         row.replacement_interval_months,
       ),
+      list_price: parseOptionalInt(row.list_price),
+      is_discontinued: parseBool(row.is_discontinued, false),
+      interchange_group: emptyToNull(row.interchange_group),
       official_url: emptyToNull(row.official_url),
       image_url: emptyToNull(row.image_url),
     });
@@ -417,6 +426,7 @@ function validateAndNormalize(raw: {
       });
     }
 
+    const verified = parseBool(row.verified, false);
     deviceParts.push({
       device_brand,
       device_model_number,
@@ -424,7 +434,8 @@ function validateAndNormalize(raw: {
       part_number,
       role,
       source_url,
-      verified: parseBool(row.verified, false),
+      verified,
+      verified_at: emptyToNull(row.verified_at),
       note: emptyToNull(row.note),
       sort_order: parseOptionalInt(row.sort_order) ?? 0,
     });
@@ -678,6 +689,7 @@ async function main() {
       image_url: device.image_url,
       official_url: device.official_url,
       description: device.description,
+      is_new_model: device.is_new_model,
       updated_at: new Date().toISOString(),
     };
 
@@ -721,6 +733,9 @@ async function main() {
       authenticity: part.authenticity,
       replacement_interval_text: part.replacement_interval_text,
       replacement_interval_months: part.replacement_interval_months,
+      list_price: part.list_price,
+      is_discontinued: part.is_discontinued,
+      interchange_group: part.interchange_group,
       official_url: part.official_url,
       image_url: part.image_url,
       updated_at: new Date().toISOString(),
@@ -789,6 +804,7 @@ async function main() {
       role: link.role,
       source_url: link.source_url,
       verified: link.verified,
+      verified_at: link.verified_at,
       note: link.note,
       sort_order: link.sort_order,
       updated_at: new Date().toISOString(),

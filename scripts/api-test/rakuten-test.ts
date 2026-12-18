@@ -16,16 +16,34 @@ const DEFAULT_REFERER = SITE_URL_AS_REFERER;
 const OUTPUT_DIR = path.join(import.meta.dirname, "output");
 const OUTPUT_FILE = path.join(OUTPUT_DIR, "rakuten-response.json");
 
-function hasField(obj: any, field: string): boolean {
-  return obj != null && Object.prototype.hasOwnProperty.call(obj, field);
+function hasField(obj: object, field: string): boolean {
+  return Object.prototype.hasOwnProperty.call(obj, field);
 }
 
-function formatPresence(obj: any, field: string): string {
+function formatPresence(obj: object, field: string): string {
   if (!hasField(obj, field)) return "なし（フィールド欠落）";
-  const value = obj[field];
+  const value = (obj as Record<string, unknown>)[field];
   if (value == null || value === "") return "あり（値は空）";
-  return `あり（値: ${value}）`;
+  return `あり（値: ${String(value)}）`;
 }
+
+type RakutenItem = {
+  itemName?: string;
+  itemPrice?: number | string;
+  itemUrl?: string;
+  shopName?: string;
+  itemCode?: string;
+  janCode?: string;
+};
+
+type RakutenResponse = {
+  count?: number;
+  Items?: Array<{ Item?: RakutenItem } | RakutenItem>;
+  error?: string;
+  error_description?: string;
+  errors?: { errorMessage?: string };
+  [key: string]: unknown;
+};
 
 async function main() {
   const applicationId = process.env.RAKUTEN_APP_ID;
@@ -82,9 +100,9 @@ async function main() {
     process.exit(1);
   }
 
-  let data: any;
+  let data: RakutenResponse;
   try {
-    data = await response.json();
+    data = (await response.json()) as RakutenResponse;
   } catch {
     console.error(
       `エラー: JSONのパースに失敗しました (HTTP ${response.status})`,
@@ -123,7 +141,11 @@ async function main() {
   const count = data.count ?? data.Items?.length ?? 0;
   console.log(`\nヒット件数: ${count}`);
 
-  const items: any[] = Array.isArray(data.Items) ? data.Items : [];
+  const items: Array<{ Item?: RakutenItem } | RakutenItem> = Array.isArray(
+    data.Items,
+  )
+    ? data.Items
+    : [];
   const sample = items.slice(0, 3);
 
   if (sample.length === 0) {
@@ -136,7 +158,18 @@ async function main() {
   let anyHasJanCodeValue = false;
 
   for (let i = 0; i < sample.length; i++) {
-    const item = sample[i]?.Item ?? sample[i] ?? {};
+    const raw = sample[i];
+    const item: RakutenItem =
+      raw && typeof raw === "object" && "Item" in raw && raw.Item
+        ? raw.Item
+        : ((raw as RakutenItem | undefined) ?? {
+            itemName: undefined,
+            itemPrice: undefined,
+            itemUrl: undefined,
+            shopName: undefined,
+            itemCode: undefined,
+            janCode: undefined,
+          });
     const hasJanField = hasField(item, "janCode");
     const janValue = item.janCode;
     if (hasJanField) anyHasJanCodeField = true;

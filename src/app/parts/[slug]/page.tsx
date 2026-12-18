@@ -8,6 +8,7 @@ import { OfferPriceList } from "@/components/OfferPriceList";
 import { ProductImage } from "@/components/ProductImage";
 import { SourceLink } from "@/components/SourceLink";
 import {
+  getInterchangeableParts,
   getMonthlyCost,
   getPart,
   getStaticPartParams,
@@ -56,10 +57,9 @@ export default async function PartPage({ params }: PageProps) {
   const monthly = getMonthlyCost(
     part.offers,
     part.replacement_interval_months,
+    part.list_price,
   );
-  const lowest = part.offers.length
-    ? Math.min(...part.offers.map((o) => o.price))
-    : null;
+  const interchangeable = getInterchangeableParts(part);
 
   const breadcrumbItems = [
     { label: "ホーム", href: "/" },
@@ -91,6 +91,11 @@ export default async function PartPage({ params }: PageProps) {
           <p className="mt-2 text-sm text-gray-600">
             {part.brand} · 品番 {part.part_number}
           </p>
+          {part.is_discontinued ? (
+            <p className="mt-3 inline-block rounded border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-900">
+              生産終了・在庫限り
+            </p>
+          ) : null}
           {part.image_url ? (
             <div className="mt-4 max-w-xs">
               <ProductImage
@@ -112,17 +117,26 @@ export default async function PartPage({ params }: PageProps) {
               </dd>
             </div>
           ) : null}
+          {part.list_price != null ? (
+            <div>
+              <dt className="text-gray-400">メーカー希望小売価格（税込）</dt>
+              <dd className="mt-0.5 text-gray-900">
+                {formatYen(part.list_price)}
+              </dd>
+            </div>
+          ) : null}
           {monthly != null ? (
             <div>
               <dt className="text-gray-400">1か月あたりコスト</dt>
               <dd className="mt-0.5 font-medium text-gray-900">
-                {formatMonthlyCost(monthly)}
-                {lowest != null ? (
-                  <span className="ml-2 text-xs font-normal text-gray-500">
-                    （最安 {formatYen(lowest)} ÷{" "}
-                    {part.replacement_interval_months}か月）
-                  </span>
-                ) : null}
+                {formatMonthlyCost(monthly.amount)}
+                <span className="ml-2 text-xs font-normal text-gray-500">
+                  （
+                  {monthly.basis === "list_price"
+                    ? "希望小売価格ベース"
+                    : `最安 ${formatYen(monthly.unitPrice)}`}{" "}
+                  ÷ {part.replacement_interval_months}か月）
+                </span>
               </dd>
             </div>
           ) : null}
@@ -152,6 +166,33 @@ export default async function PartPage({ params }: PageProps) {
           </h2>
           <OfferPriceList offers={part.offers} />
         </section>
+
+        {interchangeable.length > 0 ? (
+          <section aria-labelledby="interchange-heading" className="mb-10">
+            <h2
+              id="interchange-heading"
+              className="mb-3 text-xl font-semibold tracking-tight text-gray-900"
+            >
+              この替刃と互換性のある品番
+            </h2>
+            <ul className="space-y-2">
+              {interchangeable.map((other) => (
+                <li key={other.id}>
+                  <Link
+                    href={`/parts/${other.slug}`}
+                    className="text-orange-600 underline-offset-2 hover:underline"
+                  >
+                    {other.part_number}
+                  </Link>
+                  <span className="ml-2 text-sm text-gray-500">
+                    {other.name}
+                    {other.is_discontinued ? " · 生産終了・在庫限り" : ""}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
         <section aria-labelledby="devices-heading" className="mb-8">
           <h2

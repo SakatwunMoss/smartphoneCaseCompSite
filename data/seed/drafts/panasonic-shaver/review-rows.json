@@ -1,0 +1,1674 @@
+[
+  {
+    "row_id": "p1-coord-r0",
+    "page": 1,
+    "series": "ラムダッシュ PRO 6枚刃",
+    "devices": [
+      "ES-L650DES",
+      "ES-L670UES",
+      "ES-L650D",
+      "ES-L650U",
+      "ES-L690U"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "ES9610"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      630.0,
+      297.1,
+      1150.0,
+      365.2
+    ],
+    "image_rel": "row-images/p1-coord-r0.png",
+    "notes": [
+      "座標抽出（page1右）"
+    ]
+  },
+  {
+    "row_id": "p1-coord-r1",
+    "page": 1,
+    "series": "",
+    "devices": [
+      "ES-LS9PES",
+      "ES-LS9P",
+      "ES-LS9AX",
+      "ES-LS5B",
+      "ES-CLS5A",
+      "ES-LS9Q",
+      "ES-LS9BX",
+      "ES-LS5C",
+      "ES-CLS9AX",
+      "ES-LS9CX",
+      "ES-LS5P",
+      "ES-CLS9N",
+      "ES-LS9N",
+      "ES-LS5Q",
+      "ES-LS5A"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "ES9600"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      630.0,
+      365.2,
+      1150.0,
+      421.9
+    ],
+    "image_rel": "row-images/p1-coord-r1.png",
+    "notes": [
+      "座標抽出（page1右）"
+    ]
+  },
+  {
+    "row_id": "p1-coord-r2",
+    "page": 1,
+    "series": "ラムダッシュパームインPRO 6枚刃",
+    "devices": [
+      "ES-P650UES",
+      "ES-P650U",
+      "ES-P680U",
+      "ES-P690U"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "ES-9S62"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      630.0,
+      421.9,
+      1150.0,
+      489.9
+    ],
+    "image_rel": "row-images/p1-coord-r2.png",
+    "notes": [
+      "座標抽出（page1右）"
+    ]
+  },
+  {
+    "row_id": "p1-coord-r3",
+    "page": 1,
+    "series": "ラムダッシュ PRO 5枚刃",
+    "devices": [
+      "ES-NL5F2UES",
+      "ES-NL5F2U",
+      "ES-L552D",
+      "ES-NL5H2U",
+      "ES-L552U",
+      "ES-L572D",
+      "ES-L572U"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "ES-9S51"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      630.0,
+      489.9,
+      1150.0,
+      557.9
+    ],
+    "image_rel": "row-images/p1-coord-r3.png",
+    "notes": [
+      "座標抽出（page1右）"
+    ]
+  },
+  {
+    "row_id": "p1-coord-r4",
+    "page": 1,
+    "series": "",
+    "devices": [
+      "ES-L550DES",
+      "ES-L550D",
+      "ES-L570D",
+      "ES-L580U",
+      "ES-L550U",
+      "ES-L570W",
+      "ES-L551D",
+      "ES-L571D",
+      "ES-L551U",
+      "ES-L571U"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "ES9510"
+    ],
+    "is_integrated_set": true,
+    "bbox": [
+      630.0,
+      557.9,
+      1150.0,
+      614.6
+    ],
+    "image_rel": "row-images/p1-coord-r4.png",
+    "notes": [
+      "座標抽出（page1右）"
+    ]
+  },
+  {
+    "row_id": "p1-coord-r5",
+    "page": 1,
+    "series": "",
+    "devices": [
+      "ES-CLV5GES",
+      "ES-CLV5G",
+      "ES-L512W",
+      "ES-LV5U",
+      "ES-LV7J",
+      "ES-LV9V",
+      "ES-CLV5U",
+      "ES-L532W",
+      "ES-LV5V",
+      "ES-LV7U",
+      "ES-LV9W",
+      "ES-CLV7G",
+      "ES-LV5G",
+      "ES-LV5W",
+      "ES-LV7V",
+      "ES-NL5B2W",
+      "ES-CLV7U",
+      "ES-LV5H",
+      "ES-LV7G",
+      "ES-LV7W",
+      "ES-NL5D2W",
+      "ES-CLV9U",
+      "ES-LV5J",
+      "ES-LV7H",
+      "ES-LV9U"
+    ],
+    "outer": [
+      "ES9181"
+    ],
+    "inner": [
+      "ES9170"
+    ],
+    "blade_set": [
+      "ES9040"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      630.0,
+      614.6,
+      1150.0,
+      671.3
+    ],
+    "image_rel": "row-images/p1-coord-r5.png",
+    "notes": [
+      "座標抽出（page1右）"
+    ]
+  },
+  {
+    "row_id": "p1-coord-r6",
+    "page": 1,
+    "series": "ラムダッシュパームイン 5枚刃",
+    "devices": [
+      "ES-PV3AES",
+      "ES-PV3A",
+      "ES-NP5D0U",
+      "ES-PV6A",
+      "ES-NP5F0U",
+      "ES-PV70",
+      "ES-P530U",
+      "ES-PVHF",
+      "ES-P550U"
+    ],
+    "outer": [
+      "ES9181"
+    ],
+    "inner": [
+      "ES9170"
+    ],
+    "blade_set": [
+      "ES9040"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      630.0,
+      671.3,
+      1150.0,
+      728.0
+    ],
+    "image_rel": "row-images/p1-coord-r6.png",
+    "notes": [
+      "座標抽出（page1右）"
+    ]
+  },
+  {
+    "row_id": "p1-coord-r7",
+    "page": 1,
+    "series": "ラムダッシュ 5枚刃",
+    "devices": [
+      "ES-CLV5EES",
+      "ES-CLV5E",
+      "ES-CLV7T",
+      "ES-CLV9FX",
+      "ES-LV5F",
+      "ES-LV9E",
+      "ES-CLV5F",
+      "ES-CLV8E",
+      "ES-CSV6S",
+      "ES-LV5T",
+      "ES-LV9EX",
+      "ES-CLV5T",
+      "ES-CLV9E",
+      "ES-ELV7E",
+      "ES-LV7E",
+      "ES-LV9F",
+      "ES-CLV7E",
+      "ES-CLV9EX",
+      "ES-ELV7T",
+      "ES-LV7F",
+      "ES-LV9FX",
+      "ES-CLV7F",
+      "ES-CLV9F",
+      "ES-LV5E",
+      "ES-LV7T",
+      "ES-TLVFE"
+    ],
+    "outer": [
+      "ES9179"
+    ],
+    "inner": [
+      "ES9170"
+    ],
+    "blade_set": [
+      "ES9038"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      630.0,
+      728.0,
+      1150.0,
+      784.7
+    ],
+    "image_rel": "row-images/p1-coord-r7.png",
+    "notes": [
+      "座標抽出（page1右）"
+    ]
+  },
+  {
+    "row_id": "p2-t40-r0",
+    "page": 2,
+    "series": "ラムダッシュ 5枚刃",
+    "devices": [
+      "ES-CLV5C",
+      "ES-CLV9CX",
+      "ES-ELV7D",
+      "ES-LV9D",
+      "ES-CLV5D",
+      "ES-CLV9D",
+      "ES-LV5C",
+      "ES-LV9DX",
+      "ES-CLV7C",
+      "ES-CLV9DX",
+      "ES-LV5D",
+      "ES-NLV5DKT",
+      "ES-CLV7D",
+      "ES-CSV6Q",
+      "ES-LV7C",
+      "ES-NLV7DKT",
+      "ES-CLV8C",
+      "ES-CSV6R",
+      "ES-LV7D",
+      "ES-XLV9C",
+      "ES-CLV8D",
+      "ES-CV70",
+      "ES-LV9C",
+      "ES-CLV9C",
+      "ES-ELV7C",
+      "ES-LV9CX"
+    ],
+    "outer": [
+      "ES9177"
+    ],
+    "inner": [
+      "ES9170"
+    ],
+    "blade_set": [
+      "ES9036"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      42.7126,
+      40.97799999999995,
+      552.7826666666666,
+      786.70615
+    ],
+    "image_rel": "row-images/p2-t40-r0.png",
+    "notes": []
+  },
+  {
+    "row_id": "p2-t40-r1",
+    "page": 2,
+    "series": "",
+    "devices": [
+      "ES-CLV5A",
+      "ES-ELV7AE3",
+      "ES-CLV5B",
+      "ES-LV5A",
+      "ES-CLV7A",
+      "ES-LV5B",
+      "ES-CLV7B",
+      "ES-LV7A",
+      "ES-CLV8A",
+      "ES-LV7B",
+      "ES-CLV8B",
+      "ES-LV9A",
+      "ES-CLV9A",
+      "ES-LV9B",
+      "ES-CLV9B",
+      "ES-CSV6N",
+      "ES-CSV6P",
+      "ES-ELV5B",
+      "ES-ELV7A"
+    ],
+    "outer": [],
+    "inner": [
+      "ES9170"
+    ],
+    "blade_set": [
+      "ES9038",
+      "ES9036",
+      "ES9034"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      42.7126,
+      40.97799999999995,
+      552.7826666666666,
+      786.70615
+    ],
+    "image_rel": "row-images/p2-t40-r1.png",
+    "notes": []
+  },
+  {
+    "row_id": "p2-t40-r2",
+    "page": 2,
+    "series": "",
+    "devices": [
+      "ES-CLV56",
+      "ES-ELV8",
+      "ES-LV56",
+      "ES-LV90",
+      "ES-LVK8",
+      "ES-CLV76",
+      "ES-ELV9",
+      "ES-LV67",
+      "ES-LV92",
+      "ES-SV61",
+      "ES-CLV86",
+      "ES-ELV76",
+      "ES-LV70",
+      "ES-LV94",
+      "ES-NLV5X",
+      "ES-CLV96",
+      "ES-ELV76E2",
+      "ES-LV72",
+      "ES-LV96",
+      "ES-NLV7X",
+      "ES-CSV67",
+      "ES-FSV6",
+      "ES-LV74",
+      "ES-LVF6",
+      "ES-NLV68",
+      "ES-ELV5",
+      "ES-LV50",
+      "ES-LV76",
+      "ES-LVFX",
+      "ES-NLV98",
+      "ES-ELV7",
+      "ES-LV52",
+      "ES-LV80",
+      "ES-LVG8",
+      "ES-YLV74",
+      "ES-ELV7E1",
+      "ES-LV54",
+      "ES-LV82",
+      "ES-LVHX"
+    ],
+    "outer": [],
+    "inner": [
+      "ES9170"
+    ],
+    "blade_set": [
+      "ES9032"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      42.7126,
+      40.97799999999995,
+      552.7826666666666,
+      786.70615
+    ],
+    "image_rel": "row-images/p2-t40-r2.png",
+    "notes": []
+  },
+  {
+    "row_id": "p2-t40-r3",
+    "page": 2,
+    "series": "ラムダッシュ 4枚刃",
+    "devices": [
+      "ES-LA10",
+      "ES-LA30",
+      "ES-LA50"
+    ],
+    "outer": [],
+    "inner": [
+      "ES9068"
+    ],
+    "blade_set": [
+      "ES9020"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      42.7126,
+      40.97799999999995,
+      552.7826666666666,
+      786.70615
+    ],
+    "image_rel": "row-images/p2-t40-r3.png",
+    "notes": []
+  },
+  {
+    "row_id": "p2-t40-r4",
+    "page": 2,
+    "series": "",
+    "devices": [
+      "ES-LA12",
+      "ES-SF21",
+      "ES-LF30",
+      "ES-SF23",
+      "ES-LF70",
+      "ES-KSF2D"
+    ],
+    "outer": [],
+    "inner": [
+      "ES9068"
+    ],
+    "blade_set": [
+      "ES9027"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      42.7126,
+      40.97799999999995,
+      552.7826666666666,
+      786.70615
+    ],
+    "image_rel": "row-images/p2-t40-r4.png",
+    "notes": []
+  },
+  {
+    "row_id": "p2-t40-r5",
+    "page": 2,
+    "series": "",
+    "devices": [
+      "ES-LA52",
+      "ES-LA74",
+      "ES-LA92",
+      "ES-LA54",
+      "ES-LA82",
+      "ES-LA94",
+      "ES-LA72",
+      "ES-LA84"
+    ],
+    "outer": [],
+    "inner": [
+      "ES9068"
+    ],
+    "blade_set": [
+      "ES9025"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      42.7126,
+      40.97799999999995,
+      552.7826666666666,
+      786.70615
+    ],
+    "image_rel": "row-images/p2-t40-r5.png",
+    "notes": []
+  },
+  {
+    "row_id": "p2-t40-r6",
+    "page": 2,
+    "series": "",
+    "devices": [
+      "ES-LA70",
+      "ES-LA90"
+    ],
+    "outer": [],
+    "inner": [
+      "ES9068"
+    ],
+    "blade_set": [
+      "ES9021"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      42.7126,
+      40.97799999999995,
+      552.7826666666666,
+      786.70615
+    ],
+    "image_rel": "row-images/p2-t40-r6.png",
+    "notes": []
+  },
+  {
+    "row_id": "p2-t40-r7",
+    "page": 2,
+    "series": "ラムダッシュパームインLITEラムダッシュ 3枚刃",
+    "devices": [
+      "ES-P330U",
+      "ES-L361D",
+      "ES-L362W",
+      "ES-L361W",
+      "ES-L381W",
+      "ES-L362D",
+      "ES-L382W"
+    ],
+    "outer": [],
+    "inner": [
+      "ES9068"
+    ],
+    "blade_set": [
+      "ES9310"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      42.7126,
+      40.97799999999995,
+      552.7826666666666,
+      786.70615
+    ],
+    "image_rel": "row-images/p2-t40-r7.png",
+    "notes": []
+  },
+  {
+    "row_id": "p2-t40-r8",
+    "page": 2,
+    "series": "ラムダッシュ 3枚刃",
+    "devices": [
+      "ES-ELT4A",
+      "ES-L380W",
+      "ES-LT6P",
+      "ES-LT8C",
+      "ES-ELT4AE3",
+      "ES-LT2A",
+      "ES-LT6Q",
+      "ES-LT8P",
+      "ES-L360D",
+      "ES-LT5A",
+      "ES-LT7A",
+      "ES-LT8Q",
+      "ES-L360W",
+      "ES-LT6B",
+      "ES-LT8A",
+      "ES-L380D",
+      "ES-LT6C",
+      "ES-LT8B"
+    ],
+    "outer": [],
+    "inner": [
+      "ES9068"
+    ],
+    "blade_set": [
+      "ES9015"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      42.7126,
+      40.97799999999995,
+      552.7826666666666,
+      786.70615
+    ],
+    "image_rel": "row-images/p2-t40-r8.png",
+    "notes": []
+  },
+  {
+    "row_id": "p2-t40-r9",
+    "page": 2,
+    "series": "",
+    "devices": [
+      "ES-AST2A",
+      "ES-CST6Q",
+      "ES-CT20",
+      "ES-L322W",
+      "ES-LT2B",
+      "ES-CLT2",
+      "ES-CST6R",
+      "ES-GA21",
+      "ES-L340D",
+      "ES-LT2C",
+      "ES-CLT3E1",
+      "ES-CST6S",
+      "ES-GA25",
+      "ES-L340W",
+      "ES-LT2P",
+      "ES-CLT7E1",
+      "ES-CST6T",
+      "ES-L320D",
+      "ES-L341D",
+      "ES-LT2Q",
+      "ES-CST2Q",
+      "ES-CST8Q",
+      "ES-L320W",
+      "ES-L341W",
+      "ES-LT4B",
+      "ES-CST2R",
+      "ES-CST8R",
+      "ES-L321D",
+      "ES-L342D",
+      "ES-LT4C",
+      "ES-CST2S",
+      "ES-CST8S",
+      "ES-L321W",
+      "ES-L342W",
+      "ES-LT4P",
+      "ES-CST2T",
+      "ES-CST8T",
+      "ES-L322D",
+      "ES-LC20",
+      "ES-LT4Q"
+    ],
+    "outer": [],
+    "inner": [
+      "ES9068"
+    ],
+    "blade_set": [
+      "ES9013"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      42.7126,
+      40.97799999999995,
+      552.7826666666666,
+      786.70615
+    ],
+    "image_rel": "row-images/p2-t40-r9.png",
+    "notes": []
+  },
+  {
+    "row_id": "p2-t40-r0",
+    "page": 2,
+    "series": "ラムダッシュ 3枚刃",
+    "devices": [
+      "ES-LT20",
+      "ES-MT22",
+      "ES-ST6N",
+      "ES-ST8Q",
+      "ES-ST29",
+      "ES-LT22",
+      "ES-ST2N",
+      "ES-ST6P",
+      "ES-ST8R",
+      "ES-ST37",
+      "ES-LT30",
+      "ES-ST2P",
+      "ES-ST6Q",
+      "ES-ST8S",
+      "ES-ST39",
+      "ES-LT50",
+      "ES-ST2PKT",
+      "ES-ST6R",
+      "ES-ST8T",
+      "ES-TSTFN",
+      "ES-LT52",
+      "ES-ST2Q",
+      "ES-ST6S",
+      "ES-ST21",
+      "ES-LT70",
+      "ES-ST2R",
+      "ES-ST6T",
+      "ES-ST23",
+      "ES-LT72",
+      "ES-ST2S",
+      "ES-ST8N",
+      "ES-ST25",
+      "ES-MT21",
+      "ES-ST2T",
+      "ES-ST8P",
+      "ES-ST27"
+    ],
+    "outer": [
+      "ES9087"
+    ],
+    "inner": [
+      "ES9068"
+    ],
+    "blade_set": [
+      "ES9013"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      637.9069999999998,
+      40.97799999999995,
+      1148.060125,
+      143.43679999999998
+    ],
+    "image_rel": "row-images/p2-t40-r0.png",
+    "notes": []
+  },
+  {
+    "row_id": "p2-t174-r0",
+    "page": 2,
+    "series": "メンズシェーバー 3枚刃",
+    "devices": [
+      "ES-ERT26E2",
+      "ES-RL34",
+      "ES-RT4N",
+      "ES-RT36",
+      "ES-SL41",
+      "ES-ERT28",
+      "ES-RT1A",
+      "ES-RT17",
+      "ES-RT39",
+      "ES-RL13",
+      "ES-RT1AU",
+      "ES-RT19",
+      "ES-RT46",
+      "ES-RL15",
+      "ES-RT2N",
+      "ES-RT26",
+      "ES-RT48",
+      "ES-RL32",
+      "ES-RT4AU",
+      "ES-RT28",
+      "ES-SL21"
+    ],
+    "outer": [
+      "ES9087"
+    ],
+    "inner": [
+      "ES9068"
+    ],
+    "blade_set": [
+      "ES9013"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      637.9069999999998,
+      174.96743999999995,
+      1148.060125,
+      495.07788
+    ],
+    "image_rel": "row-images/p2-t174-r0.png",
+    "notes": []
+  },
+  {
+    "row_id": "p2-t174-r1",
+    "page": 2,
+    "series": "",
+    "devices": [
+      "ES-RT20",
+      "ES-RT30",
+      "ES-RT60"
+    ],
+    "outer": [
+      "ES9085"
+    ],
+    "inner": [
+      "ES9064"
+    ],
+    "blade_set": [
+      "ES9012"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      637.9069999999998,
+      174.96743999999995,
+      1148.060125,
+      495.07788
+    ],
+    "image_rel": "row-images/p2-t174-r1.png",
+    "notes": []
+  },
+  {
+    "row_id": "p2-t174-r2",
+    "page": 2,
+    "series": "メンズシェーバー 2枚刃",
+    "devices": [
+      "ES-RW30"
+    ],
+    "outer": [
+      "ES9859"
+    ],
+    "inner": [
+      "ES9852"
+    ],
+    "blade_set": [],
+    "is_integrated_set": false,
+    "bbox": [
+      637.9069999999998,
+      174.96743999999995,
+      1148.060125,
+      495.07788
+    ],
+    "image_rel": "row-images/p2-t174-r2.png",
+    "notes": []
+  },
+  {
+    "row_id": "p2-t174-r3",
+    "page": 2,
+    "series": "",
+    "devices": [
+      "ES-RP30"
+    ],
+    "outer": [
+      "ES9863"
+    ],
+    "inner": [
+      "ES9064"
+    ],
+    "blade_set": [],
+    "is_integrated_set": false,
+    "bbox": [
+      637.9069999999998,
+      174.96743999999995,
+      1148.060125,
+      495.07788
+    ],
+    "image_rel": "row-images/p2-t174-r3.png",
+    "notes": []
+  },
+  {
+    "row_id": "p2-t174-r4",
+    "page": 2,
+    "series": "メンズシェーバー 1枚刃",
+    "devices": [
+      "ES-RQ40",
+      "ES-RS10",
+      "ES-SA60"
+    ],
+    "outer": [
+      "ES9943"
+    ],
+    "inner": [
+      "ES9942"
+    ],
+    "blade_set": [],
+    "is_integrated_set": false,
+    "bbox": [
+      637.9069999999998,
+      174.96743999999995,
+      1148.060125,
+      495.07788
+    ],
+    "image_rel": "row-images/p2-t174-r4.png",
+    "notes": []
+  },
+  {
+    "row_id": "p2-t174-r5",
+    "page": 2,
+    "series": "ラムダッシュ 3枚刃",
+    "devices": [
+      "ES-LC60"
+    ],
+    "outer": [
+      "ES9065"
+    ],
+    "inner": [
+      "ES9068"
+    ],
+    "blade_set": [
+      "ES9011"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      637.9069999999998,
+      174.96743999999995,
+      1148.060125,
+      495.07788
+    ],
+    "image_rel": "row-images/p2-t174-r5.png",
+    "notes": []
+  },
+  {
+    "row_id": "p2-t526-r0",
+    "page": 2,
+    "series": "ラムダッシュ 4枚刃",
+    "devices": [
+      "ES8251",
+      "ES8255",
+      "ES8258"
+    ],
+    "outer": [
+      "ES9161"
+    ],
+    "inner": [
+      "ES9068"
+    ],
+    "blade_set": [
+      "ES9020"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      637.9069999999998,
+      526.5908,
+      1148.060125,
+      786.70615
+    ],
+    "image_rel": "row-images/p2-t526-r0.png",
+    "notes": []
+  },
+  {
+    "row_id": "p2-t526-r1",
+    "page": 2,
+    "series": "",
+    "devices": [
+      "ES8259"
+    ],
+    "outer": [
+      "ES9163"
+    ],
+    "inner": [
+      "ES9068"
+    ],
+    "blade_set": [
+      "ES9021"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      637.9069999999998,
+      526.5908,
+      1148.060125,
+      786.70615
+    ],
+    "image_rel": "row-images/p2-t526-r1.png",
+    "notes": []
+  },
+  {
+    "row_id": "p2-t526-r2",
+    "page": 2,
+    "series": "ラムダッシュ 3枚刃",
+    "devices": [
+      "ES8092",
+      "ES8154",
+      "ES8973",
+      "ES8093",
+      "ES8155",
+      "ES8990",
+      "ES8153",
+      "ES8156",
+      "ES8991"
+    ],
+    "outer": [
+      "ES9063"
+    ],
+    "inner": [
+      "ES9064"
+    ],
+    "blade_set": [
+      "ES9006"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      637.9069999999998,
+      526.5908,
+      1148.060125,
+      786.70615
+    ],
+    "image_rel": "row-images/p2-t526-r2.png",
+    "notes": []
+  },
+  {
+    "row_id": "p2-t526-r3",
+    "page": 2,
+    "series": "",
+    "devices": [
+      "ES8111",
+      "ES8115P",
+      "ES8954",
+      "ES8111P",
+      "ES8119",
+      "ES8954P",
+      "ES8115",
+      "ES8119P"
+    ],
+    "outer": [
+      "ES9087"
+    ],
+    "inner": [
+      "ES9068"
+    ],
+    "blade_set": [
+      "ES9013"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      637.9069999999998,
+      526.5908,
+      1148.060125,
+      786.70615
+    ],
+    "image_rel": "row-images/p2-t526-r3.png",
+    "notes": []
+  },
+  {
+    "row_id": "p2-t526-r4",
+    "page": 2,
+    "series": "",
+    "devices": [
+      "ES8171",
+      "ES8191",
+      "ES8801",
+      "ES8993",
+      "ES8175",
+      "ES8195",
+      "ES8801P",
+      "ES8176",
+      "ES8196",
+      "ES8992"
+    ],
+    "outer": [
+      "ES9065"
+    ],
+    "inner": [
+      "ES9068"
+    ],
+    "blade_set": [
+      "ES9011"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      637.9069999999998,
+      526.5908,
+      1148.060125,
+      786.70615
+    ],
+    "image_rel": "row-images/p2-t526-r4.png",
+    "notes": []
+  },
+  {
+    "row_id": "p3-t40-r0",
+    "page": 3,
+    "series": "ラムダッシュ 3枚刃",
+    "devices": [
+      "ES8232",
+      "ES8238",
+      "ES8232P",
+      "ES8238P",
+      "ES8237"
+    ],
+    "outer": [
+      "ES9067"
+    ],
+    "inner": [
+      "ES9068"
+    ],
+    "blade_set": [
+      "ES9014"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      42.59642857142857,
+      40.97799999999995,
+      552.7805,
+      239.39487999999997
+    ],
+    "image_rel": "row-images/p3-t40-r0.png",
+    "notes": []
+  },
+  {
+    "row_id": "p3-t40-r1",
+    "page": 3,
+    "series": "リニアスムーサー3Dリニアスムーサー",
+    "devices": [
+      "ES8001",
+      "ES8003"
+    ],
+    "outer": [
+      "ES9081"
+    ],
+    "inner": [],
+    "blade_set": [],
+    "is_integrated_set": false,
+    "bbox": [
+      42.59642857142857,
+      40.97799999999995,
+      552.7805,
+      239.39487999999997
+    ],
+    "image_rel": "row-images/p3-t40-r1.png",
+    "notes": []
+  },
+  {
+    "row_id": "p3-t40-r2",
+    "page": 3,
+    "series": "",
+    "devices": [
+      "ES8045",
+      "ES8086",
+      "ES8815P",
+      "ES8961",
+      "ES8046",
+      "ES8088",
+      "ES8952",
+      "ES8085",
+      "ES8815",
+      "ES8953"
+    ],
+    "outer": [
+      "ES9085"
+    ],
+    "inner": [
+      "ES9064"
+    ],
+    "blade_set": [
+      "ES9012"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      42.59642857142857,
+      40.97799999999995,
+      552.7805,
+      239.39487999999997
+    ],
+    "image_rel": "row-images/p3-t40-r2.png",
+    "notes": []
+  },
+  {
+    "row_id": "p3-t40-r0",
+    "page": 3,
+    "series": "ツインエクストラベル",
+    "devices": [
+      "ES805"
+    ],
+    "outer": [
+      "ES9857"
+    ],
+    "inner": [
+      "ES9852"
+    ],
+    "blade_set": [],
+    "is_integrated_set": false,
+    "bbox": [
+      637.8708571428571,
+      40.97799999999995,
+      1148.0580714285716,
+      127.99697999999997
+    ],
+    "image_rel": "row-images/p3-t40-r0.png",
+    "notes": []
+  },
+  {
+    "row_id": "p3-t136-r0",
+    "page": 3,
+    "series": "ツインエクスツイントラベルツインダム",
+    "devices": [
+      "ES721",
+      "ES727",
+      "ES732",
+      "ES754",
+      "ES722",
+      "ES729",
+      "ES733",
+      "ES755",
+      "ES725",
+      "ES731",
+      "ES734"
+    ],
+    "outer": [
+      "ES9859"
+    ],
+    "inner": [
+      "ES9852"
+    ],
+    "blade_set": [],
+    "is_integrated_set": false,
+    "bbox": [
+      637.8708571428571,
+      136.15300000000002,
+      1148.0580714285716,
+      221.85942999999997
+    ],
+    "image_rel": "row-images/p3-t136-r0.png",
+    "notes": []
+  },
+  {
+    "row_id": "p3-t231-r0",
+    "page": 3,
+    "series": "カードシェーバー",
+    "devices": [
+      "ES511",
+      "ES514",
+      "ES517",
+      "ES512",
+      "ES515",
+      "ES518",
+      "ES513",
+      "ES516",
+      "ES519"
+    ],
+    "outer": [
+      "ES9933"
+    ],
+    "inner": [
+      "ES9932"
+    ],
+    "blade_set": [],
+    "is_integrated_set": false,
+    "bbox": [
+      637.8708571428571,
+      231.47399999999993,
+      1148.0580714285716,
+      318.49280000000005
+    ],
+    "image_rel": "row-images/p3-t231-r0.png",
+    "notes": []
+  },
+  {
+    "row_id": "p3-t254-r0",
+    "page": 3,
+    "series": "システムスムーサー",
+    "devices": [
+      "ES7043",
+      "ES7110P",
+      "ES7115P",
+      "ES7961",
+      "ES7045",
+      "ES7111",
+      "ES7911",
+      "ES7046",
+      "ES7111P",
+      "ES7912",
+      "ES7110",
+      "ES7115",
+      "ES7912P"
+    ],
+    "outer": [
+      "ES9085"
+    ],
+    "inner": [
+      "ES9064"
+    ],
+    "blade_set": [
+      "ES9012"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      42.59642857142857,
+      254.5077846153845,
+      552.7805,
+      335.9515
+    ],
+    "image_rel": "row-images/p3-t254-r0.png",
+    "notes": []
+  },
+  {
+    "row_id": "p3-t327-r0",
+    "page": 3,
+    "series": "メンズシェーバー 1枚刃",
+    "devices": [
+      "ES331",
+      "ES336",
+      "ES364",
+      "ES385",
+      "ES332",
+      "ES337",
+      "ES365",
+      "ES386",
+      "ES333",
+      "ES338",
+      "ES367",
+      "ES388",
+      "ES334",
+      "ES339",
+      "ES382",
+      "ES335",
+      "ES353",
+      "ES383"
+    ],
+    "outer": [
+      "ES9943"
+    ],
+    "inner": [
+      "ES9942"
+    ],
+    "blade_set": [],
+    "is_integrated_set": false,
+    "bbox": [
+      637.8708571428571,
+      327.04600000000005,
+      1148.0580714285716,
+      470.98873999999995
+    ],
+    "image_rel": "row-images/p3-t327-r0.png",
+    "notes": []
+  },
+  {
+    "row_id": "p3-t327-r1",
+    "page": 3,
+    "series": "",
+    "devices": [
+      "ES380",
+      "ES381"
+    ],
+    "outer": [
+      "ES9943"
+    ],
+    "inner": [],
+    "blade_set": [],
+    "is_integrated_set": false,
+    "bbox": [
+      637.8708571428571,
+      327.04600000000005,
+      1148.0580714285716,
+      470.98873999999995
+    ],
+    "image_rel": "row-images/p3-t327-r1.png",
+    "notes": []
+  },
+  {
+    "row_id": "p3-t342-r0",
+    "page": 3,
+    "series": "システムスムーサーライト",
+    "devices": [
+      "ES6013",
+      "ES6015P",
+      "ES6013P",
+      "ES6015"
+    ],
+    "outer": [
+      "ES9085"
+    ],
+    "inner": [
+      "ES9064"
+    ],
+    "blade_set": [
+      "ES9012"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      42.59642857142857,
+      342.37899999999996,
+      552.7805,
+      426.56293999999997
+    ],
+    "image_rel": "row-images/p3-t342-r0.png",
+    "notes": []
+  },
+  {
+    "row_id": "p3-t433-r0",
+    "page": 3,
+    "series": "ツインエクスマイルドツイン",
+    "devices": [
+      "ES4001",
+      "ES4035",
+      "ES4815P",
+      "ES4910P",
+      "ES4025",
+      "ES4035P",
+      "ES4820",
+      "ES4950",
+      "ES4033",
+      "ES4501",
+      "ES4820P",
+      "ES4951",
+      "ES4033P",
+      "ES4815",
+      "ES4910",
+      "ES4951P"
+    ],
+    "outer": [
+      "ES9857"
+    ],
+    "inner": [
+      "ES9852"
+    ],
+    "blade_set": [],
+    "is_integrated_set": false,
+    "bbox": [
+      42.59642857142857,
+      433.34799999999996,
+      552.7805,
+      566.6076800000001
+    ],
+    "image_rel": "row-images/p3-t433-r0.png",
+    "notes": []
+  },
+  {
+    "row_id": "p3-t433-r1",
+    "page": 3,
+    "series": "ツインエクスコンパクト",
+    "devices": [
+      "ES4853",
+      "ES4853P"
+    ],
+    "outer": [
+      "ES9859"
+    ],
+    "inner": [
+      "ES9852"
+    ],
+    "blade_set": [],
+    "is_integrated_set": false,
+    "bbox": [
+      42.59642857142857,
+      433.34799999999996,
+      552.7805,
+      566.6076800000001
+    ],
+    "image_rel": "row-images/p3-t433-r1.png",
+    "notes": []
+  },
+  {
+    "row_id": "p3-t479-r0",
+    "page": 3,
+    "series": "システムスムーサー",
+    "devices": [
+      "EX7043"
+    ],
+    "outer": [
+      "ES9085"
+    ],
+    "inner": [
+      "ES9064"
+    ],
+    "blade_set": [
+      "ES9012"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      637.8708571428571,
+      479.542,
+      1148.0580714285716,
+      566.6076800000001
+    ],
+    "image_rel": "row-images/p3-t479-r0.png",
+    "notes": []
+  },
+  {
+    "row_id": "p3-t573-r0",
+    "page": 3,
+    "series": "スーパーレザー",
+    "devices": [
+      "ES3001",
+      "ES3830",
+      "ES3850",
+      "ES3050",
+      "ES3832",
+      "ES3920DE",
+      "ES3701",
+      "ES3832P"
+    ],
+    "outer": [
+      "ES9943"
+    ],
+    "inner": [
+      "ES9942"
+    ],
+    "blade_set": [],
+    "is_integrated_set": false,
+    "bbox": [
+      42.59642857142857,
+      573.134,
+      552.7805,
+      651.64942
+    ],
+    "image_rel": "row-images/p3-t573-r0.png",
+    "notes": []
+  },
+  {
+    "row_id": "p3-t576-r0",
+    "page": 3,
+    "series": "スピンネット",
+    "devices": [
+      "ES500",
+      "ES602",
+      "ES655",
+      "ES692",
+      "ES501",
+      "ES603",
+      "ES669",
+      "ES693",
+      "ES503",
+      "ES605",
+      "ES670",
+      "ES694",
+      "ES504",
+      "ES606",
+      "ES671",
+      "ES695",
+      "ES505",
+      "ES607",
+      "ES673",
+      "ES696",
+      "ES521",
+      "ES611",
+      "ES674",
+      "ES697",
+      "ES522",
+      "ES612",
+      "ES675",
+      "ES699",
+      "ES551",
+      "ES620",
+      "ES676",
+      "ES810",
+      "ES552",
+      "ES626",
+      "ES677",
+      "ES6500",
+      "ES553",
+      "ES627",
+      "ES678",
+      "ES6500P",
+      "ES561",
+      "ES630",
+      "ES679",
+      "ES6510",
+      "ES565",
+      "ES631",
+      "ES683",
+      "ES6510P",
+      "ES567",
+      "ES635",
+      "ES685",
+      "ES6801",
+      "ES568",
+      "ES641",
+      "ES686",
+      "ES6801P",
+      "ES569",
+      "ES643",
+      "ES688",
+      "ES-KS30",
+      "ES570",
+      "ES651",
+      "ES689",
+      "ES575",
+      "ES652",
+      "ES690",
+      "ES601",
+      "ES653",
+      "ES691"
+    ],
+    "outer": [],
+    "inner": [],
+    "blade_set": [
+      "ES9392"
+    ],
+    "is_integrated_set": false,
+    "bbox": [
+      637.8708571428571,
+      576.269,
+      1148.0580714285716,
+      783.9407083333334
+    ],
+    "image_rel": "row-images/p3-t576-r0.png",
+    "notes": []
+  },
+  {
+    "row_id": "p3-t658-r0",
+    "page": 3,
+    "series": "スーパーレザー",
+    "devices": [
+      "ES800",
+      "ES855",
+      "ES885",
+      "ES820",
+      "ES860",
+      "ES895",
+      "ES826",
+      "ES870"
+    ],
+    "outer": [
+      "ES9943"
+    ],
+    "inner": [],
+    "blade_set": [],
+    "is_integrated_set": false,
+    "bbox": [
+      42.59642857142857,
+      658.077,
+      552.7805,
+      783.9407083333334
+    ],
+    "image_rel": "row-images/p3-t658-r0.png",
+    "notes": []
+  },
+  {
+    "row_id": "p3-t658-r1",
+    "page": 3,
+    "series": "",
+    "devices": [
+      "ES802",
+      "ES818",
+      "ES845",
+      "ES894",
+      "ES803",
+      "ES841",
+      "ES875",
+      "ES815",
+      "ES843",
+      "ES893"
+    ],
+    "outer": [
+      "ES9943"
+    ],
+    "inner": [
+      "ES9942"
+    ],
+    "blade_set": [],
+    "is_integrated_set": false,
+    "bbox": [
+      42.59642857142857,
+      658.077,
+      552.7805,
+      783.9407083333334
+    ],
+    "image_rel": "row-images/p3-t658-r1.png",
+    "notes": []
+  }
+]

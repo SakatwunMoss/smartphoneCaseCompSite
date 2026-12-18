@@ -1,4 +1,1 @@
-category_slug,brand,model_number,name,release_year,image_url,official_url,description
-shaver,Panasonic,ES-LV9N,パナソニック ラムダッシュ 6枚刃 ES-LV9N,2021,,https://example.com/dummy-official/es-lv9n,【サンプル】動作確認用ダミーデータ
-shaver,Braun,Series9-9395cc,ブラウン シリーズ9 9395cc,2020,,https://example.com/dummy-official/series9-9395cc,【サンプル】動作確認用ダミーデータ
-toothbrush,Panasonic,EW-DL23,パナソニック ドルツ EW-DL23,2022,,https://example.com/dummy-official/ew-dl23,【サンプル】動作確認用ダミーデータ
+category_slug,brand,model_number,name,release_year,image_url,official_url,description,is_new_model

@@ -40,6 +40,8 @@ export type Device = {
   image_url: string | null;
   official_url: string | null;
   description: string | null;
+  /** メーカー資料で新商品と表記されたもの */
+  is_new_model: boolean;
   created_at: string;
   updated_at: string;
 };
@@ -64,6 +66,12 @@ export type Part = {
   authenticity: PartAuthenticity;
   replacement_interval_text: string | null;
   replacement_interval_months: number | null;
+  /** メーカー希望小売価格（税込）。オープン価格は null */
+  list_price: number | null;
+  /** 生産終了品（在庫限り） */
+  is_discontinued: boolean;
+  /** メーカーが互換性ありとしているグループ名 */
+  interchange_group: string | null;
   official_url: string | null;
   image_url: string | null;
   created_at: string;
@@ -78,6 +86,8 @@ export type DevicePart = {
   /** メーカー公式の適合出典 URL（必須） */
   source_url: string;
   verified: boolean;
+  /** 適合を人間が確認した日時（画面の確認日はこちら） */
+  verified_at: string | null;
   note: string | null;
   sort_order: number;
   created_at: string;

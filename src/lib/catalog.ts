@@ -49,12 +49,15 @@ export type CatalogDevicePart = {
   authenticity: PartAuthenticity;
   replacement_interval_text: string | null;
   replacement_interval_months: number | null;
+  list_price: number | null;
+  is_discontinued: boolean;
+  interchange_group: string | null;
   official_url: string | null;
   image_url: string | null;
   role: DevicePartRole;
   source_url: string;
   verified: boolean;
-  /** device_parts.updated_at（スキーマに verified_at が無いため） */
+  /** device_parts.verified_at */
   verified_at: string | null;
   note: string | null;
   sort_order: number;
@@ -73,6 +76,7 @@ export type CatalogDevice = {
   image_url: string | null;
   official_url: string | null;
   description: string | null;
+  is_new_model: boolean;
   created_at: string;
   updated_at: string;
   category: Pick<Category, "id" | "slug" | "name"> | null;
@@ -87,6 +91,7 @@ export type CatalogPartDevice = {
   model_number: string;
   name: string;
   category_id: string;
+  is_new_model: boolean;
   role: DevicePartRole;
   source_url: string;
   verified: boolean;
@@ -107,6 +112,9 @@ export type CatalogPart = {
   authenticity: PartAuthenticity;
   replacement_interval_text: string | null;
   replacement_interval_months: number | null;
+  list_price: number | null;
+  is_discontinued: boolean;
+  interchange_group: string | null;
   official_url: string | null;
   image_url: string | null;
   created_at: string;
@@ -114,6 +122,14 @@ export type CatalogPart = {
   category: Pick<Category, "id" | "slug" | "name"> | null;
   devices: CatalogPartDevice[];
   offers: CatalogOffer[];
+};
+
+export type MonthlyCostBasis = "offer" | "list_price";
+
+export type MonthlyCost = {
+  amount: number;
+  basis: MonthlyCostBasis;
+  unitPrice: number;
 };
 
 export type Catalog = {
@@ -254,13 +270,14 @@ export function getLowestOfferPrice(
 }
 
 /**
- * 1か月あたりコスト = 最安価格 ÷ replacement_interval_months。
- * どちらか欠ける場合は null。
+ * 1か月あたりコスト = 単価 ÷ replacement_interval_months。
+ * 単価は最安オファーがあればそれ、なければ list_price（希望小売価格ベース）。
  */
 export function getMonthlyCost(
   offers: Pick<PartOffer, "price">[],
   replacementIntervalMonths: number | null | undefined,
-): number | null {
+  listPrice?: number | null,
+): MonthlyCost | null {
   if (
     replacementIntervalMonths == null ||
     replacementIntervalMonths <= 0
@@ -268,8 +285,35 @@ export function getMonthlyCost(
     return null;
   }
   const lowest = getLowestOfferPrice(offers);
-  if (lowest == null) return null;
-  return lowest / replacementIntervalMonths;
+  if (lowest != null) {
+    return {
+      amount: lowest / replacementIntervalMonths,
+      basis: "offer",
+      unitPrice: lowest,
+    };
+  }
+  if (listPrice != null && listPrice > 0) {
+    return {
+      amount: listPrice / replacementIntervalMonths,
+      basis: "list_price",
+      unitPrice: listPrice,
+    };
+  }
+  return null;
+}
+
+/** 同じ interchange_group の他品番（自分自身は除く） */
+export function getInterchangeableParts(part: CatalogPart): CatalogPart[] {
+  const group = part.interchange_group?.trim();
+  if (!group) return [];
+  return catalog.parts
+    .filter(
+      (p) =>
+        p.id !== part.id &&
+        p.interchange_group?.trim() === group &&
+        p.brand === part.brand,
+    )
+    .sort((a, b) => a.part_number.localeCompare(b.part_number, "ja"));
 }
 
 type RankedId = { id: string; match: SearchMatchKind };

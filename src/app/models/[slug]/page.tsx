@@ -80,10 +80,8 @@ function PartCard({ part }: { part: CatalogDevicePart }) {
   const monthly = getMonthlyCost(
     part.offers,
     part.replacement_interval_months,
+    part.list_price,
   );
-  const lowest = part.offers.length
-    ? Math.min(...part.offers.map((o) => o.price))
-    : null;
 
   return (
     <article className="rounded-xl border border-gray-200 bg-white p-5">
@@ -100,6 +98,11 @@ function PartCard({ part }: { part: CatalogDevicePart }) {
           <p className="mt-1 text-sm text-gray-500">
             品番: {part.part_number}
           </p>
+          {part.is_discontinued ? (
+            <p className="mt-2 inline-block rounded border border-amber-300 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-900">
+              生産終了・在庫限り
+            </p>
+          ) : null}
         </div>
         {part.image_url ? (
           <div className="w-full max-w-[140px] shrink-0 sm:w-28">
@@ -120,17 +123,24 @@ function PartCard({ part }: { part: CatalogDevicePart }) {
             <dd className="text-gray-800">{part.replacement_interval_text}</dd>
           </div>
         ) : null}
+        {part.list_price != null ? (
+          <div>
+            <dt className="text-gray-400">希望小売価格（税込）</dt>
+            <dd className="text-gray-800">{formatYen(part.list_price)}</dd>
+          </div>
+        ) : null}
         {monthly != null ? (
           <div>
             <dt className="text-gray-400">1か月あたりコスト</dt>
             <dd className="font-medium text-gray-900">
-              {formatMonthlyCost(monthly)}
-              {lowest != null ? (
-                <span className="ml-2 text-xs font-normal text-gray-500">
-                  （最安 {formatYen(lowest)} ÷{" "}
-                  {part.replacement_interval_months}か月）
-                </span>
-              ) : null}
+              {formatMonthlyCost(monthly.amount)}
+              <span className="ml-2 text-xs font-normal text-gray-500">
+                （
+                {monthly.basis === "list_price"
+                  ? "希望小売価格ベース"
+                  : `最安 ${formatYen(monthly.unitPrice)}`}{" "}
+                ÷ {part.replacement_interval_months}か月）
+              </span>
             </dd>
           </div>
         ) : null}
@@ -196,6 +206,11 @@ export default async function ModelPage({ params }: PageProps) {
             {device.brand} · 型番 {device.model_number}
             {device.release_year ? ` · ${device.release_year}年` : null}
           </p>
+          {device.is_new_model ? (
+            <p className="mt-3 inline-block rounded border border-sky-300 bg-sky-50 px-2.5 py-1 text-xs font-medium text-sky-900">
+              新商品
+            </p>
+          ) : null}
           {device.description ? (
             <p className="mt-4 text-sm leading-relaxed text-gray-600">
               {device.description}
