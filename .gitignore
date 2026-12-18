@@ -24,8 +24,13 @@
 .DS_Store
 *.pem
 
-# Manufacturer source PDFs (do not commit; keep local under data/sources/)
+# Manufacturer source PDFs / local pastes (do not commit; keep under data/sources/)
 data/sources/**/*.pdf
+data/sources/**/*.tiff
+data/sources/**/*.tif
+data/sources/**/*.png
+data/sources/**/*.jpg
+data/sources/**/*.jpeg
 
 # debug
 npm-debug.log*
