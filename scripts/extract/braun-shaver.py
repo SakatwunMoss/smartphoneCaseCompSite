@@ -147,9 +147,66 @@ SECTION_SLUG = {
     "Series 6": "s6",
     "Series 5": "s5",
     "Series 3": "s3",
+    "シリーズ9": "s9",
+    "シリーズ8": "s8",
+    "シリーズ7": "s7",
+    "シリーズ6": "s6",
+    "シリーズ5": "s5",
+    "シリーズ3": "s3",
     "その他シリーズ": "other",
     "コンビパック": "combo",
+    "BS型番の旧モデル": "bs-legacy",
+    "NEVO": "nevo",
+    "BRAUN mini": "braun-mini",
+    "Body & Face Groomer PRO X": "body-face-groomer-pro-x",
 }
+
+# PDF セクション名 → devices.series（空文字は null）
+SERIES_CANONICAL = {
+    "Series 9": "シリーズ9",
+    "Series 8": "シリーズ8",
+    "Series 7": "シリーズ7",
+    "Series 6": "シリーズ6",
+    "Series 5": "シリーズ5",
+    "Series 3": "シリーズ3",
+    "NEVO": "NEVO",
+}
+
+
+def resolve_device_series(section: str, model: str) -> str:
+    """PDF セクションと型番から devices.series を決める。見出しなしは空文字。"""
+    section = (section or "").strip()
+    model_u = to_ascii(model).upper().replace(" ", "")
+
+    if section in SERIES_CANONICAL:
+        return SERIES_CANONICAL[section]
+
+    # コンビパック表の BS 旧モデルのみ。同セクションに紛れた非 BS は見出しなし扱い
+    if section == "コンビパック":
+        if model_u.startswith("BS"):
+            return "BS型番の旧モデル"
+        section = "その他シリーズ"
+
+    if section == "その他シリーズ" or section == "page1早見表" or not section:
+        if re.match(r"^M-?\d", model_u):
+            return "BRAUN mini"
+        if model_u.startswith("XT"):
+            return "Body & Face Groomer PRO X"
+        if model_u.startswith("BS"):
+            return "BS型番の旧モデル"
+        # CT / Z / cruZer / SC / WF / MG など見出しなし
+        return ""
+
+    # 既に正規化済みの日本語名など
+    if section.startswith("シリーズ") or section in {
+        "NEVO",
+        "BRAUN mini",
+        "Body & Face Groomer PRO X",
+        "BS型番の旧モデル",
+    }:
+        return section
+
+    return ""
 
 
 # ---------------------------------------------------------------------------
@@ -583,12 +640,23 @@ def set_part_jan(state: ExtractState, pn: str, jan: str | None, where: str) -> N
 
 
 def device_display_name(series: str, model: str) -> str:
-    m = re.match(r"Series (\d+)", series or "")
-    if m:
-        return f"ブラウン シリーズ{m.group(1)} {model}"
-    if series == "NEVO":
-        return f"ブラウン NEVO {model}"
+    series = (series or "").strip()
+    if series:
+        return f"ブラウン {series} {model}"
     return f"ブラウン {model}"
+
+
+def _series_rank(series: str) -> int:
+    """大きいほど優先（シリーズN > 固有名 > BS旧モデル > 空）。"""
+    if re.match(r"^シリーズ\d+$", series or ""):
+        return 40
+    if series in {"NEVO", "BRAUN mini", "Body & Face Groomer PRO X"}:
+        return 30
+    if series == "BS型番の旧モデル":
+        return 10
+    if series:
+        return 20
+    return 0
 
 
 def add_device(
@@ -600,6 +668,7 @@ def add_device(
     *,
     has_variants: bool = False,
 ) -> None:
+    series = resolve_device_series(series, model)
     if model not in state.devices:
         state.devices[model] = {
             "name": device_display_name(series, model),
@@ -610,9 +679,8 @@ def add_device(
     else:
         if has_variants:
             state.devices[model]["has_variants"] = True
-        # シリーズ名はより具体的なものを優先（page1早見表より Series N）
-        prev = state.devices[model].get("series") or ""
-        if series.startswith("Series") and not prev.startswith("Series"):
+        prev = (state.devices[model].get("series") or "").strip()
+        if _series_rank(series) > _series_rank(prev):
             state.devices[model]["series"] = series
             state.devices[model]["name"] = device_display_name(series, model)
     ctx.device_bases.setdefault(model, set()).add(base)
@@ -1034,21 +1102,22 @@ def split_csv_list(text: str) -> list[str]:
 
 
 def series_for_page1_part(pn: str) -> str:
+    """page1 早見表カード → devices.series（正規化後の表示名）。"""
     if pn.startswith("NEVO"):
         return "NEVO"
     if pn.startswith("XT"):
-        return "その他シリーズ"
+        return "Body & Face Groomer PRO X"
     mapping = {
-        "F/C96M": "Series 9",
-        "F/C83M": "Series 8",
-        "F/C75S": "Series 7",
-        "F/C64B": "Series 6",
-        "F/C55B": "Series 5",
-        "F/C32B-6": "Series 3",
-        "F/C21B": "Series 3",
-        "F/C26B": "その他シリーズ",
+        "F/C96M": "シリーズ9",
+        "F/C83M": "シリーズ8",
+        "F/C75S": "シリーズ7",
+        "F/C64B": "シリーズ6",
+        "F/C55B": "シリーズ5",
+        "F/C32B-6": "シリーズ3",
+        "F/C21B": "シリーズ3",
+        "F/C26B": "BRAUN mini",
     }
-    return mapping.get(pn, "page1早見表")
+    return mapping.get(pn, "")
 
 
 def extract_page1_manual(

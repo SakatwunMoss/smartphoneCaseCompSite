@@ -1,120 +1,133 @@
 import type { CatalogDevice } from "@/lib/catalog";
-
-/** シリーズ名の由来 */
-export type SeriesSource = "name" | "model_prefix";
+import { buildBrandSlug } from "@/lib/normalize-model-number";
+import {
+  OTHER_MODELS_LABEL,
+  SERIES_BRAND_ORDER,
+  SERIES_HOME_ORDER,
+  buildSeriesSlug,
+  getSeriesDisplayLabel,
+} from "@/lib/series-labels";
 
 export type BrandSeriesGroup = {
-  /** 表示名 */
+  /** devices.series の生値。null グループは OTHER_MODELS_LABEL */
   label: string;
-  /** アンカー用 ID（URL フラグメント） */
+  /** 画面表示用（series-labels の上書きを反映） */
+  displayLabel: string;
+  /** アンカー用 ID（英数字 slug） */
   id: string;
-  source: SeriesSource;
+  /** series=null の「その他のモデル」か */
+  isOther: boolean;
   devices: CatalogDevice[];
 };
 
-const BRAND_NAME_PREFIXES: Record<string, string[]> = {
-  Braun: ["ブラウン", "Braun", "BRAUN"],
-  Panasonic: ["パナソニック", "Panasonic", "PANASONIC"],
+export type HomeSeriesChip = {
+  label: string;
+  id: string;
+  deviceCount: number;
 };
 
-/**
- * devices.name からシリーズ名を抽出する。
- * 取れない場合は型番の先頭英字部分（例: BS / ES-LV）でグループ化する。
- */
-export function resolveDeviceSeries(
-  device: CatalogDevice,
-): { label: string; source: SeriesSource } {
-  let rest = device.name.trim();
-  const prefixes = BRAND_NAME_PREFIXES[device.brand] ?? [device.brand];
-  for (const prefix of prefixes) {
-    if (rest.toLocaleLowerCase("en-US").startsWith(prefix.toLocaleLowerCase("en-US"))) {
-      rest = rest.slice(prefix.length).trim();
-      break;
-    }
-  }
+export type HomeBrandSeries = {
+  brand: string;
+  brandSlug: string;
+  series: HomeSeriesChip[];
+  /** ホーム掲載以外のシリーズがあるか */
+  hasMore: boolean;
+};
 
-  const modelNumber = device.model_number.trim();
-  if (rest === modelNumber) {
-    rest = "";
-  } else if (rest.endsWith(modelNumber)) {
-    rest = rest.slice(0, -modelNumber.length).trim();
-  }
-
-  if (rest) {
-    return { label: rest, source: "name" };
-  }
-
-  const model = modelNumber.normalize("NFKC");
-  const letterPrefix = model.match(/^([A-Za-z]+(?:-[A-Za-z]+)?)/);
-  if (letterPrefix) {
-    return { label: letterPrefix[1], source: "model_prefix" };
-  }
-
-  return { label: "その他", source: "model_prefix" };
-}
-
-/** アンカー用の安定 ID */
+/** アンカー用の安定 ID（例: series-9, series-lamdash-5） */
 export function buildSeriesAnchorId(label: string): string {
-  const slug = label
-    .normalize("NFKC")
-    .toLocaleLowerCase("en-US")
-    .replace(/[\s_・･·]+/g, "-")
-    .replace(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff-]+/g, "")
-    .replace(/-+/g, "-")
-    .replace(/^-|-$/g, "");
-  return `series-${slug || "other"}`;
+  return `series-${buildSeriesSlug(label)}`;
 }
 
-function seriesSortKey(
-  label: string,
-  source: SeriesSource,
-): [number, number, number, string] {
-  if (label === "その他") return [3, 0, 0, label];
-  const seriesMatch = label.match(/^シリーズ\s*(\d+)/i);
-  if (seriesMatch) {
-    return [0, -Number(seriesMatch[1]), 0, label];
-  }
-  // devices.name 由来を型番プレフィックスより先に
-  if (source === "name") return [1, 0, 0, label];
-  return [2, 0, 0, label];
+function deviceSeriesKey(device: CatalogDevice): string | null {
+  const raw = device.series;
+  if (raw == null) return null;
+  const trimmed = raw.trim();
+  return trimmed ? trimmed : null;
 }
 
+/**
+ * devices.series でグループ化する。
+ * null / 空は「その他のモデル」として最後にまとめる。
+ * name 推測や型番プレフィックスは使わない。
+ */
 export function groupDevicesBySeries(
   devices: CatalogDevice[],
 ): BrandSeriesGroup[] {
-  const map = new Map<
-    string,
-    { label: string; source: SeriesSource; devices: CatalogDevice[] }
-  >();
+  const map = new Map<string | null, CatalogDevice[]>();
 
   for (const device of devices) {
-    const { label, source } = resolveDeviceSeries(device);
-    const existing = map.get(label);
-    if (existing) {
-      existing.devices.push(device);
-      // name 由来を優先（同一ラベルで混在しない想定だが保険）
-      if (source === "name") existing.source = "name";
-    } else {
-      map.set(label, { label, source, devices: [device] });
-    }
+    const key = deviceSeriesKey(device);
+    const bucket = map.get(key);
+    if (bucket) bucket.push(device);
+    else map.set(key, [device]);
   }
 
-  const groups: BrandSeriesGroup[] = [...map.values()].map((group) => ({
-    ...group,
-    id: buildSeriesAnchorId(group.label),
-    devices: [...group.devices].sort((a, b) =>
-      a.model_number.localeCompare(b.model_number, "ja"),
-    ),
-  }));
+  const brand = devices[0]?.brand ?? "";
+  const configured = SERIES_BRAND_ORDER[brand] ?? [];
+  const configuredIndex = new Map(configured.map((label, i) => [label, i]));
 
-  groups.sort((a, b) => {
-    const ka = seriesSortKey(a.label, a.source);
-    const kb = seriesSortKey(b.label, b.source);
-    if (ka[0] !== kb[0]) return ka[0] - kb[0];
-    if (ka[1] !== kb[1]) return ka[1] - kb[1];
-    if (ka[2] !== kb[2]) return ka[2] - kb[2];
-    return ka[3].localeCompare(kb[3], "ja");
+  const namedKeys = [...map.keys()].filter((k): k is string => k != null);
+  namedKeys.sort((a, b) => {
+    const ia = configuredIndex.has(a) ? configuredIndex.get(a)! : 1000;
+    const ib = configuredIndex.has(b) ? configuredIndex.get(b)! : 1000;
+    if (ia !== ib) return ia - ib;
+    const ca = map.get(a)?.length ?? 0;
+    const cb = map.get(b)?.length ?? 0;
+    if (ca !== cb) return cb - ca;
+    return a.localeCompare(b, "ja");
   });
 
-  return groups;
+  const orderedKeys: Array<string | null> = [...namedKeys];
+  if (map.has(null)) orderedKeys.push(null);
+
+  return orderedKeys.map((key) => {
+    const list = map.get(key) ?? [];
+    const isOther = key == null;
+    const label = isOther ? OTHER_MODELS_LABEL : key;
+    return {
+      label,
+      displayLabel: isOther
+        ? OTHER_MODELS_LABEL
+        : getSeriesDisplayLabel(brand, label),
+      id: buildSeriesAnchorId(label),
+      isOther,
+      devices: [...list].sort((a, b) =>
+        a.model_number.localeCompare(b.model_number, "ja"),
+      ),
+    };
+  });
+}
+
+/**
+ * ホーム用: SERIES_HOME_ORDER にあるシリーズだけをその順で返す。
+ * series=null は出さない。
+ */
+export function buildHomeBrandSeries(
+  brands: string[],
+  devicesByBrand: (brand: string) => CatalogDevice[],
+): HomeBrandSeries[] {
+  return brands
+    .map((brand) => {
+      const groups = groupDevicesBySeries(devicesByBrand(brand)).filter(
+        (g) => !g.isOther,
+      );
+      const byLabel = new Map(groups.map((g) => [g.label, g]));
+      const homeOrder = SERIES_HOME_ORDER[brand] ?? [];
+      const series = homeOrder
+        .map((label) => byLabel.get(label))
+        .filter((g): g is BrandSeriesGroup => Boolean(g))
+        .map((group) => ({
+          label: group.displayLabel,
+          id: group.id,
+          deviceCount: group.devices.length,
+        }));
+      return {
+        brand,
+        brandSlug: buildBrandSlug(brand),
+        series,
+        hasMore: groups.length > series.length,
+      };
+    })
+    .filter((entry) => entry.series.length > 0);
 }

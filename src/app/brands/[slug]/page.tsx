@@ -62,7 +62,7 @@ export default async function BrandPage({ params }: PageProps) {
 
   const seriesForClient: BrandSeriesListItem[] = seriesGroups.map((group) => ({
     id: group.id,
-    label: group.label,
+    label: group.displayLabel,
     devices: group.devices.map((device) => ({
       id: device.id,
       slug: device.slug,

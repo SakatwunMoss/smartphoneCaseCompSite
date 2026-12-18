@@ -253,6 +253,7 @@ async function main() {
       normalized_model_number: device.normalized_model_number,
       slug: device.slug,
       name: device.name,
+      series: device.series ?? null,
       release_year: device.release_year,
       image_url: device.image_url,
       official_url: device.official_url,

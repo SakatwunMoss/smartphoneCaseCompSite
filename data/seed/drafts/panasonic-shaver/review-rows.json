@@ -38,12 +38,14 @@
     "previous_inner": [],
     "previous_blade_set": [
       "ES9610"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p1-coord-r1",
     "page": 1,
-    "series": "",
+    "series": "ラムダッシュ PRO 6枚刃",
     "devices": [
       "ES-CLS5A",
       "ES-LS5B",
@@ -99,12 +101,14 @@
     "previous_inner": [],
     "previous_blade_set": [
       "ES9600"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p1-coord-r2",
     "page": 1,
-    "series": "ラムダッシュパームインPRO 6枚刃",
+    "series": "ラムダッシュ パームイン PRO 6枚刃",
     "devices": [
       "ES-P650U",
       "ES-P680U",
@@ -138,7 +142,9 @@
     "previous_inner": [],
     "previous_blade_set": [
       "ES-9S62"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p1-coord-r3",
@@ -183,12 +189,14 @@
     "previous_inner": [],
     "previous_blade_set": [
       "ES-9S51"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p1-coord-r4",
     "page": 1,
-    "series": "",
+    "series": "ラムダッシュ PRO 5枚刃",
     "devices": [
       "ES-L550D",
       "ES-L570D",
@@ -234,12 +242,14 @@
     "previous_inner": [],
     "previous_blade_set": [
       "ES9510"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p1-coord-r5",
     "page": 1,
-    "series": "",
+    "series": "ラムダッシュ PRO 5枚刃",
     "devices": [
       "ES-CLV5G",
       "ES-L512W",
@@ -323,12 +333,14 @@
     ],
     "previous_blade_set": [
       "ES9040"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p1-coord-r6",
     "page": 1,
-    "series": "ラムダッシュパームイン 5枚刃",
+    "series": "ラムダッシュ パームイン 5枚刃",
     "devices": [
       "ES-NP5D0U",
       "ES-PV3A",
@@ -380,7 +392,9 @@
     ],
     "previous_blade_set": [
       "ES9040"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p1-coord-r7",
@@ -471,7 +485,9 @@
     ],
     "previous_blade_set": [
       "ES9038"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p2-x42-y40-r0",
@@ -562,12 +578,14 @@
     ],
     "previous_blade_set": [
       "ES9036"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p2-x42-y40-r1",
     "page": 2,
-    "series": "",
+    "series": "ラムダッシュ 5枚刃",
     "devices": [
       "ES-CLV5A",
       "ES-ELV7AE3",
@@ -641,12 +659,14 @@
       "ES9038",
       "ES9036",
       "ES9034"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p2-x42-y40-r2",
     "page": 2,
-    "series": "",
+    "series": "ラムダッシュ 5枚刃",
     "devices": [
       "ES-CLV56",
       "ES-ELV8",
@@ -754,7 +774,9 @@
     ],
     "previous_blade_set": [
       "ES9032"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p2-x42-y40-r3",
@@ -795,12 +817,14 @@
     ],
     "previous_blade_set": [
       "ES9020"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p2-x42-y40-r4",
     "page": 2,
-    "series": "",
+    "series": "ラムダッシュ 4枚刃",
     "devices": [
       "ES-LA12",
       "ES-SF21",
@@ -842,12 +866,14 @@
     ],
     "previous_blade_set": [
       "ES9027"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p2-x42-y40-r5",
     "page": 2,
-    "series": "",
+    "series": "ラムダッシュ 4枚刃",
     "devices": [
       "ES-LA52",
       "ES-LA74",
@@ -893,12 +919,14 @@
     ],
     "previous_blade_set": [
       "ES9025"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p2-x42-y40-r6",
     "page": 2,
-    "series": "",
+    "series": "ラムダッシュ 4枚刃",
     "devices": [
       "ES-LA70",
       "ES-LA90"
@@ -932,12 +960,14 @@
     ],
     "previous_blade_set": [
       "ES9021"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p2-x42-y40-r7",
     "page": 2,
-    "series": "ラムダッシュパームインLITEラムダッシュ 3枚刃",
+    "series": "ラムダッシュ パームイン LITE・ラムダッシュ 3枚刃",
     "devices": [
       "ES-P330U",
       "ES-L361D",
@@ -981,7 +1011,9 @@
     ],
     "previous_blade_set": [
       "ES9310"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p2-x42-y40-r8",
@@ -1052,12 +1084,14 @@
     ],
     "previous_blade_set": [
       "ES9015"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p2-x42-y40-r9",
     "page": 2,
-    "series": "",
+    "series": "ラムダッシュ 3枚刃",
     "devices": [
       "ES-AST2A",
       "ES-CST6Q",
@@ -1167,7 +1201,9 @@
     ],
     "previous_blade_set": [
       "ES9013"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p2-x637-y40-r0",
@@ -1278,7 +1314,9 @@
     ],
     "previous_blade_set": [
       "ES9013"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p2-x637-y174-r0",
@@ -1359,12 +1397,14 @@
     ],
     "previous_blade_set": [
       "ES9013"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p2-x637-y174-r1",
     "page": 2,
-    "series": "",
+    "series": "メンズシェーバー 3枚刃",
     "devices": [
       "ES-RT20",
       "ES-RT30",
@@ -1404,7 +1444,9 @@
     ],
     "previous_blade_set": [
       "ES9012"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p2-x637-y174-r2",
@@ -1441,12 +1483,14 @@
     "previous_inner": [
       "ES9852"
     ],
-    "previous_blade_set": []
+    "previous_blade_set": [],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p2-x637-y174-r3",
     "page": 2,
-    "series": "",
+    "series": "メンズシェーバー 2枚刃",
     "devices": [
       "ES-RP30"
     ],
@@ -1478,7 +1522,9 @@
     "previous_inner": [
       "ES9064"
     ],
-    "previous_blade_set": []
+    "previous_blade_set": [],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p2-x637-y174-r4",
@@ -1519,7 +1565,9 @@
     "previous_inner": [
       "ES9942"
     ],
-    "previous_blade_set": []
+    "previous_blade_set": [],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p2-x637-y174-r5",
@@ -1560,7 +1608,9 @@
     ],
     "previous_blade_set": [
       "ES9011"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p2-x637-y526-r0",
@@ -1605,12 +1655,14 @@
     ],
     "previous_blade_set": [
       "ES9020"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p2-x637-y526-r1",
     "page": 2,
-    "series": "",
+    "series": "ラムダッシュ 4枚刃",
     "devices": [
       "ES8259"
     ],
@@ -1646,7 +1698,9 @@
     ],
     "previous_blade_set": [
       "ES9021"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p2-x637-y526-r2",
@@ -1703,12 +1757,14 @@
     ],
     "previous_blade_set": [
       "ES9006"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p2-x637-y526-r3",
     "page": 2,
-    "series": "",
+    "series": "ラムダッシュ 3枚刃",
     "devices": [
       "ES8111",
       "ES8115P",
@@ -1758,12 +1814,14 @@
     ],
     "previous_blade_set": [
       "ES9013"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p2-x637-y526-r4",
     "page": 2,
-    "series": "",
+    "series": "ラムダッシュ 3枚刃",
     "devices": [
       "ES8171",
       "ES8191",
@@ -1817,7 +1875,9 @@
     ],
     "previous_blade_set": [
       "ES9011"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p3-x42-y40-r0",
@@ -1866,12 +1926,14 @@
     ],
     "previous_blade_set": [
       "ES9014"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p3-x42-y40-r1",
     "page": 3,
-    "series": "リニアスムーサー3Dリニアスムーサー",
+    "series": "リニアスムーサー3D・リニアスムーサー",
     "devices": [
       "ES8001",
       "ES8003"
@@ -1901,12 +1963,14 @@
       "ES9081"
     ],
     "previous_inner": [],
-    "previous_blade_set": []
+    "previous_blade_set": [],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p3-x42-y40-r2",
     "page": 3,
-    "series": "",
+    "series": "リニアスムーサー3D・リニアスムーサー",
     "devices": [
       "ES8045",
       "ES8086",
@@ -1960,12 +2024,14 @@
     ],
     "previous_blade_set": [
       "ES9012"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p3-x637-y40-r0",
     "page": 3,
-    "series": "ツインエクストラベル",
+    "series": "ツインエクス トラベル",
     "devices": [
       "ES805"
     ],
@@ -1997,12 +2063,14 @@
     "previous_inner": [
       "ES9852"
     ],
-    "previous_blade_set": []
+    "previous_blade_set": [],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p3-x637-y136-r0",
     "page": 3,
-    "series": "ツインエクスツイントラベルツインダム",
+    "series": "ツインエクス・ツイントラベル・ツインダム",
     "devices": [
       "ES721",
       "ES727",
@@ -2054,7 +2122,9 @@
     "previous_inner": [
       "ES9852"
     ],
-    "previous_blade_set": []
+    "previous_blade_set": [],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p3-x637-y231-r0",
@@ -2107,7 +2177,9 @@
     "previous_inner": [
       "ES9932"
     ],
-    "previous_blade_set": []
+    "previous_blade_set": [],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p3-x42-y254-r0",
@@ -2172,7 +2244,9 @@
     ],
     "previous_blade_set": [
       "ES9012"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p3-x637-y327-r0",
@@ -2243,12 +2317,14 @@
     "previous_inner": [
       "ES9942"
     ],
-    "previous_blade_set": []
+    "previous_blade_set": [],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p3-x637-y327-r1",
     "page": 3,
-    "series": "",
+    "series": "メンズシェーバー 1枚刃",
     "devices": [
       "ES380",
       "ES381"
@@ -2278,7 +2354,9 @@
       "ES9943"
     ],
     "previous_inner": [],
-    "previous_blade_set": []
+    "previous_blade_set": [],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p3-x42-y342-r0",
@@ -2325,12 +2403,14 @@
     ],
     "previous_blade_set": [
       "ES9012"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p3-x42-y433-r0",
     "page": 3,
-    "series": "ツインエクスマイルドツイン",
+    "series": "ツインエクス マイルドツイン",
     "devices": [
       "ES4001",
       "ES4035",
@@ -2392,12 +2472,14 @@
     "previous_inner": [
       "ES9852"
     ],
-    "previous_blade_set": []
+    "previous_blade_set": [],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p3-x42-y433-r1",
     "page": 3,
-    "series": "ツインエクスコンパクト",
+    "series": "ツインエクス コンパクト",
     "devices": [
       "ES4853",
       "ES4853P"
@@ -2431,7 +2513,9 @@
     "previous_inner": [
       "ES9852"
     ],
-    "previous_blade_set": []
+    "previous_blade_set": [],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p3-x637-y479-r0",
@@ -2472,7 +2556,9 @@
     ],
     "previous_blade_set": [
       "ES9012"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p3-x42-y573-r0",
@@ -2523,7 +2609,9 @@
     "previous_inner": [
       "ES9942"
     ],
-    "previous_blade_set": []
+    "previous_blade_set": [],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p3-x637-y576-r0",
@@ -2692,7 +2780,9 @@
     "previous_inner": [],
     "previous_blade_set": [
       "ES9392"
-    ]
+    ],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p3-x42-y658-r0",
@@ -2739,12 +2829,14 @@
       "ES9943"
     ],
     "previous_inner": [],
-    "previous_blade_set": []
+    "previous_blade_set": [],
+    "raw_cell_text": "",
+    "manual": false
   },
   {
     "row_id": "p3-x42-y658-r1",
     "page": 3,
-    "series": "",
+    "series": "スーパーレザー",
     "devices": [
       "ES802",
       "ES818",
@@ -2794,6 +2886,8 @@
     "previous_inner": [
       "ES9942"
     ],
-    "previous_blade_set": []
+    "previous_blade_set": [],
+    "raw_cell_text": "",
+    "manual": false
   }
 ]
