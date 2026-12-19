@@ -89,11 +89,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </Script>
           </>
         ) : null}
-        <Script
+        {/* AdSense はクローラーが生の <script> タグを探すため next/script ではなく素のタグで出力する */}
+        <script
           async
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
           crossOrigin="anonymous"
-          strategy="beforeInteractive"
         />
         <Suspense fallback={null}>
           <GoogleAnalyticsPageView />
