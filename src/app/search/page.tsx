@@ -28,11 +28,16 @@ export async function generateMetadata({
     ? `「${q}」に一致する本体・交換部品の検索結果です。`
     : "本体型番・部品品番から交換部品を検索します。";
 
-  return buildPageMetadata({
+  const metadata = buildPageMetadata({
     title,
     description,
-    path: q ? `/search?q=${encodeURIComponent(q)}` : "/search",
+    path: "/search",
   });
+
+  // クエリ付きの検索結果は薄いページが無数に生まれるため noindex（リンクはたどらせる）
+  return q
+    ? { ...metadata, robots: { index: false, follow: true } }
+    : metadata;
 }
 
 function DeviceResultCard({ hit }: { hit: Extract<SearchHit, { kind: "device" }> }) {
