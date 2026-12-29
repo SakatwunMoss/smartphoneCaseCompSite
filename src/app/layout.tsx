@@ -1,11 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
-import { Suspense } from "react";
 
 import { Footer } from "@/components/Footer";
-import { GoogleAnalyticsPageView } from "@/components/GoogleAnalytics";
 import { Header } from "@/components/Header";
 import { HOME_DESCRIPTION, HOME_TITLE } from "@/lib/metadata";
 import { SITE_CATCH, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -73,35 +71,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-gray-900">
-        {GA_ID ? (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-              strategy="beforeInteractive"
-            />
-            <Script id="google-analytics" strategy="beforeInteractive">
-              {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${GA_ID}', { send_page_view: false });
-              `}
-            </Script>
-          </>
-        ) : null}
         {/* AdSense はクローラーが生の <script> タグを探すため next/script ではなく素のタグで出力する */}
         <script
           async
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
           crossOrigin="anonymous"
         />
-        <Suspense fallback={null}>
-          <GoogleAnalyticsPageView />
-        </Suspense>
         <Header />
         {children}
         <Footer />
         <Analytics />
+        {GA_ID ? <GoogleAnalytics gaId={GA_ID} /> : null}
       </body>
     </html>
   );

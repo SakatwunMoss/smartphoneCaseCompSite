@@ -54,9 +54,21 @@ export default function PrivacyPolicyPage() {
             <h2 className="mb-3 text-lg font-medium text-gray-900">
               アクセス解析について
             </h2>
-            <p>
+            <p className="mb-3">
               当サイトでは、アクセス解析ツールとしてVercel
-              Analyticsを使用しています。これにより取得される情報に、個人を特定する情報は含まれていません。
+              AnalyticsおよびGoogleアナリティクスを使用しています。GoogleアナリティクスはCookieを使用してアクセス情報（閲覧ページ、利用環境など）を収集します。収集されるデータは匿名で、個人を特定するものではありません。
+            </p>
+            <p>
+              データはGoogle社のプライバシーポリシーに基づいて管理されます。Cookieはブラウザの設定で無効にできます。詳しくは「
+              <a
+                href="https://policies.google.com/technologies/partner-sites"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline"
+              >
+                Googleのサービスを使用するサイトやアプリから収集した情報のGoogleによる使用
+              </a>
+              」をご覧ください。
             </p>
           </section>
 
